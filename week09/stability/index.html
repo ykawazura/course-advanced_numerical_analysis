@@ -3678,29 +3678,47 @@ v_{i-1}^{(k)} - 2v_i^{(k)} + v_{i+1}^{(k)}
 <p>で、<span class="arithmatex">\(N=20\)</span> ですでに <span class="arithmatex">\(161\)</span>、<span class="arithmatex">\(N=320\)</span> では <span class="arithmatex">\(41000\)</span> を超える。<strong>空間を細かくするほど、拡散方程式は自動的に硬い問題になる</strong>。物理的には、細かい凹凸ほど速く均される（減衰の時定数が波長の2乗に比例する）という拡散の性質そのものである。</p>
 <h2 id="dt-limit">絶対安定領域から刻み幅の制限を導く</h2>
 <p><a href="../../week06/absolute-stability/#stability-function">第6回</a>では、テスト方程式 <span class="arithmatex">\(y'=\lambda y\)</span> に1段法を当てたときの1ステップの増幅率を<strong>安定関数 <span class="arithmatex">\(R(z)\)</span></strong>（<span class="arithmatex">\(z=\lambda\Delta t\)</span>）と呼び、<span class="arithmatex">\(\lvert R(z)\rvert\le1\)</span> となる <span class="arithmatex">\(z\)</span> の集合を絶対安定領域と呼んだ。連立系では<a href="../../week06/systems/#diagonalization">対角化</a>によって各固有値が独立に振る舞うので、<strong>すべての <span class="arithmatex">\(z_k=\lambda_k\Delta t\)</span> が安定領域に入る</strong>ことが必要十分になる。</p>
-<p>前進オイラー法の安定領域は <span class="arithmatex">\(\lvert1+z\rvert\le1\)</span>、つまり中心 <span class="arithmatex">\(-1\)</span>・半径 <span class="arithmatex">\(1\)</span> の円板である。<span class="arithmatex">\(\lambda_k\)</span> はすべて負の実数だから、この円板と負の実軸の交わり <span class="arithmatex">\(-2\le z\le0\)</span> に入ればよい。最も厳しいのは絶対値最大の固有値なので</p>
+<p>FTCSは半離散系に前進オイラー法を当てたものなので、安定関数は <span class="arithmatex">\(R(z)=1+z\)</span> である。<span class="arithmatex">\(|1+z|&lt;1\)</span> は各モードが減衰する条件であり、発散しない条件には境界も含めた <span class="arithmatex">\(|1+z|\le1\)</span> を使う。その安定領域は中心 <span class="arithmatex">\(-1\)</span>、半径 <span class="arithmatex">\(1\)</span> の円板である。</p>
+<p>本編の零Dirichlet条件では固有値 <span class="arithmatex">\(\lambda_k\)</span> はすべて負の実数なので、<span class="arithmatex">\(z_k=\lambda_k\Delta t\)</span> も実数である。したがって</p>
 <div class="arithmatex">\[
-\Delta t\,\lvert\lambda\rvert_{\max} \le 2
-\qquad\Longleftrightarrow\qquad
-\Delta t \le \frac{2}{\dfrac{4\alpha}{\Delta x^2}\sin^2\dfrac{(N-1)\pi\Delta x}{2}}
-\;\xrightarrow[\Delta x\to0]{}\;
-\frac{\Delta x^2}{2\alpha}
+|1+z_k|\le1
+\quad\Longleftrightarrow\quad
+-1\le1+z_k\le1
+\quad\Longleftrightarrow\quad
+-2\le z_k\le0
 \]</div>
-<p>すなわち <span class="arithmatex">\(r=\alpha\Delta t/\Delta x^2\le1/2\)</span> である。<span class="arithmatex">\(N=20\)</span> での厳密な値は <span class="arithmatex">\(\Delta t\le1.257742\times10^{-3}\)</span>、漸近形 <span class="arithmatex">\(\Delta x^2/2\alpha=1.25\times10^{-3}\)</span> とほぼ一致する（<span class="arithmatex">\(\sin^2\)</span> の因子が <span class="arithmatex">\(1\)</span> よりわずかに小さいぶん、実際の限界はごくわずかに緩い）。</p>
+<p>となる。すべてのモードで満たすには、絶対値最大の固有値に対して</p>
+<div class="arithmatex">\[
+\Delta t\,|\lambda|_{\max}\le2
+\quad\Longleftrightarrow\quad
+\Delta t\le\frac{2}{|\lambda|_{\max}}
+\]</div>
+<p>であればよい。<span class="arithmatex">\(|\lambda|_{\max}\le4\alpha/\Delta x^2\)</span> なので、この条件を満たすには</p>
+<div class="arithmatex">\[
+\Delta t\,\frac{4\alpha}{\Delta x^2}\le2
+\quad\Longleftrightarrow\quad
+r=\frac{\alpha\Delta t}{\Delta x^2}\le\frac12
+\]</div>
+<p>とすれば十分である。これが<strong>格子数によらず使えるFTCSの安定条件</strong>である。</p>
+<p>固定した <span class="arithmatex">\(N\)</span> では、<span class="arithmatex">\(|\lambda|_{\max}=4\alpha\cos^2(\pi/(2N))/\Delta x^2\)</span> を使った厳密な限界は</p>
+<div class="arithmatex">\[
+r\le\frac{1}{2\cos^2(\pi/(2N))}
+\]</div>
+<p>となり、<span class="arithmatex">\(1/2\)</span> よりわずかに緩い。<span class="arithmatex">\(N=20\)</span> では <span class="arithmatex">\(r\le0.5031\)</span>、<span class="arithmatex">\(\Delta t\le1.257742\times10^{-3}\)</span> で、共通の十分条件 <span class="arithmatex">\(\Delta t\le\Delta x^2/(2\alpha)=1.25\times10^{-3}\)</span> とほぼ一致する。<span class="arithmatex">\(N\to\infty\)</span> で厳密な限界も <span class="arithmatex">\(r\le1/2\)</span> に近づく。各モードの厳密な減衰を要求する場合は、上の固定 <span class="arithmatex">\(N\)</span> の限界の等号を外す。</p>
 <figure>
   <img alt="半離散系の固有値と安定領域" src="../img/semidiscrete_eigen.png" width="820" />
 <br />
 <figcaption>左：半離散系の固有値 <span class="arithmatex">\(\lvert\lambda_k\rvert\)</span>（青丸）と連続の固有値 <span class="arithmatex">\((k\pi)^2\)</span>（灰の四角）。低次モードは一致するが、高次では離散のほうが小さく、上限 <span class="arithmatex">\(4\alpha/\Delta x^2\)</span>（赤の点線）に頭打ちになる。右：<span class="arithmatex">\(z_k=\lambda_k\Delta t\)</span> を複素平面に置き、<a href="../../week06/absolute-stability/#region">第6回</a>の前進オイラー法の安定領域 <span class="arithmatex">\(\lvert1+z\rvert\le1\)</span>（水色の円板）と重ねたもの。<span class="arithmatex">\(z_k\)</span> はすべて実数なので、負の実軸上に並ぶ。<span class="arithmatex">\(r=0.4\)</span>（青の白丸）は全点が円板の中に収まるが、<span class="arithmatex">\(r=0.6\)</span>（赤の <span class="arithmatex">\(\times\)</span>）は最高次モードが <span class="arithmatex">\(z=-2.385\)</span> で円板の外へはみ出す。はみ出した瞬間にそのモードが増幅を始める。</figcaption>
 </figure>
-<p>この図が、第6回と第9回をつなぐ結び目である。<strong>「拡散方程式の安定条件」という PDE の話は、「半離散系の固有値が安定領域に入るか」という ODE の話に完全に翻訳できる</strong>。時間積分法を取り替えたときに何が起きるかも、この図の円板を差し替えるだけで分かる。たとえば後退オイラー法の安定領域は円板の<strong>外側</strong>で、負の実軸全体を含むから、どんな <span class="arithmatex">\(\Delta t\)</span> でも <span class="arithmatex">\(z_k\)</span> は必ず領域内にある——これが無条件安定の図形的な意味である。</p>
-<p><span class="arithmatex">\(\Delta x\)</span> を変えたときの制限は次のように効く（<span class="arithmatex">\(\alpha=1\)</span>、<span class="arithmatex">\(t=0.1\)</span> まで解く場合）。</p>
+<p>この図で第6回と第9回がつながる。<strong>「拡散方程式の安定条件」という PDE の問題は、「半離散系の固有値が安定領域に入るか」という ODE の問題に完全に置き換えられる</strong>。時間積分法を取り替えたときに何が起きるかも、この図の円板を差し替えるだけで分かる。たとえば後退オイラー法の安定領域は中心 <span class="arithmatex">\(+1\)</span>・半径 <span class="arithmatex">\(1\)</span> の円板の<strong>外側</strong>（<span class="arithmatex">\(\lvert1-z\rvert\ge1\)</span>）で、負の実軸全体を含むから、どんな <span class="arithmatex">\(\Delta t\)</span> でも <span class="arithmatex">\(z_k\)</span> は必ず領域内にある——これが無条件安定の図形的な意味である。</p>
+<p><span class="arithmatex">\(\Delta x\)</span> を変えたときの制限は次のとおりである（<span class="arithmatex">\(\alpha=1\)</span>、<span class="arithmatex">\(t=0.1\)</span> まで解く場合）。</p>
 <table>
 <thead>
 <tr>
 <th style="text-align: center;"><span class="arithmatex">\(N\)</span></th>
 <th style="text-align: center;"><span class="arithmatex">\(\Delta x\)</span></th>
 <th style="text-align: right;"><span class="arithmatex">\(\lvert\lambda\rvert_{\max}\)</span></th>
-<th style="text-align: center;"><span class="arithmatex">\(\Delta t_{\max}\)</span></th>
+<th style="text-align: center;"><span class="arithmatex">\(\Delta t_{\max}\approx\Delta x^2/2\alpha\)</span></th>
 <th style="text-align: center;">必要ステップ数</th>
 </tr>
 </thead>
@@ -3838,7 +3856,7 @@ G(\theta) = 1 - 4r\sin^2\frac{k\pi\Delta x}{2}
 </tr>
 </tbody>
 </table>
-<p><span class="arithmatex">\(r=0.5\)</span> ちょうどでは <span class="arithmatex">\(G(\pi)=-1\)</span>、つまり最短波長の成分は減衰も増幅もせず、符号だけを変えながら永久に残る（ぎりぎり安定）。<span class="arithmatex">\(r=0.6\)</span> では <span class="arithmatex">\(\lvert G(\pi)\rvert=1.4\)</span> で、40 ステップ後には <span class="arithmatex">\(1.4^{40}=7.0\times10^5\)</span> 倍——<a href="../explicit/#stability-experiment">陽解法のページ</a>で見た市松振動の正体である。</p>
+<p><span class="arithmatex">\(r=0.5\)</span> ちょうどでは <span class="arithmatex">\(G(\pi)=-1\)</span>、つまり最短波長の成分は減衰も増幅もせず、符号だけを変えながら永久に残る（ぎりぎり安定）。<span class="arithmatex">\(r=0.6\)</span> では <span class="arithmatex">\(\lvert G(\pi)\rvert=1.4\)</span> で、40 ステップ後には <span class="arithmatex">\(1.4^{40}=7.0\times10^5\)</span> 倍——<a href="../explicit/#stability-experiment">陽解法のページ</a>で解がギザギザになった原因である。</p>
 <div class="admonition note">
 <p class="admonition-title">フォン・ノイマン解析の適用範囲</p>
 <p>この解析は「境界の影響を無視し、係数が定数」という前提に立つ。したがって厳密には<strong>周期境界で線形・定数係数</strong>の問題に対する結果である。しかし実用上は、境界が解の内部の安定性に与える影響は小さいことが多く、変数係数や非線形の問題でも「局所的に係数を凍結して」適用すれば良い目安が得られる。手軽さゆえに、新しいスキームを設計したらまずこれを計算するのが定石である。</p>
@@ -4113,7 +4131,7 @@ G(\theta) = 1 - 4r\sin^2\frac{k\pi\Delta x}{2}
 <li><strong>整合性（consistency）</strong>：差分式が <span class="arithmatex">\(\Delta t,\Delta x\to0\)</span> で元の微分方程式に戻ること。打ち切り誤差が <span class="arithmatex">\(0\)</span> に収束すればよい。FTCS は <span class="arithmatex">\(O(\Delta t)+O(\Delta x^2)\)</span> なので整合的である。</li>
 <li><strong>安定性（stability）</strong>：計算の途中で誤差が増幅されないこと。ここまで調べてきた条件である。</li>
 </ul>
-<p><strong>適切に設定された（well-posed）線形の初期値問題</strong>については、<strong>整合的なスキームが収束するための必要十分条件は安定であること</strong>が知られている（<strong>ラックスの同値定理</strong>, Lax equivalence theorem）。適用できるのはこの枠内に限られ、非線形問題や境界値を含む問題ではそのままの形では成り立たない（非線形では整合性＋安定性があっても解が有限時間で特異になれば収束は言えない）。<a href="../../week06/absolute-stability/#convergence-vs-stability">第6回で「収束と絶対安定性は別物」</a>と述べたが、実際に計算する立場では両方が要る、というのがこの定理の意味である。整合性だけ確かめて安定性を確かめずにコードを書くと、格子を細かくするほど結果が悪化するという事態に陥る。</p>
+<p><strong>適切に設定された（well-posed）線形の初期値問題</strong>については、<strong>整合的なスキームが収束するための必要十分条件は安定であること</strong>が知られている（<strong>ラックスの同値定理</strong>, Lax equivalence theorem）。適用できるのはこの枠内に限られ、非線形問題ではそのままの形では成り立たない（非線形では整合性＋安定性があっても解が有限時間で特異になれば収束は言えない）。<a href="../../week06/absolute-stability/#convergence-vs-stability">第6回で「収束と絶対安定性は別物」</a>と述べたが、実際に計算する立場では両方が要る、というのがこの定理の意味である。整合性だけ確かめて安定性を確かめずにコードを書くと、格子を細かくするほど結果が悪化するという事態に陥る。</p>
 <h2 id="_2">まとめ</h2>
 <ul>
 <li>半離散系の固有値は <span class="arithmatex">\(\lambda_k=-\dfrac{4\alpha}{\Delta x^2}\sin^2\dfrac{k\pi\Delta x}{2}\)</span>。固有ベクトルは <span class="arithmatex">\(\sin(k\pi x_i)\)</span>。</li>
@@ -4122,7 +4140,7 @@ G(\theta) = 1 - 4r\sin^2\frac{k\pi\Delta x}{2}
 <li><strong>フォン・ノイマン解析</strong>は <span class="arithmatex">\(u_i^n=G^ne^{\mathrm{i}\theta i}\)</span> を代入して増幅係数 <span class="arithmatex">\(G(\theta)=1-4r\sin^2(\theta/2)\)</span> を得る。<span class="arithmatex">\(\theta=\pi\)</span>（最短波長 <span class="arithmatex">\(2\Delta x\)</span>）が最悪で、同じ <span class="arithmatex">\(r\le1/2\)</span> が出る。</li>
 <li>両者は <span class="arithmatex">\(G(\theta)=R(z_k)\)</span> という関係で結ばれており、<strong>同じことを別の言葉で言っている</strong>。</li>
 <li>3手法の <span class="arithmatex">\(G(\pi)\)</span> は <span class="arithmatex">\(1-4r\)</span>（条件付き安定）、<span class="arithmatex">\(1/(1+4r)\to0\)</span>（L 安定）、<span class="arithmatex">\((1-2r)/(1+2r)\to-1\)</span>（A 安定だが L 安定でない）。</li>
-<li><strong>ラックスの同値定理</strong>：線形問題では「整合性＋安定性 <span class="arithmatex">\(\Longleftrightarrow\)</span> 収束」。両方を確かめてはじめて数値解を信用できる。</li>
+<li><strong>ラックスの同値定理</strong>：線形問題では、整合的なスキームについて「安定 <span class="arithmatex">\(\Longleftrightarrow\)</span> 収束」が成り立つ。両方を確かめてはじめて数値解を信用できる。</li>
 </ul>
 
 
