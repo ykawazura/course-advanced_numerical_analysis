@@ -229,15 +229,8 @@
   
     
     
-      
-  
-  
-  
-  
-    
-    
       <li class="md-tabs__item">
-        <a href="../../appendix/" class="md-tabs__link">
+        <a href="../../week09/stability/" class="md-tabs__link">
           
   
   
@@ -245,9 +238,6 @@
 
         </a>
       </li>
-    
-  
-
     
   
 
@@ -1913,34 +1903,6 @@
   
   
     <li class="md-nav__item">
-      <a href="../../week09/stability/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    安定性解析
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
       <a href="../../week09/exercises/" class="md-nav__link">
         
   
@@ -3246,6 +3208,34 @@
   
   
   
+    <li class="md-nav__item">
+      <a href="../../week09/stability/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    拡散方程式の安定性解析
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
     
     
     
@@ -3258,10 +3248,10 @@
       
         
         
-        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3_1" >
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3_2" >
         
           
-          <label class="md-nav__link" for="__nav_3_1" id="__nav_3_1_label" tabindex="0">
+          <label class="md-nav__link" for="__nav_3_2" id="__nav_3_2_label" tabindex="0">
             
   
   
@@ -3279,8 +3269,8 @@
             <span class="md-nav__icon md-icon"></span>
           </label>
         
-        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_3_1_label" aria-expanded="false">
-          <label class="md-nav__title" for="__nav_3_1">
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_3_2_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_3_2">
             <span class="md-nav__icon md-icon"></span>
             
   
@@ -3608,7 +3598,7 @@ u^{n+1}_{ij} = u^n_{ij} + r\bigl(u^n_{i-1,j}+u^n_{i+1,j}+u^n_{i,j-1}+u^n_{i,j+1}
 <figcaption><a href="../#example-blob">例題2</a>の熱の塊が広がる様子（<span class="arithmatex">\(N=40\)</span>, <span class="arithmatex">\(r=0.2\)</span>）。中央の正方形の角がまず丸まり、やがて領域全体に広がった滑らかな山になる。各パネルの色は個別に正規化してある（<span class="arithmatex">\(\max u\)</span> が <span class="arithmatex">\(1.000\to0.857\to0.329\to0.075\)</span> と下がるため）。総熱量 <span class="arithmatex">\(\sum u_{ij}h^2\)</span> は <span class="arithmatex">\(t=0.002\)</span> までは <span class="arithmatex">\(0.0506\)</span> で保存されているが、熱が境界に届いた後は <span class="arithmatex">\(t=0.010\)</span> で <span class="arithmatex">\(0.0504\)</span>、<span class="arithmatex">\(t=0.050\)</span> で <span class="arithmatex">\(0.0290\)</span> と減っていく——<span class="arithmatex">\(u=0\)</span> のディリクレ境界は「外へ熱を逃がす壁」だからである。</figcaption>
 </figure>
 <h2 id="amplification">増幅率：波数が2つになる</h2>
-<p><a href="../../week09/stability/#von-neumann">第9回のフォン・ノイマン安定性解析</a>を2次元に拡張する。格子上の波は <span class="arithmatex">\(x\)</span> 方向と <span class="arithmatex">\(y\)</span> 方向の位相を別々に持つので</p>
+<p><a href="../../week09/stability/#von-neumann">第9回ノートの補足にあるフォン・ノイマン安定性解析</a>を2次元に拡張する。格子上の波は <span class="arithmatex">\(x\)</span> 方向と <span class="arithmatex">\(y\)</span> 方向の位相を別々に持つので</p>
 <div class="arithmatex">\[
 u^n_{ij} = G^n\,e^{\mathrm{i}(\theta_x i + \theta_y j)},
 \qquad \theta_x = k_x h,\quad \theta_y = k_y h
@@ -3635,7 +3625,7 @@ r \le \frac{1}{2d}
 \left(\;d=1:\ \tfrac12,\quad d=2:\ \tfrac14,\quad d=3:\ \tfrac16\;\right)
 \]</div>
 <p>となる（<a href="../exercises/#exercise-1">演習1</a>で3次元まで実験する）。次元が上がるほど、同じ格子幅でも時間刻みを小さくしなければならない。</p>
-<p>なお <span class="arithmatex">\(\theta_x=\theta_y=\pi\)</span> ちょうどのモードは、各辺を <span class="arithmatex">\(N\)</span> 等分したディリクレ境界の系には実際には存在しない。<a href="../../week09/stability/#von-neumann">第9回で述べたとおり</a>、存在する位相は <span class="arithmatex">\(\theta_k=k\pi/N\)</span> に限られるので、厳密な限界は <span class="arithmatex">\(r\le1/\bigl(2d\cos^2\frac{\pi}{2N}\bigr)\)</span> で、<span class="arithmatex">\(1/(2d)\)</span> よりごくわずかに大きい（<span class="arithmatex">\(d=2,\ N=20\)</span> で <span class="arithmatex">\(0.2515\)</span>）。<span class="arithmatex">\(N\to\infty\)</span> で <span class="arithmatex">\(1/(2d)\)</span> に収束するので、以下では <span class="arithmatex">\(r\le1/(2d)\)</span> を安定条件として扱う。</p>
+<p>なお <span class="arithmatex">\(\theta_x=\theta_y=\pi\)</span> ちょうどのモードは、各辺を <span class="arithmatex">\(N\)</span> 等分したディリクレ境界の系には実際には存在しない。<a href="../../week09/stability/#von-neumann">第9回ノートの補足で述べたとおり</a>、存在する位相は <span class="arithmatex">\(\theta_k=k\pi/N\)</span> に限られるので、厳密な限界は <span class="arithmatex">\(r\le1/\bigl(2d\cos^2\frac{\pi}{2N}\bigr)\)</span> で、<span class="arithmatex">\(1/(2d)\)</span> よりごくわずかに大きい（<span class="arithmatex">\(d=2,\ N=20\)</span> で <span class="arithmatex">\(0.2515\)</span>）。<span class="arithmatex">\(N\to\infty\)</span> で <span class="arithmatex">\(1/(2d)\)</span> に収束するので、以下では <span class="arithmatex">\(r\le1/(2d)\)</span> を安定条件として扱う。</p>
 <figure>
   <img alt="次元と安定条件" src="../img/stability_2d.png" width="820" />
 <br />

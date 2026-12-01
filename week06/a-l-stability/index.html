@@ -229,15 +229,8 @@
   
     
     
-      
-  
-  
-  
-  
-    
-    
       <li class="md-tabs__item">
-        <a href="../../appendix/" class="md-tabs__link">
+        <a href="../../week09/stability/" class="md-tabs__link">
           
   
   
@@ -245,9 +238,6 @@
 
         </a>
       </li>
-    
-  
-
     
   
 
@@ -2056,34 +2046,6 @@
   
   
     <li class="md-nav__item">
-      <a href="../../week09/stability/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    安定性解析
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
       <a href="../../week09/exercises/" class="md-nav__link">
         
   
@@ -3252,6 +3214,34 @@
   
   
   
+    <li class="md-nav__item">
+      <a href="../../week09/stability/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    拡散方程式の安定性解析
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
     
     
     
@@ -3264,10 +3254,10 @@
       
         
         
-        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3_1" >
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3_2" >
         
           
-          <label class="md-nav__link" for="__nav_3_1" id="__nav_3_1_label" tabindex="0">
+          <label class="md-nav__link" for="__nav_3_2" id="__nav_3_2_label" tabindex="0">
             
   
   
@@ -3285,8 +3275,8 @@
             <span class="md-nav__icon md-icon"></span>
           </label>
         
-        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_3_1_label" aria-expanded="false">
-          <label class="md-nav__title" for="__nav_3_1">
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_3_2_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_3_2">
             <span class="md-nav__icon md-icon"></span>
             
   
@@ -3603,7 +3593,7 @@
 <p>これは陽解法の本質的な限界である。陽解法では、減衰の速い成分（<span class="arithmatex">\(\lambda\)</span> の実部が大きく負）を安定に扱うために <span class="arithmatex">\(h\)</span> を小さくせざるを得ない。硬い問題で A安定な陰的解法が要る理由がここにある（詳しくは<a href="../systems/">連立系のページ</a>）。</p>
 <div class="admonition warning">
 <p class="admonition-title">A安定は「テスト方程式についての」保証である</p>
-<p>A安定性はスカラーのテスト方程式 <span class="arithmatex">\(y'=\lambda y\)</span> を基準に定義されている。連立系 <span class="arithmatex">\(\mathbf{y}'=A\mathbf{y}\)</span> に持ち上げられるのは <span class="arithmatex">\(A\)</span> が対角化できる場合で、しかも数値解の大きさは固有ベクトル行列の条件数だけ増幅されうる。<span class="arithmatex">\(A\)</span> が正規行列（対称・反対称など）なら条件数は <span class="arithmatex">\(1\)</span> で額面どおり成り立つが、<strong>強く非正規な行列や非線形問題では、A安定な手法でも大きな <span class="arithmatex">\(h\)</span> で解が一時的に大きく膨らむことがある</strong>。<a href="../../week09/stability/#von-neumann">第9回</a>の対称な離散ラプラシアンは正規なので、この心配はない。</p>
+<p>A安定性はスカラーのテスト方程式 <span class="arithmatex">\(y'=\lambda y\)</span> を基準に定義されている。連立系 <span class="arithmatex">\(\mathbf{y}'=A\mathbf{y}\)</span> に持ち上げられるのは <span class="arithmatex">\(A\)</span> が対角化できる場合で、しかも数値解の大きさは固有ベクトル行列の条件数だけ増幅されうる。<span class="arithmatex">\(A\)</span> が正規行列（対称・反対称など）なら条件数は <span class="arithmatex">\(1\)</span> で額面どおり成り立つが、<strong>強く非正規な行列や非線形問題では、A安定な手法でも大きな <span class="arithmatex">\(h\)</span> で解が一時的に大きく膨らむことがある</strong>。<a href="../../week09/stability/#von-neumann">第9回ノートの補足</a>の対称な離散ラプラシアンは正規なので、この心配はない。</p>
 </div>
 <h2 id="l-stability">L安定性</h2>
 <p>A安定でも、硬い成分の扱いには差がある。<span class="arithmatex">\(\mathrm{Re}\,\lambda\to-\infty\)</span> の成分（非常に速く減衰する成分）では、厳密解 <span class="arithmatex">\(e^{\lambda t}\)</span> は瞬時に <span class="arithmatex">\(0\)</span> になる。数値解がこれをどう近似するかは、<span class="arithmatex">\(z\to-\infty\)</span> での安定関数 <span class="arithmatex">\(R(z)\)</span> の極限で決まる。</p>

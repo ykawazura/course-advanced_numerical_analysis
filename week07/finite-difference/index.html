@@ -229,15 +229,8 @@
   
     
     
-      
-  
-  
-  
-  
-    
-    
       <li class="md-tabs__item">
-        <a href="../../appendix/" class="md-tabs__link">
+        <a href="../../week09/stability/" class="md-tabs__link">
           
   
   
@@ -245,9 +238,6 @@
 
         </a>
       </li>
-    
-  
-
     
   
 
@@ -2039,34 +2029,6 @@
   
   
     <li class="md-nav__item">
-      <a href="../../week09/stability/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    安定性解析
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
       <a href="../../week09/exercises/" class="md-nav__link">
         
   
@@ -3235,6 +3197,34 @@
   
   
   
+    <li class="md-nav__item">
+      <a href="../../week09/stability/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    拡散方程式の安定性解析
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
     
     
     
@@ -3247,10 +3237,10 @@
       
         
         
-        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3_1" >
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3_2" >
         
           
-          <label class="md-nav__link" for="__nav_3_1" id="__nav_3_1_label" tabindex="0">
+          <label class="md-nav__link" for="__nav_3_2" id="__nav_3_2_label" tabindex="0">
             
   
   
@@ -3268,8 +3258,8 @@
             <span class="md-nav__icon md-icon"></span>
           </label>
         
-        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_3_1_label" aria-expanded="false">
-          <label class="md-nav__title" for="__nav_3_1">
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_3_2_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_3_2">
             <span class="md-nav__icon md-icon"></span>
             
   
@@ -3785,7 +3775,7 @@ y_{n-1} = d'_{n-1}, \qquad y_i = d'_i - c'_i\, y_{i+1}.
 <p>刻み幅 <span class="arithmatex">\(h\)</span> を半分にするたびに最大誤差は約 <span class="arithmatex">\(1/4\)</span> になる（誤差比が <span class="arithmatex">\(4.015\to4.004\to4.001\to4.000\)</span> と <span class="arithmatex">\(4\)</span> に収束）。これは中心差分の打ち切り誤差 <span class="arithmatex">\(O(h^2)\)</span> がそのまま解の誤差に現れた<strong>2次収束</strong>の証拠である。</p>
 <div class="admonition note">
 <p class="admonition-title">打ち切り誤差が「そのまま」現れるのは自明ではない</p>
-<p>誤差 <span class="arithmatex">\(e=y-y_h\)</span> は <span class="arithmatex">\(A_h e = \tau_h\)</span>（<span class="arithmatex">\(\tau_h\)</span> は打ち切り誤差、<span class="arithmatex">\(A_h\)</span> は係数行列）を満たすので、<span class="arithmatex">\(\|e\|\le\|A_h^{-1}\|\,\|\tau_h\|\)</span> である。<span class="arithmatex">\(\|\tau_h\|=O(h^2)\)</span> だけでは足りず、<span class="arithmatex">\(h\to0\)</span> で <span class="arithmatex">\(\|A_h^{-1}\|\)</span> が<strong>有界にとどまること（安定性）</strong>が要る。本問の <span class="arithmatex">\(A_h=\operatorname{tridiag}(-1,2,-1)/h^2\)</span> は最小固有値が <span class="arithmatex">\(\frac{4}{h^2}\sin^2\frac{\pi h}{2}\)</span> で、<span class="arithmatex">\(h\to0\)</span> で <span class="arithmatex">\(\pi^2\)</span> へ単調に増加する。したがって <span class="arithmatex">\(\|A_h^{-1}\|_2\)</span> は <span class="arithmatex">\(h\)</span> をいくら小さくしても有界にとどまり、打ち切り誤差の次数がそのまま大域誤差の次数になる。「打ち切り誤差の次数＝収束次数」は<strong>整合性＋安定性</strong>が揃ってはじめて言えることで、この対応は<a href="../../week09/stability/#lax">第9回</a>で改めて定式化する。</p>
+<p>誤差 <span class="arithmatex">\(e=y-y_h\)</span> は <span class="arithmatex">\(A_h e = \tau_h\)</span>（<span class="arithmatex">\(\tau_h\)</span> は打ち切り誤差、<span class="arithmatex">\(A_h\)</span> は係数行列）を満たすので、<span class="arithmatex">\(\|e\|\le\|A_h^{-1}\|\,\|\tau_h\|\)</span> である。<span class="arithmatex">\(\|\tau_h\|=O(h^2)\)</span> だけでは足りず、<span class="arithmatex">\(h\to0\)</span> で <span class="arithmatex">\(\|A_h^{-1}\|\)</span> が<strong>有界にとどまること（安定性）</strong>が要る。本問の <span class="arithmatex">\(A_h=\operatorname{tridiag}(-1,2,-1)/h^2\)</span> は最小固有値が <span class="arithmatex">\(\frac{4}{h^2}\sin^2\frac{\pi h}{2}\)</span> で、<span class="arithmatex">\(h\to0\)</span> で <span class="arithmatex">\(\pi^2\)</span> へ単調に増加する。したがって <span class="arithmatex">\(\|A_h^{-1}\|_2\)</span> は <span class="arithmatex">\(h\)</span> をいくら小さくしても有界にとどまり、打ち切り誤差の次数がそのまま大域誤差の次数になる。「打ち切り誤差の次数＝収束次数」は<strong>整合性＋安定性</strong>が揃ってはじめて言えることで、この対応は<a href="../../week09/stability/#lax">第9回ノートの補足</a>で定式化する。</p>
 </div>
 <figure>
   <img alt="収束次数の比較" src="../img/fd_convergence.png" width="680" />

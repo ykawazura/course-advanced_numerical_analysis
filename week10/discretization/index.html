@@ -229,15 +229,8 @@
   
     
     
-      
-  
-  
-  
-  
-    
-    
       <li class="md-tabs__item">
-        <a href="../../appendix/" class="md-tabs__link">
+        <a href="../../week09/stability/" class="md-tabs__link">
           
   
   
@@ -245,9 +238,6 @@
 
         </a>
       </li>
-    
-  
-
     
   
 
@@ -1913,34 +1903,6 @@
   
   
     <li class="md-nav__item">
-      <a href="../../week09/stability/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    安定性解析
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
       <a href="../../week09/exercises/" class="md-nav__link">
         
   
@@ -3252,6 +3214,34 @@
   
   
   
+    <li class="md-nav__item">
+      <a href="../../week09/stability/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    拡散方程式の安定性解析
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
     
     
     
@@ -3264,10 +3254,10 @@
       
         
         
-        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3_1" >
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3_2" >
         
           
-          <label class="md-nav__link" for="__nav_3_1" id="__nav_3_1_label" tabindex="0">
+          <label class="md-nav__link" for="__nav_3_2" id="__nav_3_2_label" tabindex="0">
             
   
   
@@ -3285,8 +3275,8 @@
             <span class="md-nav__icon md-icon"></span>
           </label>
         
-        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_3_1_label" aria-expanded="false">
-          <label class="md-nav__title" for="__nav_3_1">
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_3_2_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_3_2">
             <span class="md-nav__icon md-icon"></span>
             
   
@@ -3601,7 +3591,7 @@
 <div class="arithmatex">\[
 \boxed{\;\frac{4u_{i,j}-u_{i-1,j}-u_{i+1,j}-u_{i,j-1}-u_{i,j+1}}{h^2}=f_{i,j}\;}
 \]</div>
-<p>が成り立つ。1つの式に5つの格子点しか現れないので、これを<strong>5点ステンシル（five-point stencil）</strong>と呼ぶ。打ち切り誤差は <span class="arithmatex">\(x\)</span>・<span class="arithmatex">\(y\)</span> ともに <span class="arithmatex">\(O(h^2)\)</span> である。これがそのまま解の誤差の次数になるのは、離散ラプラシアン <span class="arithmatex">\(A_h\)</span> の逆行列のノルムが <span class="arithmatex">\(h\to0\)</span> で有界にとどまる（最小固有値が <span class="arithmatex">\(2\pi^2\)</span> に収束する）からで、<strong>整合性だけでなく安定性が要る</strong>——<a href="../../week07/finite-difference/">第7回</a>・<a href="../../week09/stability/#lax">第9回</a>と同じ論法である。以下、全体で<strong>空間2次精度</strong>として扱う。</p>
+<p>が成り立つ。1つの式に5つの格子点しか現れないので、これを<strong>5点ステンシル（five-point stencil）</strong>と呼ぶ。打ち切り誤差は <span class="arithmatex">\(x\)</span>・<span class="arithmatex">\(y\)</span> ともに <span class="arithmatex">\(O(h^2)\)</span> である。これがそのまま解の誤差の次数になるのは、離散ラプラシアン <span class="arithmatex">\(A_h\)</span> の逆行列のノルムが <span class="arithmatex">\(h\to0\)</span> で有界にとどまる（最小固有値が <span class="arithmatex">\(2\pi^2\)</span> に収束する）からで、<strong>整合性だけでなく安定性が要る</strong>——<a href="../../week07/finite-difference/">第7回</a>・<a href="../../week09/stability/#lax">第9回ノートの補足</a>と同じ論法である。以下、全体で<strong>空間2次精度</strong>として扱う。</p>
 <p>この式を <span class="arithmatex">\(u_{i,j}\)</span> について解いた形</p>
 <div class="arithmatex">\[
 u_{i,j}=\frac{u_{i-1,j}+u_{i+1,j}+u_{i,j-1}+u_{i,j+1}+h^2f_{i,j}}{4}

@@ -229,15 +229,8 @@
   
     
     
-      
-  
-  
-  
-  
-    
-    
       <li class="md-tabs__item">
-        <a href="../appendix/" class="md-tabs__link">
+        <a href="../week09/stability/" class="md-tabs__link">
           
   
   
@@ -245,9 +238,6 @@
 
         </a>
       </li>
-    
-  
-
     
   
 
@@ -1913,34 +1903,6 @@
   
   
     <li class="md-nav__item">
-      <a href="../week09/stability/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    安定性解析
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
       <a href="../week09/exercises/" class="md-nav__link">
         
   
@@ -3274,6 +3236,34 @@
   
   
   
+    <li class="md-nav__item">
+      <a href="../week09/stability/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    拡散方程式の安定性解析
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
     
     
     
@@ -3286,10 +3276,10 @@
       
         
         
-        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3_1" >
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3_2" >
         
           
-          <label class="md-nav__link" for="__nav_3_1" id="__nav_3_1_label" tabindex="0">
+          <label class="md-nav__link" for="__nav_3_2" id="__nav_3_2_label" tabindex="0">
             
   
   
@@ -3307,8 +3297,8 @@
             <span class="md-nav__icon md-icon"></span>
           </label>
         
-        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_3_1_label" aria-expanded="false">
-          <label class="md-nav__title" for="__nav_3_1">
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_3_2_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_3_2">
             <span class="md-nav__icon md-icon"></span>
             
   
@@ -3693,7 +3683,7 @@ u'(x) \;=\; \sum_{k} (\mathrm{i}k)\,\hat u_k\,e^{\mathrm{i}kx}
 <p>「全点を使う」と聞くと <span class="arithmatex">\(O(N^2)\)</span> の計算に思えるが、そこを <span class="arithmatex">\(O(N\log N)\)</span> にするのが FFT である。<strong>FFT がなければスペクトル法は実用にならなかった</strong>——本回で FFT とスペクトル法を1つの回にまとめているのは、この依存関係のためである。</p>
 <h2 id="already-used">第9回の安定性解析は、実は離散フーリエ変換だった</h2>
 <p>新しい話に見えるが、フーリエ的な考え方はすでに何度も使っている。</p>
-<p><a href="../week09/stability/#von-neumann">第9回のフォン・ノイマン安定性解析</a>では、数値解に <span class="arithmatex">\(u^n_j=G^n e^{\mathrm{i}\theta j}\)</span> を代入して増幅率 <span class="arithmatex">\(G(\theta)\)</span> を調べた。これは「解を格子上の三角関数に分解し、モードごとに時間発展を見る」という操作そのものである。<a href="../week11/dissipation-dispersion/#amplitude-phase">第11回の数値拡散・数値分散</a>で <span class="arithmatex">\(\lvert G\rvert\)</span> と <span class="arithmatex">\(\arg G\)</span> を波数ごとに描いたのも、<a href="../week09/stability/#eigenvalues">第9回の半離散化の固有値</a>が <span class="arithmatex">\(\sin\)</span> の形をしていたのも、すべて背景に離散フーリエ変換がある。</p>
+<p><a href="../week09/stability/#von-neumann">第9回ノートの補足にあるフォン・ノイマン安定性解析</a>では、数値解に <span class="arithmatex">\(u^n_j=G^n e^{\mathrm{i}\theta j}\)</span> を代入して増幅率 <span class="arithmatex">\(G(\theta)\)</span> を調べた。これは「解を格子上の三角関数に分解し、モードごとに時間発展を見る」という操作そのものである。<a href="../week11/dissipation-dispersion/#amplitude-phase">第11回の数値拡散・数値分散</a>で <span class="arithmatex">\(\lvert G\rvert\)</span> と <span class="arithmatex">\(\arg G\)</span> を波数ごとに描いたのも、<a href="../week09/stability/#eigenvalues">第9回ノートの補足にある半離散化の固有値</a>が <span class="arithmatex">\(\sin\)</span> の形をしていたのも、すべて背景に離散フーリエ変換がある。</p>
 <p>違いは、<strong>それを紙の上の道具として使うか、計算の中で実際に実行するか</strong>である。本回では後者に踏み込む。毎ステップ実際に <span class="arithmatex">\(\hat u_k\)</span> を計算し、フーリエ空間で微分し、実空間に戻す。第9回で「モードごとに <span class="arithmatex">\(e^{-\alpha k^2t}\)</span> で減衰する」と紙の上で書いたことを、プログラムがそのまま実行する。</p>
 <h2 id="reuse">再利用する回</h2>
 <table>
@@ -3708,12 +3698,12 @@ u'(x) \;=\; \sum_{k} (\mathrm{i}k)\,\hat u_k\,e^{\mathrm{i}kx}
 <tr>
 <td>フォン・ノイマン安定性解析</td>
 <td><span class="arithmatex">\(u^n_j=G^ne^{\mathrm{i}\theta j}\)</span> ＝ 離散フーリエ分解</td>
-<td><a href="../week09/stability/#von-neumann">第9回（安定性解析）</a></td>
+<td><a href="../week09/stability/#von-neumann">第9回ノートの補足（安定性解析）</a></td>
 </tr>
 <tr>
 <td>半離散化の固有値</td>
 <td>拡散のモードは <span class="arithmatex">\(e^{-\alpha k^2t}\)</span> で減衰する</td>
-<td><a href="../week09/stability/#eigenvalues">第9回（安定性解析）</a></td>
+<td><a href="../week09/stability/#eigenvalues">第9回ノートの補足（安定性解析）</a></td>
 </tr>
 <tr>
 <td>線の方法</td>

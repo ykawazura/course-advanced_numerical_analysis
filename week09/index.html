@@ -229,15 +229,8 @@
   
     
     
-      
-  
-  
-  
-  
-    
-    
       <li class="md-tabs__item">
-        <a href="../appendix/" class="md-tabs__link">
+        <a href="stability/" class="md-tabs__link">
           
   
   
@@ -245,9 +238,6 @@
 
         </a>
       </li>
-    
-  
-
     
   
 
@@ -1927,7 +1917,7 @@
   <a href="#method-of-lines" class="md-nav__link">
     <span class="md-ellipsis">
       
-        線の方法：PDE を ODE の連立系に変える
+        線の方法：空間だけを差分化する
       
     </span>
   </a>
@@ -2047,34 +2037,6 @@
     
   
     陰解法
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="stability/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    安定性解析
   
 
     
@@ -3263,6 +3225,34 @@
   
   
   
+    <li class="md-nav__item">
+      <a href="stability/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    拡散方程式の安定性解析
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
     
     
     
@@ -3275,10 +3265,10 @@
       
         
         
-        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3_1" >
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3_2" >
         
           
-          <label class="md-nav__link" for="__nav_3_1" id="__nav_3_1_label" tabindex="0">
+          <label class="md-nav__link" for="__nav_3_2" id="__nav_3_2_label" tabindex="0">
             
   
   
@@ -3296,8 +3286,8 @@
             <span class="md-nav__icon md-icon"></span>
           </label>
         
-        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_3_1_label" aria-expanded="false">
-          <label class="md-nav__title" for="__nav_3_1">
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_3_2_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_3_2">
             <span class="md-nav__icon md-icon"></span>
             
   
@@ -3524,7 +3514,7 @@
   <a href="#method-of-lines" class="md-nav__link">
     <span class="md-ellipsis">
       
-        線の方法：PDE を ODE の連立系に変える
+        線の方法：空間だけを差分化する
       
     </span>
   </a>
@@ -3612,11 +3602,10 @@
 <h1 id="9">第9回: 偏微分方程式（拡散方程式）</h1>
 <h2 id="_1">今回の目標</h2>
 <ul>
-<li><strong>Dirichlet境界条件</strong>と<strong>Neumann境界条件</strong>の違いを理解し、境界の値を固定する場合と断熱する場合を区別できるようになる</li>
-<li><strong>偏微分方程式（partial differential equation, PDE）</strong>の基本的な分類（放物型・楕円型・双曲型）を知り、拡散方程式が<strong>放物型</strong>であることを理解する</li>
-<li><strong>線の方法（method of lines）</strong>——空間だけを差分化して常微分方程式の連立系に直す考え方——を身につけ、第4〜6回の道具がそのまま使えることを理解する</li>
-<li><strong>陽解法（FTCS）</strong>を実装し、その安定条件 <span class="arithmatex">\(r=\alpha\Delta t/\Delta x^2\le 1/2\)</span> を、第6回の<strong>絶対安定領域</strong>から導けるようになる</li>
-<li><strong>陰解法</strong>（後退オイラー法・<strong>クランク＝ニコルソン法</strong>）を、第7回の<strong>トーマス法</strong>を使って実装し、無条件安定であることと時間精度の違いを確かめられるようになる</li>
+<li><strong>Dirichlet境界条件</strong>と<strong>Neumann境界条件</strong>の違いを理解し、断熱条件を実装する</li>
+<li>拡散方程式が<strong>放物型</strong>の偏微分方程式であることを知り、空間だけを差分化する<strong>線の方法</strong>で常微分方程式の連立系に直せるようになる</li>
+<li><strong>陽解法（FTCS）</strong>と<strong>陰解法</strong>（後退オイラー法・<strong>クランク＝ニコルソン法</strong>）を実装し、安定性と時間精度の違いを確かめられるようになる</li>
+<li>安定条件 <span class="arithmatex">\(r=\alpha\Delta t/\Delta x^2\le1/2\)</span> を、第6回の<strong>絶対安定領域</strong>から導けるようになる</li>
 </ul>
 <h2 id="_2">常微分方程式から偏微分方程式へ</h2>
 <p>第4〜7回で扱ってきた常微分方程式には、独立変数が1つ（時間 <span class="arithmatex">\(t\)</span> または位置 <span class="arithmatex">\(x\)</span>）しかなかった。しかし現実の現象の多くは、<strong>時間と空間の両方</strong>に依存して変化する。棒の中の温度分布 <span class="arithmatex">\(u(x,t)\)</span> が時間とともに均されていく様子は、<strong>拡散方程式（diffusion equation）</strong></p>
@@ -3624,7 +3613,7 @@
 \frac{\partial u}{\partial t} = \alpha \frac{\partial^2 u}{\partial x^2}
 \]</div>
 <p>で記述される。<span class="arithmatex">\(\alpha&gt;0\)</span> は<strong>拡散係数</strong>（熱伝導なら熱拡散率）である。これは<strong>熱伝導方程式（heat equation）</strong>とも呼ばれ、2階線形偏微分方程式のうち<strong>放物型（parabolic）</strong>に分類される。</p>
-<p>2階の線形 PDE <span class="arithmatex">\(A\,\partial_x^2 u+2B\,\partial_x\partial_y u+C\,\partial_y^2 u+\dots=0\)</span> は、判別式 <span class="arithmatex">\(B^2-AC\)</span> の符号で3つに分かれ、それぞれ数値解法の性格がまったく違う。</p>
+<p>2階の線形偏微分方程式 <span class="arithmatex">\(A\,\partial_x^2 u+2B\,\partial_x\partial_y u+C\,\partial_y^2 u+\dots=0\)</span> は、判別式 <span class="arithmatex">\(B^2-AC\)</span> の符号で3つに分かれ、それぞれ数値解法の性格がまったく違う。</p>
 <table>
 <thead>
 <tr>
@@ -3672,8 +3661,8 @@ u(0,t)=u(1,t)=0
 \frac{\partial u}{\partial x}(0,t)=\frac{\partial u}{\partial x}(1,t)=0
 \]</div>
 <p>である。端の温度そのものを0にする条件ではなく、端の温度は固定せず、未知数として求める。</p>
-<p>本編の2つの例題は零Dirichlet条件で解く。<a href="exercises/#exercise">演習</a>では両端を零Neumann条件に替え、クランク＝ニコルソン法で解く。次節の行列・固有値と、本編の安定性解析は零Dirichlet条件についての説明である。</p>
-<h2 id="method-of-lines">線の方法：PDE を ODE の連立系に変える</h2>
+<p>本編の2つの例題は零Dirichlet条件で解く。<a href="exercises/#exercise">演習</a>では両端を零Neumann条件に替え、クランク＝ニコルソン法で解く。次節の行列・固有値と、本編の安定性の説明は零Dirichlet条件についてのものである。</p>
+<h2 id="method-of-lines">線の方法：空間だけを差分化する</h2>
 <p>拡散方程式を数値的に解く道筋は、まず<strong>空間だけ</strong>を離散化することから始まる。区間 <span class="arithmatex">\([0,1]\)</span> を <span class="arithmatex">\(N\)</span> 等分して <span class="arithmatex">\(\Delta x=1/N\)</span>、格子点 <span class="arithmatex">\(x_i=i\Delta x\)</span> をとり、<span class="arithmatex">\(u_i(t)\approx u(x_i,t)\)</span> とおく。空間2階微分を第7回と同じ<strong>中心差分</strong>で置き換えると</p>
 <div class="arithmatex">\[
 \frac{du_i}{dt} = \frac{\alpha}{\Delta x^2}\bigl(u_{i-1} - 2u_i + u_{i+1}\bigr),
@@ -3788,9 +3777,9 @@ u(x,t) = \frac{4}{\pi}\sum_{n=1,3,5,\dots} \frac{1}{n}\,e^{-n^2\pi^2 t}\sin n\pi
 <ul>
 <li><a href="explicit/">陽解法（FTCS）</a> — 前進差分＋中心差分・実装・安定条件 <span class="arithmatex">\(r\le1/2\)</span>・格子細分による収束</li>
 <li><a href="implicit/">陰解法</a> — 後退オイラー法・クランク＝ニコルソン法・トーマス法による求解・時間精度・L 安定性</li>
-<li><a href="stability/">安定性解析</a> — 線の方法と固有値・第6回の絶対安定領域からの導出・フォン・ノイマン解析</li>
 <li><a href="exercises/">演習問題</a> — 両端のNeumann条件からクランク＝ニコルソン法の境界の式を導出・実装し、厳密解と重ねて描く</li>
 </ul>
+<p>固有値の導出やフォン・ノイマン解析の詳細は<a href="stability/">補足：安定性解析</a>にまとめた。</p>
 
 
 

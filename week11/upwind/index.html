@@ -229,15 +229,8 @@
   
     
     
-      
-  
-  
-  
-  
-    
-    
       <li class="md-tabs__item">
-        <a href="../../appendix/" class="md-tabs__link">
+        <a href="../../week09/stability/" class="md-tabs__link">
           
   
   
@@ -245,9 +238,6 @@
 
         </a>
       </li>
-    
-  
-
     
   
 
@@ -1913,34 +1903,6 @@
   
   
     <li class="md-nav__item">
-      <a href="../../week09/stability/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    安定性解析
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
       <a href="../../week09/exercises/" class="md-nav__link">
         
   
@@ -3246,6 +3208,34 @@
   
   
   
+    <li class="md-nav__item">
+      <a href="../../week09/stability/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    拡散方程式の安定性解析
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
     
     
     
@@ -3258,10 +3248,10 @@
       
         
         
-        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3_1" >
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3_2" >
         
           
-          <label class="md-nav__link" for="__nav_3_1" id="__nav_3_1_label" tabindex="0">
+          <label class="md-nav__link" for="__nav_3_2" id="__nav_3_2_label" tabindex="0">
             
   
   
@@ -3279,8 +3269,8 @@
             <span class="md-nav__icon md-icon"></span>
           </label>
         
-        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_3_1_label" aria-expanded="false">
-          <label class="md-nav__title" for="__nav_3_1">
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_3_2_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_3_2">
             <span class="md-nav__icon md-icon"></span>
             
   
@@ -3588,7 +3578,7 @@ u_j^{n+1} = u_j^n - \frac{\nu}{2}\bigl(u_{j+1}^n-u_{j-1}^n\bigr),
 \qquad
 \nu \equiv \frac{c\,\Delta t}{\Delta x}
 \]</div>
-<p>打ち切り誤差は <span class="arithmatex">\(O(\Delta t)+O(\Delta x^2)\)</span> で、拡散方程式のときと同じ形をしている。ところが<a href="../../week09/stability/#von-neumann">第9回のフォン・ノイマン解析</a>を当てると事情がまるで違う。格子上の波 <span class="arithmatex">\(u_j^n=G^n e^{\mathrm{i}\theta j}\)</span>（<span class="arithmatex">\(\theta=k\Delta x\)</span>）を代入すると、<span class="arithmatex">\(e^{\mathrm{i}\theta}-e^{-\mathrm{i}\theta}=2\mathrm{i}\sin\theta\)</span> より</p>
+<p>打ち切り誤差は <span class="arithmatex">\(O(\Delta t)+O(\Delta x^2)\)</span> で、拡散方程式のときと同じ形をしている。ところが<a href="../../week09/stability/#von-neumann">第9回ノートの補足にあるフォン・ノイマン解析</a>を当てると事情がまるで違う。格子上の波 <span class="arithmatex">\(u_j^n=G^n e^{\mathrm{i}\theta j}\)</span>（<span class="arithmatex">\(\theta=k\Delta x\)</span>）を代入すると、<span class="arithmatex">\(e^{\mathrm{i}\theta}-e^{-\mathrm{i}\theta}=2\mathrm{i}\sin\theta\)</span> より</p>
 <div class="arithmatex">\[
 G(\theta) = 1 - \mathrm{i}\,\nu\sin\theta,
 \qquad
