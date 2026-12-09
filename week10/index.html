@@ -2065,7 +2065,18 @@
   <a href="#_2" class="md-nav__link">
     <span class="md-ellipsis">
       
-        時間発展から定常状態へ
+        拡散方程式の定常状態
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#_3" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        楕円型の境界値問題
       
     </span>
   </a>
@@ -2076,7 +2087,7 @@
   <a href="#from-week07" class="md-nav__link">
     <span class="md-ellipsis">
       
-        第7回の \(-y''=f\) が2次元になっただけである
+        1次元と2次元の違い
       
     </span>
   </a>
@@ -2084,7 +2095,7 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#_3" class="md-nav__link">
+  <a href="#_4" class="md-nav__link">
     <span class="md-ellipsis">
       
         ポアソン方程式が現れる場面
@@ -2098,19 +2109,19 @@
   <a href="#2" class="md-nav__link">
     <span class="md-ellipsis">
       
-        本章を貫く2つの例題
+        本回で使う2つの例題
       
     </span>
   </a>
   
-    <nav class="md-nav" aria-label="本章を貫く2つの例題">
+    <nav class="md-nav" aria-label="本回で使う2つの例題">
       <ul class="md-nav__list">
         
           <li class="md-nav__item">
   <a href="#example-sine" class="md-nav__link">
     <span class="md-ellipsis">
       
-        例題1: 厳密解のわかるポアソン方程式（主役）
+        例題1：厳密解のわかるポアソン方程式
       
     </span>
   </a>
@@ -2121,7 +2132,7 @@
   <a href="#example-laplace" class="md-nav__link">
     <span class="md-ellipsis">
       
-        例題2: 上辺のみ加熱した定常温度分布
+        例題2：上辺だけを加熱した板
       
     </span>
   </a>
@@ -2134,7 +2145,7 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#_4" class="md-nav__link">
+  <a href="#_5" class="md-nav__link">
     <span class="md-ellipsis">
       
         各ページ・演習
@@ -2195,7 +2206,7 @@
   <span class="md-ellipsis">
     
   
-    定常反復法
+    行列を作らない定常反復法
   
 
     
@@ -3481,7 +3492,18 @@
   <a href="#_2" class="md-nav__link">
     <span class="md-ellipsis">
       
-        時間発展から定常状態へ
+        拡散方程式の定常状態
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#_3" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        楕円型の境界値問題
       
     </span>
   </a>
@@ -3492,7 +3514,7 @@
   <a href="#from-week07" class="md-nav__link">
     <span class="md-ellipsis">
       
-        第7回の \(-y''=f\) が2次元になっただけである
+        1次元と2次元の違い
       
     </span>
   </a>
@@ -3500,7 +3522,7 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#_3" class="md-nav__link">
+  <a href="#_4" class="md-nav__link">
     <span class="md-ellipsis">
       
         ポアソン方程式が現れる場面
@@ -3514,19 +3536,19 @@
   <a href="#2" class="md-nav__link">
     <span class="md-ellipsis">
       
-        本章を貫く2つの例題
+        本回で使う2つの例題
       
     </span>
   </a>
   
-    <nav class="md-nav" aria-label="本章を貫く2つの例題">
+    <nav class="md-nav" aria-label="本回で使う2つの例題">
       <ul class="md-nav__list">
         
           <li class="md-nav__item">
   <a href="#example-sine" class="md-nav__link">
     <span class="md-ellipsis">
       
-        例題1: 厳密解のわかるポアソン方程式（主役）
+        例題1：厳密解のわかるポアソン方程式
       
     </span>
   </a>
@@ -3537,7 +3559,7 @@
   <a href="#example-laplace" class="md-nav__link">
     <span class="md-ellipsis">
       
-        例題2: 上辺のみ加熱した定常温度分布
+        例題2：上辺だけを加熱した板
       
     </span>
   </a>
@@ -3550,7 +3572,7 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#_4" class="md-nav__link">
+  <a href="#_5" class="md-nav__link">
     <span class="md-ellipsis">
       
         各ページ・演習
@@ -3580,25 +3602,30 @@
 <h1 id="10">第10回: 偏微分方程式（ポアソン方程式）</h1>
 <h2 id="_1">今回の目標</h2>
 <ul>
-<li><strong>楕円型（elliptic）</strong>の偏微分方程式であるポアソン方程式が、時間発展のない<strong>定常問題</strong>であり、解くとは「巨大な連立1次方程式を解くこと」に他ならないと理解する</li>
-<li><strong>5点差分（five-point stencil）</strong>で2次元領域を離散化し、格子点の番号付けから<strong>疎行列（sparse matrix）</strong>の構造がどう決まるかを説明できるようになる</li>
-<li>第3回の<strong>直接法</strong>がなぜこの問題では破綻するのか、メモリと演算量の見積もりから定量的に示せるようになる</li>
-<li><strong>ヤコビ法・ガウス＝ザイデル法・SOR</strong> を行列を作らずに実装し、<strong>最適緩和係数</strong> <span class="arithmatex">\(\omega^*=2/(1+\sin\pi h)\)</span> の効果を実験で確かめられるようになる</li>
-<li>収束の速さを<strong>反復行列のスペクトル半径</strong>から予測し、共役勾配法を含めた4手法の計算量 <span class="arithmatex">\(O(N^4)\)</span> と <span class="arithmatex">\(O(N^3)\)</span> の違いを説明できるようになる</li>
+<li><strong>5点差分</strong>でポアソン方程式を離散化し、<strong>疎行列</strong>の構造を説明する</li>
+<li><strong>ヤコビ法・ガウス＝ザイデル法・SOR・共役勾配法</strong>を、行列を作らずに実装する</li>
+<li>同じ残差まで解く手間を比較し、格子を細かくしたときの<strong>総計算量</strong>の違いを確かめる</li>
 </ul>
-<h2 id="_2">時間発展から定常状態へ</h2>
-<p>第9回の拡散方程式は、初期状態から出発して解が時間とともに均されていく<strong>時間発展</strong>の問題だった。では、十分に長い時間が経って<strong>変化が止まった</strong>あとの状態はどうなるだろうか。<span class="arithmatex">\(\partial u/\partial t=0\)</span> とおけば</p>
+<h2 id="_2">拡散方程式の定常状態</h2>
+<p>第9回の拡散方程式は、初期状態から出発して解が時間とともに均されていく<strong>時間発展</strong>の問題だった。ここでは、発熱のある拡散方程式で、時間変化が止まった状態を考える。<span class="arithmatex">\(q\)</span> は発熱を表す項である。<span class="arithmatex">\(\partial_t u=0\)</span> とおくと</p>
 <div class="arithmatex">\[
-0 = \alpha\nabla^2 u + f
-\qquad\Longleftrightarrow\qquad
--\nabla^2 u = \frac{f}{\alpha}
+\partial_t u=\alpha\nabla^2u+q
+\quad\Longrightarrow\quad
+-\nabla^2u=\frac{q}{\alpha}
 \]</div>
-<p>となり、時間を含まない方程式が残る。これが<strong>ポアソン方程式（Poisson equation）</strong>である。2次元の直交座標では</p>
+<p>となり、時間を含まない方程式が残る。右辺を改めて <span class="arithmatex">\(f\)</span> と書くと、<strong>ポアソン方程式</strong>（Poisson equation）は</p>
 <div class="arithmatex">\[
--\nabla^2 u = -\left(\frac{\partial^2u}{\partial x^2}+\frac{\partial^2u}{\partial y^2}\right) = f(x,y)
+-\nabla^2u=-\left(\frac{\partial^2u}{\partial x^2}+\frac{\partial^2u}{\partial y^2}\right)=f(x,y)
 \]</div>
-<p>と書く。右辺 <span class="arithmatex">\(f\)</span> が恒等的にゼロの特別な場合を<strong>ラプラス方程式（Laplace equation）</strong>と呼ぶ。</p>
-<p>この方程式は第9回の分類表で<strong>楕円型</strong>にあたり、放物型・双曲型とは性格がまったく違う。</p>
+<p>となる。<span class="arithmatex">\(f=0\)</span> の場合を<strong>ラプラス方程式</strong>（Laplace equation）と呼ぶ。</p>
+<h2 id="_3">楕円型の境界値問題</h2>
+<p>ポアソン方程式は第9回の分類表で<strong>楕円型</strong>にあたり、求めるのは時間を含まない場 <span class="arithmatex">\(u(x,y)\)</span> である。</p>
+<ul>
+<li>必要な条件は、領域の<strong>全周の境界条件</strong>である</li>
+<li>境界値や右辺を変えると、領域全体の解が変わる</li>
+<li>離散化すると、<strong>すべての内点の値を同時に決める連立1次方程式</strong>になる</li>
+</ul>
+<p>放物型・双曲型と並べると、次のように性格が違う。</p>
 <table>
 <thead>
 <tr>
@@ -3628,10 +3655,10 @@
 <td>時刻を1つずつ進める</td>
 </tr>
 <tr>
-<td>情報の伝わり方</td>
-<td>有限の速さで拡散</td>
-<td><strong>瞬時に全域へ</strong></td>
-<td>有限の速さで伝播</td>
+<td>空間的な影響</td>
+<td>離れた場所にも直ちに及ぶ</td>
+<td><strong>境界値が領域全体の解を決める</strong></td>
+<td>特性に沿って有限の速さで伝わる</td>
 </tr>
 <tr>
 <td>数値解法の中心課題</td>
@@ -3641,46 +3668,47 @@
 </tr>
 </tbody>
 </table>
-<p>楕円型には「次の時刻」という概念がない。境界のどこか1点の値を変えれば、その影響は領域の隅々まで瞬時に及ぶ。したがって「時間を進める」ような逐次的な解法は存在せず、<strong>すべての格子点の値を同時に決める連立方程式</strong>を解くしかない。第10回の全体がこの一点に集約される。</p>
-<h2 id="from-week07">第7回の <span class="arithmatex">\(-y''=f\)</span> が2次元になっただけである</h2>
-<p>実は、この問題は第7回ですでに1次元版を解いている。<a href="../week07/#unifying-operator">第7回の境界値問題</a></p>
+<p>理想的な拡散方程式には伝播速度の有限な上限はなく、局所的な変化の影響は任意の正の時刻に離れた場所にも及ぶ。一方、楕円型の定常問題で境界値の影響が領域全体に及ぶというのは、時間をかけて伝わる過程ではなく、境界条件と内部の値が同時に関係していることを指す。</p>
+<p>反復の回数は物理的な時間ではない。ポアソン方程式そのものに「次の時刻」はない。補助的な時間を導入し、拡散方程式を定常状態まで進めて解を求める<strong>疑似時間法</strong>もあるが、本回では、得られた連立方程式を直接法・反復法で解く。</p>
+<h2 id="from-week07">1次元と2次元の違い</h2>
+<p>この問題の1次元版は、第7回ですでに解いている。<a href="../week07/#unifying-operator">第7回の境界値問題</a></p>
 <div class="arithmatex">\[
 -\frac{d^2y}{dx^2}=f(x),\qquad y(0)=y(1)=0
 \]</div>
-<p>を中心差分で離散化すると、対称三重対角の連立1次方程式 <span class="arithmatex">\(Ay=f\)</span> になった。ポアソン方程式はその<strong>空間次元を1つ増やしただけ</strong>である。</p>
-<p>ところが、次元が1つ増えるだけで問題の難しさは劇的に変わる。</p>
+<p>を中心差分で離散化すると、対称三重対角の連立1次方程式 <span class="arithmatex">\(Ay=f\)</span> になった。ポアソン方程式は、第7回の <span class="arithmatex">\(-y''=f\)</span> に空間の方向を1つ加えたものである。</p>
 <table>
 <thead>
 <tr>
-<th></th>
-<th>1次元（第7回）</th>
-<th>2次元（第10回）</th>
+<th>各方向を <span class="arithmatex">\(N\)</span> 分割</th>
+<th style="text-align: center;">1次元</th>
+<th style="text-align: center;">2次元</th>
 </tr>
 </thead>
 <tbody>
 <tr>
-<td>格子点（各方向 <span class="arithmatex">\(N\)</span> 分割）</td>
-<td><span class="arithmatex">\(N-1\)</span> 個</td>
-<td><span class="arithmatex">\((N-1)^2\)</span> 個</td>
+<td>内点の数</td>
+<td style="text-align: center;"><span class="arithmatex">\(N-1\)</span></td>
+<td style="text-align: center;"><span class="arithmatex">\((N-1)^2\)</span></td>
 </tr>
 <tr>
-<td>行列の形</td>
-<td>三重対角</td>
-<td><strong>帯行列</strong>（帯幅 <span class="arithmatex">\(N-1\)</span>）</td>
+<td>係数行列</td>
+<td style="text-align: center;">三重対角</td>
+<td style="text-align: center;">ブロック三重対角</td>
 </tr>
 <tr>
-<td>直接法の演算量</td>
-<td><span class="arithmatex">\(O(N)\)</span>（トーマス法）</td>
-<td><span class="arithmatex">\(O(N^4)\)</span>（帯行列向け）／<span class="arithmatex">\(O(N^6)\)</span>（素朴なガウス消去）</td>
+<td>行列の半帯幅</td>
+<td style="text-align: center;"><span class="arithmatex">\(1\)</span></td>
+<td style="text-align: center;"><span class="arithmatex">\(N-1\)</span></td>
 </tr>
 <tr>
-<td>実用的な解法</td>
-<td>直接法で十分</td>
-<td><strong>反復法が不可欠</strong></td>
+<td>自然順序の帯直接法</td>
+<td style="text-align: center;"><span class="arithmatex">\(O(N)\)</span></td>
+<td style="text-align: center;"><span class="arithmatex">\(O(N^4)\)</span></td>
 </tr>
 </tbody>
 </table>
-<p><span class="arithmatex">\(N=100\)</span> 程度の実用的な格子でも未知数は <span class="arithmatex">\(10^4\)</span> 個、<span class="arithmatex">\(N=1000\)</span> なら <span class="arithmatex">\(10^6\)</span> 個になる。第3回の冒頭で「<span class="arithmatex">\(n\)</span> が <span class="arithmatex">\(10^6\)</span> を超える連立1次方程式が現れる」と述べたが、その典型例がまさにこれである。第3回で学んだ<strong>定常反復法と共役勾配法</strong>は、この場面のために用意された道具だったといってよい。</p>
+<p>1次元ではトーマス法で解けた。2次元では、<strong>未知数と帯幅が同時に増える</strong>。</p>
+<p><span class="arithmatex">\(N=100\)</span> 程度の実用的な格子でも未知数は <span class="arithmatex">\(10^4\)</span> 個、<span class="arithmatex">\(N=1000\)</span> なら <span class="arithmatex">\(10^6\)</span> 個になる。第3回の冒頭で、微分方程式を離散化すると大規模な連立1次方程式が現れ、その次元は3次元問題では容易に <span class="arithmatex">\(10^6\)</span> を超えると述べた。その典型例がこれである。第3回で学んだ<strong>定常反復法と共役勾配法</strong>は、この場面で使う道具である。</p>
 <table>
 <thead>
 <tr>
@@ -3701,12 +3729,12 @@
 <td><a href="../week03/direct/">第3回（直接法）</a></td>
 </tr>
 <tr>
-<td>直接法が使えない理由</td>
-<td>fill-in とメモリ <span class="arithmatex">\(O(n^2)\)</span>・演算量 <span class="arithmatex">\(O(n^3)\)</span></td>
+<td>密・帯直接法の計算コスト</td>
+<td>fill-in とメモリ・演算量の増加</td>
 <td><a href="../week03/direct/">第3回（fill-in）</a></td>
 </tr>
 <tr>
-<td>ヤコビ法・ガウス＝ザイデル法・SOR</td>
+<td>ヤコビ法・ガウス＝ザイデル法・逐次過緩和法</td>
 <td>行列を作らず格子上で直接反復</td>
 <td><a href="../week03/iterative/">第3回（定常反復法）</a></td>
 </tr>
@@ -3717,54 +3745,65 @@
 </tr>
 <tr>
 <td>収束の速さの理論値</td>
-<td>反復行列の固有値（離散ラプラシアンの固有値から）</td>
+<td>反復行列の固有値（5点差分行列の固有値から）</td>
 <td><a href="../week07/eigenvalue/">第7回（固有値問題）</a></td>
 </tr>
 </tbody>
 </table>
-<h2 id="_3">ポアソン方程式が現れる場面</h2>
+<h2 id="_4">ポアソン方程式が現れる場面</h2>
 <ul>
 <li><strong>静電場</strong>：電位 <span class="arithmatex">\(\phi\)</span> と電荷密度 <span class="arithmatex">\(\rho\)</span> は <span class="arithmatex">\(-\nabla^2\phi=\rho/\varepsilon_0\)</span> で結ばれる。電荷のない領域ではラプラス方程式になる。</li>
-<li><strong>定常熱伝導</strong>：発熱体を含む基板・壁体の温度分布。<span class="arithmatex">\(-k\nabla^2 T=q\)</span>（<span class="arithmatex">\(q\)</span> は単位体積あたりの発熱量）。</li>
-<li><strong>非圧縮性流体</strong>：ナビエ＝ストークス方程式を数値的に解くとき、各時間ステップで<strong>圧力ポアソン方程式</strong>を解く必要がある。流体解析の計算時間の大半がここに費やされる。</li>
+<li><strong>定常熱伝導</strong>：発熱体を含む基板・壁体の温度分布。<span class="arithmatex">\(-k\nabla^2 T=Q\)</span>（<span class="arithmatex">\(Q\)</span> は単位体積あたりの発熱量、<span class="arithmatex">\(k\)</span> は熱伝導率）。</li>
+<li><strong>非圧縮性流体</strong>：ナビエ＝ストークス方程式を数値的に解くとき、各時間ステップで<strong>圧力ポアソン方程式</strong>を解く手法が広く使われる。各ステップで大規模な連立方程式の求解が必要になる。</li>
 <li><strong>重力ポテンシャル</strong>：<span class="arithmatex">\(\nabla^2\Phi=4\pi G\rho\)</span>。宇宙論的なシミュレーションの中心的な計算。</li>
 <li><strong>画像処理</strong>：勾配場から画像を復元するポアソン画像編集（合成した継ぎ目を目立たなくする手法）。</li>
 </ul>
-<p>いずれも「湧き出し <span class="arithmatex">\(f\)</span> が与えられたとき、境界条件のもとで釣り合う場を求める」という同じ構造をもつ。</p>
-<h2 id="2">本章を貫く2つの例題</h2>
-<p>以降のページでは、単位正方形 <span class="arithmatex">\(\Omega=[0,1]\times[0,1]\)</span> 上の次の2つの問題を繰り返し解く。各方向を <span class="arithmatex">\(N\)</span> 等分して <span class="arithmatex">\(h=1/N\)</span>、格子点を <span class="arithmatex">\((x_i,y_j)=(ih,jh)\)</span> とする。</p>
-<h3 id="example-sine">例題1: 厳密解のわかるポアソン方程式（主役）</h3>
+<p>いずれも「湧き出し <span class="arithmatex">\(f\)</span> が与えられたとき、境界条件のもとで釣り合う場を求める」という同じ構造をもつ。本回では、<strong>熱源と境界温度を与えて定常温度分布を求める</strong>例を使う。</p>
+<h2 id="2">本回で使う2つの例題</h2>
+<p>以降のページでは、単位正方形 <span class="arithmatex">\(\Omega=[0,1]^2\)</span> 上の次の2つの問題を繰り返し解く。各方向を <span class="arithmatex">\(N\)</span> 等分して <span class="arithmatex">\(h=1/N\)</span>、格子点を <span class="arithmatex">\((x_i,y_j)=(ih,jh)\)</span> とする。</p>
+<h3 id="example-sine">例題1：厳密解のわかるポアソン方程式</h3>
+<p>単位正方形の全周を <span class="arithmatex">\(u=0\)</span> に保つ。</p>
 <div class="arithmatex">\[
--\nabla^2 u = 2\pi^2\sin\pi x\,\sin\pi y,
-\qquad u=0 \ \ \text{on}\ \partial\Omega
+-\nabla^2u=2\pi^2\sin\pi x\,\sin\pi y,
+\qquad u|_{\partial\Omega}=0
 \]</div>
 <p>厳密解は</p>
 <div class="arithmatex">\[
 u(x,y)=\sin\pi x\,\sin\pi y
 \]</div>
-<p>である（実際に <span class="arithmatex">\(-\nabla^2(\sin\pi x\sin\pi y)=2\pi^2\sin\pi x\sin\pi y\)</span>）。最大値は中心の <span class="arithmatex">\(u(0.5,0.5)=1\)</span> 。厳密解がわかるので、<strong>離散化の精度（<span class="arithmatex">\(O(h^2)\)</span>）の検証</strong>に使う。</p>
-<p>この例題には、第9回の例題1と同じ都合のよさがある。<span class="arithmatex">\(\sin\pi x_i\sin\pi y_j\)</span> は<strong>5点差分行列 <span class="arithmatex">\(A\)</span> の固有ベクトルそのもの</strong>なので、離散系の性質を紙の上で追える。ただしそのぶん特殊でもあり、共役勾配法が<strong>わずか1反復</strong>で収束してしまう（誤差が固有ベクトル1本しか含まないため）。反復法の実力を測るには次の例題2 を使う。</p>
-<h3 id="example-laplace">例題2: 上辺のみ加熱した定常温度分布</h3>
+<p>である（実際に <span class="arithmatex">\(-\nabla^2(\sin\pi x\sin\pi y)=2\pi^2\sin\pi x\sin\pi y\)</span>）。中心の値は <span class="arithmatex">\(u(0.5,0.5)=1\)</span> である。厳密解がわかるので、<strong>離散化の精度</strong>（<span class="arithmatex">\(O(h^2)\)</span>）を確かめるために使う。</p>
+<p>この例題では、<span class="arithmatex">\(\sin\pi x_i\sin\pi y_j\)</span> が<strong>5点差分行列 <span class="arithmatex">\(A\)</span> の固有ベクトルそのもの</strong>なので、離散系の性質を式で追える。ただし、右辺が <span class="arithmatex">\(A\)</span> の固有ベクトルなので、初期値 <span class="arithmatex">\(0\)</span> から出発すると、共役勾配法は（丸め誤差を除けば）1反復で離散方程式の解に到達する（<a href="convergence/#cg-one-step">収束の理論と共役勾配法</a>）。反復法の比較には、多くの波数成分を含む次の例題2を使う。</p>
+<h3 id="example-laplace">例題2：上辺だけを加熱した板</h3>
+<p>熱源はなく、上辺を <span class="arithmatex">\(1\)</span>、残りの3辺を <span class="arithmatex">\(0\)</span> に保つ。</p>
 <div class="arithmatex">\[
-\nabla^2 u = 0,\qquad
+\nabla^2u=0,\qquad
 u(x,1)=1,\qquad u(x,0)=u(0,y)=u(1,y)=0
 \]</div>
-<p>正方形の板の上辺だけを <span class="arithmatex">\(1\)</span> に、残りの3辺を <span class="arithmatex">\(0\)</span> に保ったときの定常温度分布である（静電気なら、上の電極だけに電圧をかけたときの電位）。厳密解はフーリエ級数</p>
+<p>正方形の板の定常温度分布である（静電気なら、上の電極だけに電圧をかけたときの電位）。厳密解はフーリエ級数</p>
 <div class="arithmatex">\[
-u(x,y)=\frac{4}{\pi}\sum_{n=1,3,5,\dots}\frac{1}{n}\,\sin n\pi x\,\frac{\sinh n\pi y}{\sinh n\pi}
+u(x,y)=\frac{4}{\pi}\sum_{k=1,3,5,\dots}\frac{1}{k}\,\sin k\pi x\,\frac{\sinh k\pi y}{\sinh k\pi}
 \]</div>
-<p>で書ける。角 <span class="arithmatex">\((0,1)\)</span> と <span class="arithmatex">\((1,1)\)</span> で境界値が不連続なため、解はあらゆる波数の成分を含み、<strong>反復法の収束の速さを測る試験問題として現実的</strong>である。</p>
-<p>検証に使える便利な性質がある。対称性から中心の値は厳密に</p>
+<p>で書ける。上の2つの角 <span class="arithmatex">\((0,1)\)</span> と <span class="arithmatex">\((1,1)\)</span> では境界値が食い違い、解は多くの波数成分を含む。このため、<strong>反復法の速さの比較</strong>にはこちらを使う。</p>
+<p>角での境界値の選び方は内点の5点差分に影響しない。コードでは、上辺の点のうち内点に接する <span class="arithmatex">\(i=1,\dots,N-1\)</span> の値を <span class="arithmatex">\(1\)</span> とする。</p>
+<p>中心の値は、級数を計算しなくても求められる。上・右・下・左の1辺だけを <span class="arithmatex">\(1\)</span> にした4つの解を足す。</p>
+<ul>
+<li>方程式は線形なので、和もラプラス方程式を満たす</li>
+<li>和の境界値は全周で <span class="arithmatex">\(1\)</span> だから、和の解は一様に <span class="arithmatex">\(1\)</span> である</li>
+<li>回転対称性により、中心での4つの解の値は等しい</li>
+</ul>
+<p>したがって</p>
 <div class="arithmatex">\[
+4u(0.5,0.5)=1
+\quad\Longrightarrow\quad
 u(0.5,0.5)=\frac14
 \]</div>
-<p>である（4辺のうち1辺だけが <span class="arithmatex">\(1\)</span> なので、4通りの回転を足すと全体が <span class="arithmatex">\(1\)</span> になる：<span class="arithmatex">\(4u(0.5,0.5)=1\)</span>）。級数を足さずに1つの数値でコードを検証できる。</p>
-<h2 id="_4">各ページ・演習</h2>
+<p>である。級数を計算しなくても、この値でコードを検証できる。</p>
+<h2 id="_5">各ページ・演習</h2>
 <ul>
-<li><a href="discretization/">5点差分と疎行列</a> — 5点ステンシル・格子点の番号付け・疎行列の構造・直接法の限界（メモリと演算量の実測）</li>
-<li><a href="iterative/">定常反復法</a> — ヤコビ法・ガウス＝ザイデル法・SOR を行列を作らずに実装する・緩和係数の効果</li>
-<li><a href="convergence/">収束の理論と共役勾配法</a> — スペクトル半径による収束予測・最適 <span class="arithmatex">\(\omega^*\)</span> の導出・CG との比較・計算量の総括</li>
-<li><a href="exercises/">演習問題</a> — 5点差分の2次精度・中心の値の格子収束とリチャードソン外挿・ノイマン境界と適合条件</li>
+<li><a href="discretization/">5点差分と疎行列</a> — 正方形の格子と未知数・5点ステンシル・自然順序とブロック三重対角行列・境界値の移項・係数行列の性質・空間2次精度・直接法のコスト（メモリと演算量の見積もり）</li>
+<li><a href="iterative/">行列を作らない定常反復法</a> — 格子配列の添字・相対残差による収束判定・離散化誤差と反復誤差・ヤコビ法・ガウス＝ザイデル法・逐次過緩和法・最適な緩和係数</li>
+<li><a href="convergence/">収束の理論と共役勾配法</a> — 反復行列のスペクトル半径・5点差分行列の固有値と条件数・ヤコビ法とガウス＝ザイデル法の反復回数・逐次過緩和法の最適係数と反復回数・行列を作らない共役勾配法・総計算量の比較</li>
+<li><a href="exercises/">演習</a> — 上下の辺を断熱した板のポアソン方程式を、仮想格子点を使ってガウス＝ザイデル法で解き、厳密解と比べる</li>
 </ul>
 
 

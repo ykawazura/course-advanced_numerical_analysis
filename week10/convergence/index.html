@@ -2054,7 +2054,7 @@
   <span class="md-ellipsis">
     
   
-    定常反復法
+    行列を作らない定常反復法
   
 
     
@@ -2135,10 +2135,21 @@
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
       
         <li class="md-nav__item">
+  <a href="#error-iteration" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        誤差に対する反復式
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#spectral-radius" class="md-nav__link">
     <span class="md-ellipsis">
       
-        反復行列とスペクトル半径
+        スペクトル半径と反復回数
       
     </span>
   </a>
@@ -2149,30 +2160,19 @@
   <a href="#eigenvalues" class="md-nav__link">
     <span class="md-ellipsis">
       
-        離散ラプラシアンの固有値
+        5点差分行列の固有値
       
     </span>
   </a>
   
-    <nav class="md-nav" aria-label="離散ラプラシアンの固有値">
+    <nav class="md-nav" aria-label="5点差分行列の固有値">
       <ul class="md-nav__list">
         
           <li class="md-nav__item">
-  <a href="#rho-jacobi" class="md-nav__link">
+  <a href="#condition-number" class="md-nav__link">
     <span class="md-ellipsis">
       
-        ヤコビ法のスペクトル半径
-      
-    </span>
-  </a>
-  
-</li>
-        
-          <li class="md-nav__item">
-  <a href="#optimal-omega" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        ガウス＝ザイデル法と SOR
+        格子と条件数
       
     </span>
   </a>
@@ -2185,10 +2185,137 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#rho-jacobi" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        ヤコビ法のスペクトル半径
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#jacobi-gs-iterations" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        ヤコビ法とGS法の反復回数
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#optimal-omega" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        SORの最適係数とスペクトル半径
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#sor-iterations" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        最適SORの反復回数
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#theory-vs-measured" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        理論値と実測値の比較
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#cg" class="md-nav__link">
     <span class="md-ellipsis">
       
-        共役勾配法——行列を作らずに
+        行列を作らない共役勾配法
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="行列を作らない共役勾配法">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#cg_1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        CGの初期化と解の更新
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#cg_2" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        CGの探索方向の更新
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#cg_3" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        CGで使う行列ベクトル積
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#cg-one-step" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        正弦波の例題ではCGが1回で終わる
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#history" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4手法の相対残差の履歴
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#scaling" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        格子を細かくしたときの反復回数
       
     </span>
   </a>
@@ -2199,7 +2326,7 @@
   <a href="#complexity" class="md-nav__link">
     <span class="md-ellipsis">
       
-        計算量の総括
+        総計算量の比較
       
     </span>
   </a>
@@ -3489,10 +3616,21 @@
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
       
         <li class="md-nav__item">
+  <a href="#error-iteration" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        誤差に対する反復式
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#spectral-radius" class="md-nav__link">
     <span class="md-ellipsis">
       
-        反復行列とスペクトル半径
+        スペクトル半径と反復回数
       
     </span>
   </a>
@@ -3503,30 +3641,19 @@
   <a href="#eigenvalues" class="md-nav__link">
     <span class="md-ellipsis">
       
-        離散ラプラシアンの固有値
+        5点差分行列の固有値
       
     </span>
   </a>
   
-    <nav class="md-nav" aria-label="離散ラプラシアンの固有値">
+    <nav class="md-nav" aria-label="5点差分行列の固有値">
       <ul class="md-nav__list">
         
           <li class="md-nav__item">
-  <a href="#rho-jacobi" class="md-nav__link">
+  <a href="#condition-number" class="md-nav__link">
     <span class="md-ellipsis">
       
-        ヤコビ法のスペクトル半径
-      
-    </span>
-  </a>
-  
-</li>
-        
-          <li class="md-nav__item">
-  <a href="#optimal-omega" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        ガウス＝ザイデル法と SOR
+        格子と条件数
       
     </span>
   </a>
@@ -3539,10 +3666,137 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#rho-jacobi" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        ヤコビ法のスペクトル半径
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#jacobi-gs-iterations" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        ヤコビ法とGS法の反復回数
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#optimal-omega" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        SORの最適係数とスペクトル半径
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#sor-iterations" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        最適SORの反復回数
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#theory-vs-measured" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        理論値と実測値の比較
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#cg" class="md-nav__link">
     <span class="md-ellipsis">
       
-        共役勾配法——行列を作らずに
+        行列を作らない共役勾配法
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="行列を作らない共役勾配法">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#cg_1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        CGの初期化と解の更新
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#cg_2" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        CGの探索方向の更新
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#cg_3" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        CGで使う行列ベクトル積
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#cg-one-step" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        正弦波の例題ではCGが1回で終わる
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#history" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4手法の相対残差の履歴
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#scaling" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        格子を細かくしたときの反復回数
       
     </span>
   </a>
@@ -3553,7 +3807,7 @@
   <a href="#complexity" class="md-nav__link">
     <span class="md-ellipsis">
       
-        計算量の総括
+        総計算量の比較
       
     </span>
   </a>
@@ -3622,94 +3876,125 @@
 
 
 <h1 id="_1">収束の理論と共役勾配法</h1>
-<p>前ページでは3手法の反復回数を実測しただけだった。<span class="arithmatex">\(3817\)</span> 回・<span class="arithmatex">\(1910\)</span> 回・<span class="arithmatex">\(120\)</span> 回という数字がどこから来るのか、そして格子を細かくしたときにどう増えるのか——これらは<strong>紙の上で予測できる</strong>。本ページでは離散ラプラシアンの固有値からスペクトル半径を求め、最適緩和係数 <span class="arithmatex">\(\omega^*=2/(1+\sin\pi h)\)</span> を導く。さらに<a href="../../week03/cg/">第3回の共役勾配法</a>を行列を作らずに実装し、4手法の計算量を総括する。</p>
-<h2 id="spectral-radius">反復行列とスペクトル半径</h2>
-<p>第3回で見たとおり、定常反復法は</p>
+<p>前ページでは、ヤコビ法・ガウス＝ザイデル法（GS法）・SOR の反復回数を比較した。本ページでは、5点差分行列と反復行列の固有値から、格子を細かくしたときの反復回数の増え方を見積もる。単位正方形の5点差分に対する最適緩和係数 <span class="arithmatex">\(\omega^*=2/(1+\sin\pi h)\)</span> も示す。さらに<a href="../../week03/cg/">第3回の共役勾配法</a>を行列を作らずに実装し、手法ごとの総計算量を比較する。</p>
+<h2 id="error-iteration">誤差に対する反復式</h2>
+<p>第3回で見たとおり、定常反復法は <span class="arithmatex">\(u^{(k+1)}=Mu^{(k)}+c\)</span> の形をしている。離散系の解を <span class="arithmatex">\(u^*\)</span> とすると</p>
 <div class="arithmatex">\[
-u^{(k+1)}=Mu^{(k)}+c
+u^*=Mu^*+c
 \]</div>
-<p>の形をしている。真の解 <span class="arithmatex">\(u^*\)</span> は <span class="arithmatex">\(u^*=Mu^*+c\)</span> を満たすので、誤差 <span class="arithmatex">\(e^{(k)}=u^{(k)}-u^*\)</span> は</p>
+<p>が成り立つ。この2式の差をとると</p>
 <div class="arithmatex">\[
-e^{(k)}=M^k e^{(0)}
+e^{(k+1)}=Me^{(k)},\qquad e^{(k)}=u^{(k)}-u^*
 \]</div>
-<p>と、<strong>反復行列 <span class="arithmatex">\(M\)</span> を <span class="arithmatex">\(k\)</span> 回かけたもの</strong>になる。したがって収束するかどうか、そしてどれくらい速いかは、<span class="arithmatex">\(M\)</span> の<strong>スペクトル半径（spectral radius）</strong> <span class="arithmatex">\(\rho(M)=\max_i\lvert\mu_i\rvert\)</span> だけで決まる。</p>
+<p>となり、したがって</p>
 <div class="arithmatex">\[
-\lVert e^{(k)}\rVert\sim\rho(M)^k\lVert e^{(0)}\rVert
+e^{(k)}=M^ke^{(0)}
 \]</div>
-<p>相対残差を <span class="arithmatex">\(\varepsilon\)</span> まで落とすのに必要な反復回数は、<span class="arithmatex">\(\rho^k=\varepsilon\)</span> を解いて</p>
+<p>である。誤差は<strong>反復行列 <span class="arithmatex">\(M\)</span> を <span class="arithmatex">\(k\)</span> 回かけたもの</strong>になるので、<span class="arithmatex">\(M\)</span> が誤差をどれだけ縮めるかを調べればよい。</p>
+<h2 id="spectral-radius">スペクトル半径と反復回数</h2>
+<p>反復行列 <span class="arithmatex">\(M\)</span> の固有値を <span class="arithmatex">\(\mu_i\)</span> とし、<strong>スペクトル半径</strong>（spectral radius）を</p>
 <div class="arithmatex">\[
-k \approx \frac{\ln\varepsilon}{\ln\rho}
+\rho(M)=\max_i\lvert\mu_i\rvert
 \]</div>
-<p>である。<span class="arithmatex">\(\rho\)</span> が <span class="arithmatex">\(1\)</span> に近いほど分母が小さくなり、<span class="arithmatex">\(k\)</span> は爆発的に増える。</p>
-<h2 id="eigenvalues">離散ラプラシアンの固有値</h2>
-<p>5点差分行列 <span class="arithmatex">\(A\)</span> の固有ベクトルは、<a href="../../week07/eigenvalue/#inverse-power">第7回の1次元の場合</a>と同じ形をしている。<span class="arithmatex">\(k,l=1,\dots,N-1\)</span> について</p>
+<p>と定義する。どの初期誤差からも収束するための必要十分条件は <span class="arithmatex">\(\rho(M)&lt;1\)</span> である。<span class="arithmatex">\(M\)</span> が対角化可能な場合は、ある定数 <span class="arithmatex">\(C\)</span> によって</p>
+<div class="arithmatex">\[
+\lVert e^{(k)}\rVert\le C\rho(M)^k\lVert e^{(0)}\rVert
+\]</div>
+<p>と評価できる。</p>
+<p>漸近的に誤差が <span class="arithmatex">\(\rho^k\)</span> に比例して減る場合、相対残差も同じ比で減ると見積もれば、目標 <span class="arithmatex">\(\varepsilon\)</span> までの反復回数は</p>
+<div class="arithmatex">\[
+k\approx\frac{\ln\varepsilon}{\ln\rho}
+\]</div>
+<p>となる。<span class="arithmatex">\(\rho\)</span> が <span class="arithmatex">\(1\)</span> に近いほど分母の絶対値が小さくなり、反復が遅い。</p>
+<p>この見積もりは係数 <span class="arithmatex">\(C\)</span> や過渡的な振る舞いを省いている。有限の反復回数は、初期誤差に含まれる成分にも依存する。対角化できない場合には <span class="arithmatex">\(k\rho^k\)</span> などの多項式因子が現れ、後で見る最適SORでは、その影響で予測より反復が増える。</p>
+<h2 id="eigenvalues">5点差分行列の固有値</h2>
+<p>5点差分行列 <span class="arithmatex">\(A\)</span> の固有ベクトルは、<a href="../../week07/eigenvalue/#inverse-power">第7回の1次元の場合</a>の正弦を2方向で掛けた形になる。</p>
 <div class="arithmatex">\[
 v^{(k,l)}_{i,j}=\sin(k\pi x_i)\,\sin(l\pi y_j)
 \]</div>
-<p>を5点ステンシルに代入すると、和の公式から</p>
+<p>これを5点ステンシルへ代入すると、和の公式から</p>
 <div class="arithmatex">\[
-\lambda_{k,l}=\frac{4}{h^2}\left(\sin^2\frac{k\pi h}{2}+\sin^2\frac{l\pi h}{2}\right)
+\lambda_{k,l}=\frac{4}{h^2}\left(\sin^2\frac{k\pi h}{2}+\sin^2\frac{l\pi h}{2}\right),
+\qquad k,l=1,\dots,N-1
 \]</div>
-<p>が得られる。<span class="arithmatex">\(x\)</span> 方向と <span class="arithmatex">\(y\)</span> 方向の1次元の固有値がそのまま足し合わされる形である。すべて正なので <span class="arithmatex">\(A\)</span> は<strong>正定値</strong>であり、共役勾配法の適用条件を満たす。</p>
-<p>両端の値を見ておく。</p>
+<p>が得られる。<span class="arithmatex">\(x\)</span> 方向と <span class="arithmatex">\(y\)</span> 方向の1次元の固有値が足される形である。すべて正であり、対称行列 <span class="arithmatex">\(A\)</span> は<strong>正定値</strong>である。したがって共役勾配法の適用条件を満たす。</p>
+<h3 id="condition-number">格子と条件数</h3>
+<p>最小固有値は有限の値に近づくが、最大固有値は <span class="arithmatex">\(h^{-2}\)</span> に比例して増える。</p>
 <div class="arithmatex">\[
 \lambda_{\min}=\lambda_{1,1}=\frac{8}{h^2}\sin^2\frac{\pi h}{2}\;\to\;2\pi^2,
 \qquad
-\lambda_{\max}=\lambda_{N-1,N-1}\;\to\;\frac{8}{h^2}
+\lambda_{\max}=\lambda_{N-1,N-1}=\frac{8}{h^2}\cos^2\frac{\pi h}{2}\;\sim\;\frac{8}{h^2}
 \]</div>
 <p>したがって条件数は</p>
 <div class="arithmatex">\[
-\kappa(A)=\frac{\lambda_{\max}}{\lambda_{\min}}\approx\frac{4}{\pi^2h^2}=O(N^2)
+\kappa(A)=\frac{\lambda_{\max}}{\lambda_{\min}}=\cot^2\frac{\pi h}{2}\approx\frac{4}{\pi^2h^2}=O(N^2)
 \]</div>
-<p><strong>格子を細かくするほど悪条件になる</strong>。これが、あらゆる反復法が <span class="arithmatex">\(N\)</span> とともに苦しくなる根本原因である。</p>
-<h3 id="rho-jacobi">ヤコビ法のスペクトル半径</h3>
-<p>ヤコビ法の反復行列は <span class="arithmatex">\(M_J=D^{-1}(L+U)=I-\dfrac{h^2}{4}A\)</span> なので、固有値は</p>
+<p>となる。<strong>格子を細かくすると悪条件になる</strong>。これが今回の反復法の手間が増える原因となる。以下では、定常反復法と<a href="#cg">共役勾配法</a>のそれぞれについて、格子数と反復回数の関係を調べる。</p>
+<h2 id="rho-jacobi">ヤコビ法のスペクトル半径</h2>
+<p><span class="arithmatex">\(A\)</span> の対角成分は <span class="arithmatex">\(4/h^2\)</span> なので、ヤコビ法の反復行列は <span class="arithmatex">\(M_J=D^{-1}(L+U)=I-\dfrac{h^2}{4}A\)</span> となる。固有ベクトルは <span class="arithmatex">\(A\)</span> と共通で、固有値は</p>
 <div class="arithmatex">\[
 \mu_{k,l}=1-\frac{h^2}{4}\lambda_{k,l}
 =1-\sin^2\frac{k\pi h}{2}-\sin^2\frac{l\pi h}{2}
 =\frac{\cos k\pi h+\cos l\pi h}{2}
 \]</div>
-<p>最大絶対値は <span class="arithmatex">\(k=l=1\)</span>（および <span class="arithmatex">\(k=l=N-1\)</span>、符号が逆）で達成され、</p>
+<p>である。最大絶対値は <span class="arithmatex">\((k,l)=(1,1)\)</span> と <span class="arithmatex">\((N-1,N-1)\)</span> で達成され（後者は符号が逆）、</p>
 <div class="arithmatex">\[
 \boxed{\;\rho_J=\cos\pi h\;}
 \]</div>
-<p><span class="arithmatex">\(h\)</span> が小さいとき <span class="arithmatex">\(\cos\pi h\approx1-\pi^2h^2/2\)</span> なので <span class="arithmatex">\(-\ln\rho_J\approx\pi^2h^2/2\)</span>、したがって</p>
-<div class="arithmatex">\[
-k_J\approx\frac{2\lvert\ln\varepsilon\rvert}{\pi^2h^2}=O(N^2)
-\]</div>
-<p><strong>格子を2倍細かくすると反復回数は4倍</strong>になる。</p>
+<p>となる。</p>
 <div class="admonition note">
-<p class="admonition-title">収束を止めるのは「最も滑らかなモード」——ただし素のヤコビ法は高周波も落とせない</p>
-<p><span class="arithmatex">\(\rho_J\)</span> を与えるのは <span class="arithmatex">\(k=l=1\)</span> のモード、つまり領域全体に広がる<strong>最も滑らかな</strong>成分である。1回の反復で情報は隣の格子点までしか伝わらず、端から端まで届くのに <span class="arithmatex">\(N\)</span> 回かかるので、長い波長の誤差はなかなか動かない。</p>
-<p>ただし「高周波なら速く消える」と早合点してはいけない。<span class="arithmatex">\(k=l=N-1\)</span> とすると <span class="arithmatex">\(\cos(N-1)\pi h=\cos(\pi-\pi h)=-\cos\pi h\)</span> なので</p>
+<p class="admonition-title">最も滑らかな成分と格子ごとに符号が変わる成分の両方が遅い</p>
+<p><span class="arithmatex">\(\rho_J\)</span> を与える <span class="arithmatex">\((k,l)=(1,1)\)</span> の成分は、領域全体に広がる<strong>最も滑らかな</strong>成分である。1回の反復で情報は隣の格子点までしか伝わらず、端から端まで届くのに <span class="arithmatex">\(N\)</span> 回かかるので、長い波長の誤差はなかなか動かない。</p>
+<p>ただし、素のヤコビ法で高波数の成分がすべて速く消えるわけではない。<span class="arithmatex">\(k=l=N-1\)</span> とすると <span class="arithmatex">\(\cos(N-1)\pi h=\cos(\pi-\pi h)=-\cos\pi h\)</span> なので</p>
 <div class="arithmatex">\[
 \mu_{N-1,N-1}=-\cos\pi h,
 \qquad \lvert\mu_{N-1,N-1}\rvert=\rho_J
 \]</div>
-<p>となり、<strong>最も激しく振動する市松模様の成分は、最も滑らかな成分とまったく同じ速さでしか減らない</strong>（毎回符号が入れ替わるだけである）。上で「最大絶対値は <span class="arithmatex">\(k=l=1\)</span> と <span class="arithmatex">\(k=l=N-1\)</span> の両方で達成される」と書いたのはこのことである。素のヤコビ法が素早く消せるのは <span class="arithmatex">\(\mu\approx0\)</span> となる<strong>中間の</strong>波数（<span class="arithmatex">\(k\)</span> か <span class="arithmatex">\(l\)</span> が <span class="arithmatex">\(N/2\)</span> 付近）だけで、両端は落ちない。</p>
-<p>高周波を確実にならすには、更新量に <span class="arithmatex">\(0&lt;\omega&lt;1\)</span> を掛ける<strong>緩和つきヤコビ法</strong>（damped Jacobi）を使う。反復行列は <span class="arithmatex">\(M_\omega=(1-\omega)I+\omega M_J\)</span>、固有値は <span class="arithmatex">\(1-\omega(1-\mu)\)</span> となり、高周波側（<span class="arithmatex">\(k\)</span> または <span class="arithmatex">\(l\)</span> が <span class="arithmatex">\(N/2\)</span> 以上）での最大絶対値は <span class="arithmatex">\(\omega=4/5\)</span> のとき <span class="arithmatex">\(3/5\)</span> で最小になる（1次元なら <span class="arithmatex">\(\omega=2/3\)</span> で <span class="arithmatex">\(1/3\)</span>）。ガウス＝ザイデル法は緩和なしでも高周波側の減衰率が <span class="arithmatex">\(1/2\)</span> 程度あり、そのままで高周波をならす働きをもつ。</p>
-<p>「高周波は数回でならせるが、滑らかな成分は残る」という状況を作れれば、残った滑らかな誤差は<strong>粗い格子</strong>（そこでは相対的に高周波に見える）で処理できる。この考えを再帰的に適用したのがマルチグリッド法（multigrid method）である。本講義では扱わないが、ポアソン方程式を <span class="arithmatex">\(O(n)\)</span> で解く最適な手法として知られている。マルチグリッドの平滑化に素のヤコビ法ではなく緩和つきヤコビ法や GS を使うのは、まさに上で見た理由による。</p>
+<p>となる。<strong>格子ごとに符号が変わる成分は、最も滑らかな成分と同じ速さでしか減らない</strong>（毎回符号が入れ替わるだけである）。上で「最大絶対値は <span class="arithmatex">\((1,1)\)</span> と <span class="arithmatex">\((N-1,N-1)\)</span> で達成される」と書いたのはこのことである。素のヤコビ法が素早く消せるのは、<span class="arithmatex">\(\cos k\pi h+\cos l\pi h\approx0\)</span> となり、<span class="arithmatex">\(\mu\approx0\)</span> になる成分である。</p>
+<p>以下は補足である。高波数の成分をならすには、更新量に <span class="arithmatex">\(0&lt;\omega&lt;1\)</span> を掛ける<strong>緩和つきヤコビ法</strong>（damped Jacobi）を使う。反復行列は <span class="arithmatex">\(M_\omega=(1-\omega)I+\omega M_J\)</span>、固有値は <span class="arithmatex">\(1-\omega(1-\mu)\)</span> となる。高波数側を <span class="arithmatex">\(k\)</span> または <span class="arithmatex">\(l\)</span> が <span class="arithmatex">\(N/2\)</span> 以上の成分とすると、<span class="arithmatex">\(-1\le\mu\le1/2\)</span> の範囲に入る。この区間での減衰率の上界は、<span class="arithmatex">\(\omega=4/5\)</span> のとき <span class="arithmatex">\(3/5\)</span> になる（1次元では <span class="arithmatex">\(-1\le\mu\le0\)</span> に対して <span class="arithmatex">\(\omega=2/3\)</span> のとき <span class="arithmatex">\(1/3\)</span>）。GS法にも、高波数の誤差をならす平滑化作用がある。</p>
+<p>「高波数の成分は数回でならせるが、滑らかな成分は残る」という状況を作れれば、残った滑らかな誤差は<strong>粗い格子</strong>（そこでは相対的に高波数に見える）で処理できる。この考えを再帰的に適用したのがマルチグリッド法（multigrid method）である。本講義では扱わないが、ポアソン方程式を <span class="arithmatex">\(O(n)\)</span> で解く手法として知られている。マルチグリッドの平滑化に素のヤコビ法ではなく緩和つきヤコビ法や GS法を使うのは、上で見た理由による。</p>
 </div>
-<h3 id="optimal-omega">ガウス＝ザイデル法と SOR</h3>
-<p><span class="arithmatex">\(A\)</span> のように<strong>性質 A（property A）</strong>をもつ行列——赤黒の市松模様に2色塗り分けできる行列——については、ヤング（Young）の理論により次が成り立つ。</p>
+<h2 id="jacobi-gs-iterations">ヤコビ法とGS法の反復回数</h2>
+<p><span class="arithmatex">\(h\)</span> が小さいとき <span class="arithmatex">\(\cos\pi h\approx1-\pi^2h^2/2\)</span> なので <span class="arithmatex">\(-\ln\rho_J\approx\pi^2h^2/2\)</span> となり、</p>
+<div class="arithmatex">\[
+k_J\approx\frac{2\lvert\ln\varepsilon\rvert}{\pi^2h^2}=O(N^2)
+\]</div>
+<p>である。格子を2倍細かくすると、反復回数はおよそ4倍になる。</p>
+<p>今回の格子と自然順序（左から右、下から上への走査）では、GS法について</p>
 <div class="arithmatex">\[
 \rho_{\text{GS}}=\rho_J^2=\cos^2\pi h
+\quad\Longrightarrow\quad
+\ln\rho_{\text{GS}}=2\ln\rho_J
 \]</div>
-<p><span class="arithmatex">\(\ln\rho_{\text{GS}}=2\ln\rho_J\)</span> なので、必要な反復回数は<strong>ちょうど半分</strong>になる。前ページの <span class="arithmatex">\(3817\)</span> 回と <span class="arithmatex">\(1910\)</span> 回、その比 <span class="arithmatex">\(2.00\)</span> の正体がこれである。</p>
-<p>同じ理論から、SOR の最適緩和係数とそのスペクトル半径も決まる。</p>
+<p>が成り立つ（次節のヤング（Young）の理論から従う）。必要な反復回数は<strong>漸近的に約半分</strong>だが、どちらも <span class="arithmatex">\(O(N^2)\)</span> である。前ページの <span class="arithmatex">\(3817\)</span> 回と <span class="arithmatex">\(1910\)</span> 回も、その比は約 <span class="arithmatex">\(2.00\)</span> である。ただし、過渡的な減衰や整数への切り上げがあるので、有限の反復回数が厳密に半分になるとは限らない。</p>
+<h2 id="optimal-omega">SORの最適係数とスペクトル半径</h2>
+<p>今回の5点差分と走査順序では、Youngの理論から</p>
 <div class="arithmatex">\[
-\omega^*=\frac{2}{1+\sqrt{1-\rho_J^2}}=\frac{2}{1+\sin\pi h},
-\qquad
-\rho_{\text{SOR}}=\omega^*-1=\frac{1-\sin\pi h}{1+\sin\pi h}
+\omega^*=\frac{2}{1+\sqrt{1-\rho_J^2}},\qquad
+\rho_{\text{SOR}}=\omega^*-1
 \]</div>
-<p>（<span class="arithmatex">\(\rho_J=\cos\pi h\)</span> なので <span class="arithmatex">\(\sqrt{1-\rho_J^2}=\sin\pi h\)</span> となる。）ここが決定的である。<span class="arithmatex">\(h\)</span> が小さいとき</p>
+<p>となる。<span class="arithmatex">\(\rho_J=\cos\pi h\)</span> を代入すると、<span class="arithmatex">\(\sqrt{1-\rho_J^2}=\sin\pi h\)</span> なので</p>
+<div class="arithmatex">\[
+\omega^*=\frac{2}{1+\sin\pi h},\qquad
+\rho_{\text{SOR}}=\frac{1-\sin\pi h}{1+\sin\pi h}
+\]</div>
+<p>が得られる。これらの式は今回の格子と走査順序についての結果であり、一般の行列や順序にそのまま適用できるわけではない。</p>
+<h2 id="sor-iterations">最適SORの反復回数</h2>
+<p><span class="arithmatex">\(h\)</span> が小さいとき <span class="arithmatex">\(\sin\pi h\approx\pi h\)</span> なので</p>
 <div class="arithmatex">\[
 \rho_{\text{SOR}}\approx1-2\pi h
 \quad\Longrightarrow\quad
 k_{\text{SOR}}\approx\frac{\lvert\ln\varepsilon\rvert}{2\pi h}=O(N)
 \]</div>
-<p><strong><span class="arithmatex">\(\rho\)</span> の <span class="arithmatex">\(1\)</span> からのずれが <span class="arithmatex">\(O(h^2)\)</span> から <span class="arithmatex">\(O(h)\)</span> に変わる</strong>。この1桁の違いが、反復回数を <span class="arithmatex">\(O(N^2)\)</span> から <span class="arithmatex">\(O(N)\)</span> へ落とす。<span class="arithmatex">\(\omega\)</span> という1つのパラメータを正しく選ぶだけで、計算量のオーダーそのものが改善されるのである。</p>
-<p>理論値と実測値を並べる（相対残差 <span class="arithmatex">\(&lt;10^{-8}\)</span>、<a href="../#example-sine">例題1</a>）。実測の <span class="arithmatex">\(\rho\)</span> は、収束直前の残差比 <span class="arithmatex">\(\lVert r^{(k)}\rVert/\lVert r^{(k-1)}\rVert\)</span> を取ったものである。</p>
+<p>となる。</p>
+<ul>
+<li>ヤコビ法・GS法では <span class="arithmatex">\(1-\rho=O(h^2)\)</span></li>
+<li>最適SORでは <span class="arithmatex">\(1-\rho=O(h)\)</span></li>
+</ul>
+<p><strong>反復回数の増え方が <span class="arithmatex">\(O(N^2)\)</span> から <span class="arithmatex">\(O(N)\)</span> に変わる</strong>。<span class="arithmatex">\(\omega\)</span> という1つのパラメータを正しく選ぶだけで、反復回数のオーダーが改善される。</p>
+<p>これは固定した許容残差での漸近的な目安である。最適値 <span class="arithmatex">\(\omega=\omega^*\)</span> では反復行列に非自明なジョルダンブロックが現れ、対角化できない。誤差の減衰には <span class="arithmatex">\(k\rho^k\)</span> のような多項式因子が関係するので、<span class="arithmatex">\(\ln\varepsilon/\ln\rho\)</span> だけでは実際の回数を過小評価する。</p>
+<h2 id="theory-vs-measured">理論値と実測値の比較</h2>
+<p>理論値と実測値を並べる（相対残差 <span class="arithmatex">\(&lt;10^{-8}\)</span>、<a href="../#example-sine">例題1</a>、<a href="#result">実行結果</a>）。実測の <span class="arithmatex">\(\rho\)</span> は、収束直前の残差比 <span class="arithmatex">\(\lVert r^{(k)}\rVert/\lVert r^{(k-1)}\rVert\)</span> を取ったものである。</p>
 <table>
 <thead>
 <tr>
@@ -3756,7 +4041,7 @@ k_{\text{SOR}}\approx\frac{\lvert\ln\varepsilon\rvert}{2\pi h}=O(N)
 </tr>
 </tbody>
 </table>
-<p><strong>6桁すべて一致している</strong>。理論はここまで正確に当たる。反復回数の予測 <span class="arithmatex">\(k\approx\ln\varepsilon/\ln\rho\)</span> も確かめておこう。</p>
+<p><span class="arithmatex">\(\rho_J\)</span> と <span class="arithmatex">\(\rho_{\text{GS}}\)</span> の理論値と実測値は、表示した小数点以下6桁で一致している。反復回数の目安 <span class="arithmatex">\(k\approx\ln\varepsilon/\ln\rho\)</span> も確かめておこう。</p>
 <table>
 <thead>
 <tr>
@@ -3808,33 +4093,77 @@ k_{\text{SOR}}\approx\frac{\lvert\ln\varepsilon\rvert}{2\pi h}=O(N)
 </tr>
 </tbody>
 </table>
-<p>ヤコビ法とガウス＝ザイデル法はほぼ完璧に当たる。SOR だけは実測が予測の約 <span class="arithmatex">\(1.3\)</span> 倍になっているが、これは理論が間違っているのではない。<span class="arithmatex">\(\omega=\omega^*\)</span> のとき SOR の反復行列は<strong>対角化できない</strong>（固有値が重なり、ジョルダン標準形になる）ため、誤差は <span class="arithmatex">\(\rho^k\)</span> ではなく <span class="arithmatex">\(k\rho^k\)</span> のように減る。漸近的な傾きは正しく、初期の立ち上がりのぶんだけ余計にかかるのである。<span class="arithmatex">\(O(N)\)</span> というオーダーの予測は、実測が <span class="arithmatex">\(29\to60\to120\to241\)</span> とほぼ倍々になることで裏づけられている。</p>
-<h2 id="cg">共役勾配法——行列を作らずに</h2>
-<p><span class="arithmatex">\(A\)</span> は対称正定値なので、<a href="../../week03/cg/">第3回の共役勾配法（CG）</a>が使える。CG が必要とするのは行列そのものではなく<strong>行列ベクトル積 <span class="arithmatex">\(Ap\)</span> だけ</strong>であり、5点差分ならこれは1行で書ける。</p>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="n">Ap</span><span class="p">[</span><span class="n">k</span><span class="p">]</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">(</span><span class="mf">4.0</span><span class="o">*</span><span class="n">p</span><span class="p">[</span><span class="n">k</span><span class="p">]</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="n">p</span><span class="p">[</span><span class="n">k</span><span class="mi">-1</span><span class="p">]</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="n">p</span><span class="p">[</span><span class="n">k</span><span class="o">+</span><span class="mi">1</span><span class="p">]</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="n">p</span><span class="p">[</span><span class="n">k</span><span class="o">-</span><span class="n">M</span><span class="p">]</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="n">p</span><span class="p">[</span><span class="n">k</span><span class="o">+</span><span class="n">M</span><span class="p">])</span><span class="w"> </span><span class="o">/</span><span class="w"> </span><span class="n">h2</span><span class="p">;</span>
-</code></pre></div>
-<p>このように行列を保持しない実装を <strong>matrix-free</strong> と呼ぶ。必要な作業配列は <span class="arithmatex">\(u,\ r,\ p,\ Ap\)</span> の4本だけ、メモリは <span class="arithmatex">\(O(n)\)</span> で済む。</p>
-<p>CG の反復回数は第3回で述べたとおり条件数の<strong>平方根</strong>で決まる。</p>
-<div class="arithmatex">\[
-k_{\text{CG}}=O\!\left(\sqrt{\kappa(A)}\right)=O\!\left(\frac{2}{\pi h}\right)=O(N)
-\]</div>
-<p>SOR と同じ <span class="arithmatex">\(O(N)\)</span> である。しかも CG には決定的な利点がある。</p>
+<p>ヤコビ法とGS法では、この見積もりに近い反復回数になっている。最適SORの実測は見積もりの約 <span class="arithmatex">\(1.3\)</span> 倍であり、前節で述べた多項式因子の影響である。それでも、実測の <span class="arithmatex">\(29\to60\to120\to241\)</span> という増え方は、反復回数を <span class="arithmatex">\(O(N)\)</span> とする見積もりと整合する。</p>
+<h2 id="cg">行列を作らない共役勾配法</h2>
+<p><strong>共役勾配法</strong>（Conjugate Gradient method, <strong>CG</strong>）は、対称正定値の系に使える（<a href="../../week03/cg/">第3回</a>）。5点差分行列 <span class="arithmatex">\(A\)</span> は対称正定値なので、そのまま適用できる。</p>
 <ul>
-<li><strong>調整すべきパラメータがない</strong>。SOR は <span class="arithmatex">\(\omega^*\)</span> を知っていなければ性能が出ないが、CG は何も指定しなくてよい。</li>
-<li><strong>領域や境界条件を選ばない</strong>。<span class="arithmatex">\(\omega^*=2/(1+\sin\pi h)\)</span> は単位正方形の一様格子でしか使えないが、CG は <span class="arithmatex">\(A\)</span> が対称正定値でありさえすればよい。</li>
-<li><strong>前処理（preconditioning）で更に速くできる</strong>。不完全コレスキー分解などを組み合わせた PCG が実用の標準である。</li>
+<li>必要なのは、行列そのものではなく <strong><span class="arithmatex">\(Ap\)</span> の計算</strong>である</li>
+<li>5点差分を直接適用すれば、行列を保存する必要がない。このように行列を保持しない実装を <strong>matrix-free</strong> と呼ぶ</li>
+<li>SORのような緩和係数の調整は不要である</li>
 </ul>
+<p>CG の反復回数の上界には、第3回で述べたとおり条件数の<strong>平方根</strong>が現れる。固定した許容誤差では、条件数による反復回数の上界の目安は</p>
+<div class="arithmatex">\[
+k_{\text{CG}}=O\!\left(\sqrt{\kappa(A)}\right)=O(N)
+\]</div>
+<p>である。固有値の分布と初期誤差によっては、さらに少ない反復で済む。許容誤差への依存も含めると、<span class="arithmatex">\(A\)</span> ノルムの相対誤差を <span class="arithmatex">\(\varepsilon\)</span> まで下げる反復回数の上界は <span class="arithmatex">\(O\!\left(\sqrt{\kappa(A)}\log(1/\varepsilon)\right)\)</span> となる。</p>
+<h3 id="cg_1">CGの初期化と解の更新</h3>
+<p>初期値を <span class="arithmatex">\(u^{(0)}=0\)</span> とし、<span class="arithmatex">\(r^{(0)}=b\)</span>、<span class="arithmatex">\(p^{(0)}=r^{(0)}\)</span> とする。各反復で</p>
+<div class="arithmatex">\[
+\alpha_k=\frac{(r^{(k)},r^{(k)})}{(p^{(k)},Ap^{(k)})}
+\]</div>
+<div class="arithmatex">\[
+u^{(k+1)}=u^{(k)}+\alpha_kp^{(k)},\qquad
+r^{(k+1)}=r^{(k)}-\alpha_kAp^{(k)}
+\]</div>
+<p>を計算する。<span class="arithmatex">\((\cdot,\cdot)\)</span> は内点についての内積である。残差が目標より小さくなれば終了する。</p>
+<h3 id="cg_2">CGの探索方向の更新</h3>
+<p>反復を続ける場合は</p>
+<div class="arithmatex">\[
+\beta_k=\frac{(r^{(k+1)},r^{(k+1)})}{(r^{(k)},r^{(k)})},\qquad
+p^{(k+1)}=r^{(k+1)}+\beta_kp^{(k)}
+\]</div>
+<p>として、次の方向を作る。</p>
+<ul>
+<li>内積とベクトルの更新だけで計算できる</li>
+<li>格子版でも第3回と同じCGの手順を使う</li>
+<li>本回の実装は <span class="arithmatex">\(u,r,p,Ap,b\)</span> の5本の格子配列を使い、メモリは <span class="arithmatex">\(O(n)\)</span> である</li>
+</ul>
+<p>下の実装では境界値の寄与を右辺 <span class="arithmatex">\(b\)</span> に移してあり、各配列の境界成分は <span class="arithmatex">\(0\)</span> に保つ。</p>
+<h3 id="cg_3">CGで使う行列ベクトル積</h3>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="kt">double</span><span class="w"> </span><span class="n">pAp</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mf">0.0</span><span class="p">;</span>
+<a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a><span class="k">for</span><span class="w"> </span><span class="p">(</span><span class="kt">int</span><span class="w"> </span><span class="n">j</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">1</span><span class="p">;</span><span class="w"> </span><span class="n">j</span><span class="w"> </span><span class="o">&lt;</span><span class="w"> </span><span class="n">N</span><span class="p">;</span><span class="w"> </span><span class="n">j</span><span class="o">++</span><span class="p">)</span>
+<a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a><span class="w">    </span><span class="k">for</span><span class="w"> </span><span class="p">(</span><span class="kt">int</span><span class="w"> </span><span class="n">i</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">1</span><span class="p">;</span><span class="w"> </span><span class="n">i</span><span class="w"> </span><span class="o">&lt;</span><span class="w"> </span><span class="n">N</span><span class="p">;</span><span class="w"> </span><span class="n">i</span><span class="o">++</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<a id="__codelineno-0-4" name="__codelineno-0-4" href="#__codelineno-0-4"></a><span class="w">        </span><span class="kt">int</span><span class="w"> </span><span class="n">k</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">j</span><span class="o">*</span><span class="n">M</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">i</span><span class="p">;</span>
+<a id="__codelineno-0-5" name="__codelineno-0-5" href="#__codelineno-0-5"></a><span class="w">        </span><span class="n">Ap</span><span class="p">[</span><span class="n">k</span><span class="p">]</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">(</span><span class="mf">4.0</span><span class="o">*</span><span class="n">p</span><span class="p">[</span><span class="n">k</span><span class="p">]</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="n">p</span><span class="p">[</span><span class="n">k</span><span class="mi">-1</span><span class="p">]</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="n">p</span><span class="p">[</span><span class="n">k</span><span class="o">+</span><span class="mi">1</span><span class="p">]</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="n">p</span><span class="p">[</span><span class="n">k</span><span class="o">-</span><span class="n">M</span><span class="p">]</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="n">p</span><span class="p">[</span><span class="n">k</span><span class="o">+</span><span class="n">M</span><span class="p">])</span><span class="w"> </span><span class="o">/</span><span class="w"> </span><span class="n">h2</span><span class="p">;</span>
+<a id="__codelineno-0-6" name="__codelineno-0-6" href="#__codelineno-0-6"></a><span class="w">        </span><span class="n">pAp</span><span class="w"> </span><span class="o">+=</span><span class="w"> </span><span class="n">p</span><span class="p">[</span><span class="n">k</span><span class="p">]</span><span class="o">*</span><span class="n">Ap</span><span class="p">[</span><span class="n">k</span><span class="p">];</span>
+<a id="__codelineno-0-7" name="__codelineno-0-7" href="#__codelineno-0-7"></a><span class="w">    </span><span class="p">}</span>
+</code></pre></div>
+<p><span class="arithmatex">\(A\)</span> を1要素ずつ保存する代わりに、必要なときに5点差分で <span class="arithmatex">\(Ap\)</span> を求める。同じループで内積 <span class="arithmatex">\((p,Ap)\)</span> も計算する。これは<a href="#sample">サンプルコード</a>の関数 <code>cg</code> からの抜粋である。</p>
+<p>CG には、このほか次の性質がある。</p>
+<ul>
+<li>得られる行列が対称正定値なら、領域や境界条件が変わっても使える。SOR の最適係数の式は格子や順序に依存するが、CG は対称正定値性を適用条件とする。</li>
+<li>前処理（preconditioning）で更に速くできる。不完全コレスキー分解などを組み合わせた前処理付き共役勾配法（Preconditioned CG, PCG）が広く使われている。</li>
+</ul>
+<h2 id="cg-one-step">正弦波の例題ではCGが1回で終わる</h2>
+<p><a href="../#example-sine">例題1</a> の右辺 <span class="arithmatex">\(2\pi^2\sin\pi x\sin\pi y\)</span> は、5点差分行列 <span class="arithmatex">\(A\)</span> の固有ベクトルの定数倍である。</p>
+<div class="arithmatex">\[
+b\propto v^{(1,1)},\qquad Av^{(1,1)}=\lambda_{1,1}v^{(1,1)}
+\]</div>
+<p>初期値 <span class="arithmatex">\(0\)</span> から出発すると探索方向もこの1方向だけなので、CG は<strong>1反復で離散方程式の解</strong>に到達する。</p>
+<ul>
+<li>連続の厳密解へ誤差ゼロで到達する、という意味ではない。離散化誤差は残る</li>
+<li>反復法の速さを比べるには、多くのモードを含む<a href="../#example-laplace">例題2</a>を使う</li>
+</ul>
+<p>これは丸め誤差を除いた性質である。サンプルの <span class="arithmatex">\(N=8,16,32,64\)</span> でも CG は1反復で終了する（<a href="#result">実行結果</a>）。手法を比べるときは、問題が特定の手法に都合よくできていないかを確かめる。</p>
+<h2 id="history">4手法の相対残差の履歴</h2>
+<p>例題2・<span class="arithmatex">\(N=32\)</span> を4手法で解き、相対残差 <span class="arithmatex">\(10^{-8}\)</span> まで反復する。SOR・CG はヤコビ法・GS法より少ない反復で収束する。CG の残差は一定の比で減るとは限らない。</p>
 <figure>
   <img alt="4手法の残差履歴" src="../img/iterative_convergence.png" width="760" />
 <br />
-<figcaption><a href="../#example-laplace">例題2</a>（上辺のみ加熱したラプラス方程式、<span class="arithmatex">\(N=32\)</span>、未知数 <span class="arithmatex">\(961\)</span>）を4手法で解いたときの相対残差の推移。縦軸は常用対数の目盛なので、直線の傾きは1反復あたり <span class="arithmatex">\(\log_{10}\rho\)</span> である。ヤコビ法とガウス＝ザイデル法は傾きがちょうど2倍の関係にあり（<span class="arithmatex">\(\rho_{\text{GS}}=\rho_J^2\)</span>）、SOR と共役勾配法は桁違いに急な傾きをもつ。CG の履歴だけが直線でないのは、CG が固定した反復行列を持たず、毎回最適な方向を選び直すためである。</figcaption>
+<figcaption><a href="../#example-laplace">例題2</a>（上辺だけを加熱した板、<span class="arithmatex">\(N=32\)</span>、未知数 <span class="arithmatex">\(961\)</span>）を4手法で解いたときの相対残差の推移。縦軸は常用対数の目盛なので、漸近的な直線部分の傾きは1反復あたりおよそ <span class="arithmatex">\(\log_{10}\rho\)</span> になる。<span class="arithmatex">\(\rho_{\text{GS}}=\rho_J^2\)</span> に対応して、GS法の傾きの絶対値はヤコビ法の約2倍である。SOR と CG は、より少ない反復で同じ残差に到達する。CG は固定した反復行列を持たず、毎回探索方向を更新するため、残差は一定の比で減るとは限らない。</figcaption>
 </figure>
-<div class="admonition warning">
-<p class="admonition-title">例題1 では CG が1反復で収束してしまう</p>
-<p><a href="../#example-sine">例題1</a> の右辺 <span class="arithmatex">\(2\pi^2\sin\pi x\sin\pi y\)</span> は、離散ラプラシアン <span class="arithmatex">\(A\)</span> の<strong>固有ベクトル <span class="arithmatex">\(v^{(1,1)}\)</span> そのもの</strong>である。初期値 <span class="arithmatex">\(u^{(0)}=0\)</span> から始めると初期誤差も固有ベクトル1本しか含まないので、CG は1回の探索方向で厳密解に到達する（実行結果の表で CG の列がすべて <span class="arithmatex">\(1\)</span> になっているのがそれである）。</p>
-<p>これは CG が速いことの証明ではなく、<strong>例題1が特殊すぎる</strong>ことの表れである。反復法の実力を測るときは、例題2 のように多くのモードを含む問題を使わなければならない。手法を比較するときは「問題が手法に都合よくできていないか」を疑う習慣をつけてほしい。</p>
-</div>
-<p>例題2 での反復回数は次のようになる。</p>
+<h2 id="scaling">格子を細かくしたときの反復回数</h2>
+<p>例題2を同じ相対残差まで解く。</p>
 <table>
 <thead>
 <tr>
@@ -3881,14 +4210,14 @@ k_{\text{CG}}=O\!\left(\sqrt{\kappa(A)}\right)=O\!\left(\frac{2}{\pi h}\right)=O
 </tr>
 </tbody>
 </table>
-<p><span class="arithmatex">\(N\)</span> を倍にしたときの増え方が、ヤコビ・GS は約4倍、SOR・CG は約2倍。理論どおり <span class="arithmatex">\(O(N^2)\)</span> と <span class="arithmatex">\(O(N)\)</span> に分かれている。</p>
+<p><span class="arithmatex">\(N\)</span> を2倍にすると、ヤコビ法・GS法はおよそ4倍、最適SOR・CG はおよそ2倍に増える。反復回数を <span class="arithmatex">\(O(N^2)\)</span>・<span class="arithmatex">\(O(N)\)</span> とする見積もりと整合する。</p>
 <figure>
   <img alt="反復回数の格子依存性" src="../img/poisson_scaling.png" width="760" />
 <br />
-<figcaption><a href="../#example-laplace">例題2</a> を相対残差 <span class="arithmatex">\(10^{-8}\)</span> まで解くのに要した反復回数（両対数）。点線は <span class="arithmatex">\(O(N^2)\)</span> と <span class="arithmatex">\(O(N)\)</span> の目安。ヤコビ法とガウス＝ザイデル法は <span class="arithmatex">\(O(N^2)\)</span> の線に、SOR と共役勾配法は <span class="arithmatex">\(O(N)\)</span> の線に平行に並ぶ。ヤコビ法と GS の縦のずれは一定（比 <span class="arithmatex">\(2\)</span>）で、これは<strong>定数倍の改善</strong>にすぎない。対して SOR・CG は<strong>傾きそのもの</strong>が違い、格子を細かくするほど差が開いていく。</figcaption>
+<figcaption><a href="../#example-laplace">例題2</a> を相対残差 <span class="arithmatex">\(10^{-8}\)</span> まで解くのに要した反復回数（両対数）。点線は <span class="arithmatex">\(O(N^2)\)</span> と <span class="arithmatex">\(O(N)\)</span> の目安。ヤコビ法とGS法は <span class="arithmatex">\(O(N^2)\)</span> の線に、SOR と CG は <span class="arithmatex">\(O(N)\)</span> の線におおむね平行に並ぶ。ヤコビ法とGS法の反復回数比は約 <span class="arithmatex">\(2\)</span> で、定数倍の改善になっている。対して SOR・CG は格子数に対する増え方が異なり、格子を細かくするほど差が開く。</figcaption>
 </figure>
-<h2 id="complexity">計算量の総括</h2>
-<p>1回の反復の演算量はどの反復法も <span class="arithmatex">\(O(n)=O(N^2)\)</span>（各格子点で数回の加減乗除）である。したがって総演算量は「反復回数 <span class="arithmatex">\(\times\,n\)</span>」になる。</p>
+<h2 id="complexity">総計算量の比較</h2>
+<p><span class="arithmatex">\(n=(N-1)^2\)</span>、許容誤差を固定したときの目安を比べる。</p>
 <table>
 <thead>
 <tr>
@@ -3896,64 +4225,45 @@ k_{\text{CG}}=O\!\left(\sqrt{\kappa(A)}\right)=O\!\left(\frac{2}{\pi h}\right)=O
 <th style="text-align: center;">反復回数</th>
 <th style="text-align: center;">総演算量</th>
 <th style="text-align: center;">メモリ</th>
-<th>パラメータ</th>
 </tr>
 </thead>
 <tbody>
 <tr>
-<td>直接法（密）</td>
+<td>密行列の直接法</td>
 <td style="text-align: center;">—</td>
-<td style="text-align: center;"><span class="arithmatex">\(O(n^3)=O(N^6)\)</span></td>
-<td style="text-align: center;"><span class="arithmatex">\(O(n^2)=O(N^4)\)</span></td>
-<td>—</td>
+<td style="text-align: center;"><span class="arithmatex">\(O(N^6)\)</span></td>
+<td style="text-align: center;"><span class="arithmatex">\(O(N^4)\)</span></td>
 </tr>
 <tr>
-<td>直接法（帯）</td>
+<td>自然順序の帯直接法</td>
 <td style="text-align: center;">—</td>
-<td style="text-align: center;"><span class="arithmatex">\(O(nm^2)=O(N^4)\)</span></td>
-<td style="text-align: center;"><span class="arithmatex">\(O(nm)=O(N^3)\)</span></td>
-<td>—</td>
+<td style="text-align: center;"><span class="arithmatex">\(O(N^4)\)</span></td>
+<td style="text-align: center;"><span class="arithmatex">\(O(N^3)\)</span></td>
 </tr>
 <tr>
-<td>ヤコビ法</td>
+<td>ヤコビ・GS</td>
 <td style="text-align: center;"><span class="arithmatex">\(O(N^2)\)</span></td>
-<td style="text-align: center;"><span class="arithmatex">\(O(N^4)=O(n^2)\)</span></td>
-<td style="text-align: center;"><span class="arithmatex">\(O(n)\)</span></td>
-<td>なし</td>
-</tr>
-<tr>
-<td>ガウス＝ザイデル法</td>
+<td style="text-align: center;"><span class="arithmatex">\(O(N^4)\)</span></td>
 <td style="text-align: center;"><span class="arithmatex">\(O(N^2)\)</span></td>
-<td style="text-align: center;"><span class="arithmatex">\(O(N^4)=O(n^2)\)</span></td>
-<td style="text-align: center;"><span class="arithmatex">\(O(n)\)</span></td>
-<td>なし</td>
 </tr>
 <tr>
-<td>SOR（最適 <span class="arithmatex">\(\omega\)</span>）</td>
+<td>最適SOR</td>
 <td style="text-align: center;"><span class="arithmatex">\(O(N)\)</span></td>
-<td style="text-align: center;"><span class="arithmatex">\(O(N^3)=O(n^{1.5})\)</span></td>
-<td style="text-align: center;"><span class="arithmatex">\(O(n)\)</span></td>
-<td><span class="arithmatex">\(\omega^*\)</span> が必要</td>
+<td style="text-align: center;"><span class="arithmatex">\(O(N^3)\)</span></td>
+<td style="text-align: center;"><span class="arithmatex">\(O(N^2)\)</span></td>
 </tr>
 <tr>
-<td>共役勾配法</td>
+<td>CG</td>
 <td style="text-align: center;"><span class="arithmatex">\(O(N)\)</span></td>
-<td style="text-align: center;"><span class="arithmatex">\(O(N^3)=O(n^{1.5})\)</span></td>
-<td style="text-align: center;"><span class="arithmatex">\(O(n)\)</span></td>
-<td>なし</td>
-</tr>
-<tr>
-<td>（参考）マルチグリッド</td>
-<td style="text-align: center;"><span class="arithmatex">\(O(1)\)</span></td>
-<td style="text-align: center;"><span class="arithmatex">\(O(N^2)=O(n)\)</span></td>
-<td style="text-align: center;"><span class="arithmatex">\(O(n)\)</span></td>
-<td>設定は複雑</td>
+<td style="text-align: center;"><span class="arithmatex">\(O(N^3)\)</span></td>
+<td style="text-align: center;"><span class="arithmatex">\(O(N^2)\)</span></td>
 </tr>
 </tbody>
 </table>
-<p>メモリの列に注目してほしい。反復法はすべて <span class="arithmatex">\(O(n)\)</span> であり、直接法の <span class="arithmatex">\(O(n^2)\)</span> とは決定的に違う。<strong><span class="arithmatex">\(N=1000\)</span>（未知数 <span class="arithmatex">\(10^6\)</span>）を扱えるかどうかは、まずここで決まる</strong>。</p>
+<p>反復法は1反復あたり <span class="arithmatex">\(O(n)\)</span> である。更新・残差評価・内積などの演算数は手法ごとに異なるが、<strong>1反復の手間と、反復の回数を掛けて</strong>総計算量を求める。未知数 <span class="arithmatex">\(n\)</span> で書けば、ヤコビ・GS は <span class="arithmatex">\(O(n^2)\)</span>、最適SOR・CG は <span class="arithmatex">\(O(n^{1.5})\)</span> である。最適SORには <span class="arithmatex">\(\omega^*\)</span> が必要だが、CG には調整するパラメータがない。本講義では扱わないマルチグリッド法は、反復回数 <span class="arithmatex">\(O(1)\)</span>・総演算量 <span class="arithmatex">\(O(n)\)</span> で解けることが知られている。ただし設定は複雑になる。</p>
+<p>メモリの列も比べておく。反復法はすべて <span class="arithmatex">\(O(N^2)=O(n)\)</span> であり、密行列の直接法の <span class="arithmatex">\(O(N^4)\)</span>、帯直接法の <span class="arithmatex">\(O(N^3)\)</span> とは違う。<span class="arithmatex">\(N=1000\)</span>（未知数約 <span class="arithmatex">\(10^6\)</span>）を扱えるかどうかは、まずここで決まる。</p>
 <h2 id="sample">サンプルコード</h2>
-<p>収束係数の理論値と実測値の比較、2つの例題での4手法の反復回数、そして matrix-free な共役勾配法の実装をまとめる。<code>jacobi_sweep</code>・<code>gs_sweep</code>・<code>sor_sweep</code> は<a href="../iterative/#sample">定常反復法のサンプル</a>の関数をそのまま写した。<code>cg</code> は<a href="../../week03/cg/#sample">第3回の共役勾配法</a>と同じ手順を格子の上で書いたもので、内積は更新のループの中で同時に計算する。</p>
+<p>収束係数の理論値と実測値の比較、2つの例題での4手法の反復回数、そして matrix-free な共役勾配法の実装をまとめる。<code>jacobi_sweep</code>・<code>gs_sweep</code>・<code>sor_sweep</code> は<a href="../iterative/#sample">行列を作らない定常反復法のサンプル</a>の関数をそのまま写した。<code>cg</code> は<a href="../../week03/cg/#sample">第3回の共役勾配法</a>と同じ手順を格子の上で書いたもので、内積は更新のループの中で同時に計算する。</p>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a><span class="cp">#include</span><span class="w"> </span><span class="cpf">&lt;stdio.h&gt;</span>
 <a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a><span class="cp">#include</span><span class="w"> </span><span class="cpf">&lt;stdlib.h&gt;</span>
 <a id="__codelineno-1-3" name="__codelineno-1-3" href="#__codelineno-1-3"></a><span class="cp">#include</span><span class="w"> </span><span class="cpf">&lt;math.h&gt;</span>
@@ -4171,9 +4481,9 @@ k_{\text{CG}}=O\!\left(\sqrt{\kappa(A)}\right)=O\!\left(\frac{2}{\pi h}\right)=O
 <a id="__codelineno-1-215" name="__codelineno-1-215" href="#__codelineno-1-215"></a><span class="w">    </span><span class="n">fclose</span><span class="p">(</span><span class="n">fh</span><span class="p">);</span><span class="w"> </span><span class="n">fclose</span><span class="p">(</span><span class="n">fs</span><span class="p">);</span>
 <a id="__codelineno-1-216" name="__codelineno-1-216" href="#__codelineno-1-216"></a>
 <a id="__codelineno-1-217" name="__codelineno-1-217" href="#__codelineno-1-217"></a><span class="w">    </span><span class="n">printf</span><span class="p">(</span><span class="s">&quot;</span><span class="se">\n</span><span class="s">=== 格子を倍にしたときの反復回数の増え方 ===</span><span class="se">\n</span><span class="s">&quot;</span><span class="p">);</span>
-<a id="__codelineno-1-218" name="__codelineno-1-218" href="#__codelineno-1-218"></a><span class="w">    </span><span class="n">printf</span><span class="p">(</span><span class="s">&quot;  ヤコビ・GS は約 4 倍（O(N^2)）、SOR と CG は約 2 倍（O(N)）である。</span><span class="se">\n</span><span class="s">&quot;</span><span class="p">);</span>
+<a id="__codelineno-1-218" name="__codelineno-1-218" href="#__codelineno-1-218"></a><span class="w">    </span><span class="n">printf</span><span class="p">(</span><span class="s">&quot;  ヤコビ・GS は約 4 倍（O(N^2)）、最適 SOR と CG は約 2 倍（O(N)）である。</span><span class="se">\n</span><span class="s">&quot;</span><span class="p">);</span>
 <a id="__codelineno-1-219" name="__codelineno-1-219" href="#__codelineno-1-219"></a><span class="w">    </span><span class="n">printf</span><span class="p">(</span><span class="s">&quot;  1回の反復の計算量は n = (N-1)^2 に比例するので、総計算量は</span><span class="se">\n</span><span class="s">&quot;</span><span class="p">);</span>
-<a id="__codelineno-1-220" name="__codelineno-1-220" href="#__codelineno-1-220"></a><span class="w">    </span><span class="n">printf</span><span class="p">(</span><span class="s">&quot;  ヤコビ・GS が O(N^4) = O(n^2)、SOR と CG が O(N^3) = O(n^1.5) になる。</span><span class="se">\n</span><span class="s">&quot;</span><span class="p">);</span>
+<a id="__codelineno-1-220" name="__codelineno-1-220" href="#__codelineno-1-220"></a><span class="w">    </span><span class="n">printf</span><span class="p">(</span><span class="s">&quot;  ヤコビ・GS が O(N^4) = O(n^2)、最適 SOR と CG が O(N^3) = O(n^1.5) になる。</span><span class="se">\n</span><span class="s">&quot;</span><span class="p">);</span>
 <a id="__codelineno-1-221" name="__codelineno-1-221" href="#__codelineno-1-221"></a><span class="w">    </span><span class="k">return</span><span class="w"> </span><span class="mi">0</span><span class="p">;</span>
 <a id="__codelineno-1-222" name="__codelineno-1-222" href="#__codelineno-1-222"></a><span class="p">}</span>
 </code></pre></div>
@@ -4209,9 +4519,9 @@ k_{\text{CG}}=O\!\left(\sqrt{\kappa(A)}\right)=O\!\left(\frac{2}{\pi h}\right)=O
 <a id="__codelineno-3-25" name="__codelineno-3-25" href="#__codelineno-3-25"></a>   64      3969     11264    5649        237    172
 <a id="__codelineno-3-26" name="__codelineno-3-26" href="#__codelineno-3-26"></a>
 <a id="__codelineno-3-27" name="__codelineno-3-27" href="#__codelineno-3-27"></a>=== 格子を倍にしたときの反復回数の増え方 ===
-<a id="__codelineno-3-28" name="__codelineno-3-28" href="#__codelineno-3-28"></a>  ヤコビ・GS は約 4 倍（O(N^2)）、SOR と CG は約 2 倍（O(N)）である。
+<a id="__codelineno-3-28" name="__codelineno-3-28" href="#__codelineno-3-28"></a>  ヤコビ・GS は約 4 倍（O(N^2)）、最適 SOR と CG は約 2 倍（O(N)）である。
 <a id="__codelineno-3-29" name="__codelineno-3-29" href="#__codelineno-3-29"></a>  1回の反復の計算量は n = (N-1)^2 に比例するので、総計算量は
-<a id="__codelineno-3-30" name="__codelineno-3-30" href="#__codelineno-3-30"></a>  ヤコビ・GS が O(N^4) = O(n^2)、SOR と CG が O(N^3) = O(n^1.5) になる。
+<a id="__codelineno-3-30" name="__codelineno-3-30" href="#__codelineno-3-30"></a>  ヤコビ・GS が O(N^4) = O(n^2)、最適 SOR と CG が O(N^3) = O(n^1.5) になる。
 </code></pre></div>
 <h2 id="plot">可視化</h2>
 <p><code>poisson_conv.c</code> は2つのファイルを書き出す。<code>iterative_convergence.dat</code> は例題2・<span class="arithmatex">\(N=32\)</span> の残差履歴（1列目 手法番号 0=ヤコビ, 1=GS, 2=SOR, 3=CG、2列目 反復回数、3列目 相対残差）、<code>poisson_scaling.dat</code> は例題2 の反復回数の格子依存性（1列目 <span class="arithmatex">\(N\)</span>、2列目 未知数 <span class="arithmatex">\(n\)</span>、以下 4手法の反復回数）である。</p>
@@ -4239,7 +4549,7 @@ k_{\text{CG}}=O\!\left(\sqrt{\kappa(A)}\right)=O\!\left(\frac{2}{\pi h}\right)=O
 <a id="__codelineno-4-22" name="__codelineno-4-22" href="#__codelineno-4-22"></a><span class="k">for</span> <span class="n">col</span><span class="p">,</span> <span class="n">name</span><span class="p">,</span> <span class="n">mk</span> <span class="ow">in</span> <span class="nb">zip</span><span class="p">(</span><span class="nb">range</span><span class="p">(</span><span class="mi">2</span><span class="p">,</span> <span class="mi">6</span><span class="p">),</span> <span class="n">names</span><span class="p">,</span> <span class="s2">&quot;os^d&quot;</span><span class="p">):</span>
 <a id="__codelineno-4-23" name="__codelineno-4-23" href="#__codelineno-4-23"></a>    <span class="n">ax2</span><span class="o">.</span><span class="n">loglog</span><span class="p">(</span><span class="n">N</span><span class="p">,</span> <span class="n">scal</span><span class="p">[:,</span> <span class="n">col</span><span class="p">],</span> <span class="n">mk</span> <span class="o">+</span> <span class="s2">&quot;-&quot;</span><span class="p">,</span> <span class="n">ms</span><span class="o">=</span><span class="mi">5</span><span class="p">,</span> <span class="n">label</span><span class="o">=</span><span class="n">name</span><span class="p">)</span>
 <a id="__codelineno-4-24" name="__codelineno-4-24" href="#__codelineno-4-24"></a><span class="n">ax2</span><span class="o">.</span><span class="n">loglog</span><span class="p">(</span><span class="n">N</span><span class="p">,</span> <span class="mf">3.0</span> <span class="o">*</span> <span class="n">N</span><span class="o">**</span><span class="mi">2</span><span class="p">,</span> <span class="s2">&quot;k:&quot;</span><span class="p">,</span> <span class="n">lw</span><span class="o">=</span><span class="mf">1.2</span><span class="p">,</span> <span class="n">label</span><span class="o">=</span><span class="s2">&quot;$O(N^2)$&quot;</span><span class="p">)</span>
-<a id="__codelineno-4-25" name="__codelineno-4-25" href="#__codelineno-4-25"></a><span class="n">ax2</span><span class="o">.</span><span class="n">loglog</span><span class="p">(</span><span class="n">N</span><span class="p">,</span> <span class="mf">4.0</span> <span class="o">*</span> <span class="n">N</span><span class="p">,</span> <span class="s2">&quot;k--&quot;</span><span class="p">,</span> <span class="n">lw</span><span class="o">=</span><span class="mf">1.2</span><span class="p">,</span> <span class="n">label</span><span class="o">=</span><span class="s2">&quot;$O(N)$&quot;</span><span class="p">)</span>
+<a id="__codelineno-4-25" name="__codelineno-4-25" href="#__codelineno-4-25"></a><span class="n">ax2</span><span class="o">.</span><span class="n">loglog</span><span class="p">(</span><span class="n">N</span><span class="p">,</span> <span class="mf">4.0</span> <span class="o">*</span> <span class="n">N</span><span class="p">,</span> <span class="s2">&quot;k:&quot;</span><span class="p">,</span> <span class="n">lw</span><span class="o">=</span><span class="mf">1.2</span><span class="p">,</span> <span class="n">label</span><span class="o">=</span><span class="s2">&quot;$O(N)$&quot;</span><span class="p">)</span>
 <a id="__codelineno-4-26" name="__codelineno-4-26" href="#__codelineno-4-26"></a><span class="n">ax2</span><span class="o">.</span><span class="n">set_xlabel</span><span class="p">(</span><span class="s2">&quot;$N$&quot;</span><span class="p">)</span>
 <a id="__codelineno-4-27" name="__codelineno-4-27" href="#__codelineno-4-27"></a><span class="n">ax2</span><span class="o">.</span><span class="n">set_ylabel</span><span class="p">(</span><span class="s2">&quot;iterations to reach $10^{-8}$&quot;</span><span class="p">)</span>
 <a id="__codelineno-4-28" name="__codelineno-4-28" href="#__codelineno-4-28"></a><span class="n">ax2</span><span class="o">.</span><span class="n">set_title</span><span class="p">(</span><span class="s2">&quot;how the cost grows with the grid&quot;</span><span class="p">)</span>
@@ -4253,17 +4563,17 @@ k_{\text{CG}}=O\!\left(\sqrt{\kappa(A)}\right)=O\!\left(\frac{2}{\pi h}\right)=O
 <p>実行:</p>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-5-1" name="__codelineno-5-1" href="#__codelineno-5-1"></a>python3<span class="w"> </span>plot_poisson_conv.py
 </code></pre></div>
-<p>左では、縦軸が対数なのでヤコビ法とガウス＝ザイデル法が直線になり、その傾きがちょうど2倍の関係にある（<span class="arithmatex">\(\rho_{\text{GS}}=\rho_J^2\)</span>）。CG だけが直線でないのは、固定した反復行列を持たず毎回方向を選び直すためである。右では、ヤコビ・GS が <span class="arithmatex">\(O(N^2)\)</span> の点線に、SOR・CG が <span class="arithmatex">\(O(N)\)</span> の破線に平行に並ぶ。<strong>傾きが違う</strong>——これが定数倍の改善との決定的な差である。</p>
+<p>左の漸近的な直線部分では、GS法の傾きの絶対値がヤコビ法の約2倍になり、<span class="arithmatex">\(\rho_{\text{GS}}=\rho_J^2\)</span> と対応する。CG は固定した反復行列を持たず、残差を毎回一定の比で減らす手法ではない。右では、ヤコビ・GS が <span class="arithmatex">\(O(N^2)\)</span> の点線に、最適SOR・CG が <span class="arithmatex">\(O(N)\)</span> の点線におおむね平行に並ぶ。格子数に対する増え方が異なるため、細かい格子ほど反復回数の差が大きくなる。</p>
 <h2 id="_2">まとめ</h2>
 <ul>
-<li>定常反復法の速さは<strong>反復行列のスペクトル半径</strong> <span class="arithmatex">\(\rho\)</span> だけで決まり、必要反復回数は <span class="arithmatex">\(k\approx\ln\varepsilon/\ln\rho\)</span>。</li>
-<li>5点差分行列の固有値は <span class="arithmatex">\(\lambda_{k,l}=\dfrac{4}{h^2}\left(\sin^2\dfrac{k\pi h}{2}+\sin^2\dfrac{l\pi h}{2}\right)\)</span>、条件数は <span class="arithmatex">\(\kappa\approx4/(\pi^2h^2)=O(N^2)\)</span>。</li>
-<li><span class="arithmatex">\(\rho_J=\cos\pi h\)</span>、<span class="arithmatex">\(\rho_{\text{GS}}=\rho_J^2\)</span>、<span class="arithmatex">\(\omega^*=2/(1+\sin\pi h)\)</span>、<span class="arithmatex">\(\rho_{\text{SOR}}=\omega^*-1\)</span>。理論値と実測値は<strong>6桁一致</strong>する。</li>
-<li>収束を律速するのは<strong>最も滑らかなモード</strong>（<span class="arithmatex">\(k=l=1\)</span>）。高周波の凹凸は数回でならされる。</li>
-<li><span class="arithmatex">\(\rho\)</span> の <span class="arithmatex">\(1\)</span> からのずれは、ヤコビ・GS が <span class="arithmatex">\(O(h^2)\)</span>、SOR が <span class="arithmatex">\(O(h)\)</span>。これが反復回数 <span class="arithmatex">\(O(N^2)\)</span> と <span class="arithmatex">\(O(N)\)</span> の違いを生む。</li>
-<li><strong>共役勾配法</strong>は行列ベクトル積だけで実装でき（matrix-free）、<span class="arithmatex">\(O(\sqrt{\kappa})=O(N)\)</span> 回で収束する。パラメータ調整が不要で領域を選ばない点で SOR より実用的である。</li>
-<li>例題1 で CG が1反復に見えるのは問題が特殊なだけである。<strong>手法の比較には偏りのない試験問題を使う</strong>こと。</li>
-<li>総計算量は直接法 <span class="arithmatex">\(O(N^6)\)</span>、ヤコビ・GS <span class="arithmatex">\(O(N^4)\)</span>、SOR・CG <span class="arithmatex">\(O(N^3)\)</span>。メモリは反復法がすべて <span class="arithmatex">\(O(n)\)</span> で、これが大規模問題を扱えるかどうかの分かれ目になる。</li>
+<li>定常反復法がどの初期誤差からも収束する条件は、<strong>反復行列のスペクトル半径</strong>が <span class="arithmatex">\(\rho&lt;1\)</span> であること。<span class="arithmatex">\(k\approx\ln\varepsilon/\ln\rho\)</span> は反復回数の目安であり、初期誤差や過渡的な振る舞いによって実測とずれる。</li>
+<li>5点差分行列の固有値は <span class="arithmatex">\(\lambda_{k,l}=\dfrac{4}{h^2}\left(\sin^2\dfrac{k\pi h}{2}+\sin^2\dfrac{l\pi h}{2}\right)\)</span>、条件数は <span class="arithmatex">\(\kappa\approx4/(\pi^2h^2)=O(N^2)\)</span> で、格子を細かくすると悪条件になる。</li>
+<li><span class="arithmatex">\(\rho_J=\cos\pi h\)</span>、<span class="arithmatex">\(\rho_{\text{GS}}=\rho_J^2\)</span>、<span class="arithmatex">\(\omega^*=2/(1+\sin\pi h)\)</span>、<span class="arithmatex">\(\rho_{\text{SOR}}=\omega^*-1\)</span>。<span class="arithmatex">\(\rho_J\)</span> と <span class="arithmatex">\(\rho_{\text{GS}}\)</span> の理論値と実測値は、表示した6桁で一致する。</li>
+<li>素のヤコビ法では、<strong>最も滑らかな成分</strong>（<span class="arithmatex">\(k=l=1\)</span>）と格子ごとに符号が変わる成分（<span class="arithmatex">\(k=l=N-1\)</span>）の両方が遅い。</li>
+<li><span class="arithmatex">\(\rho\)</span> の <span class="arithmatex">\(1\)</span> からのずれは、ヤコビ法・GS法が <span class="arithmatex">\(O(h^2)\)</span>、最適SORが <span class="arithmatex">\(O(h)\)</span>。これが反復回数 <span class="arithmatex">\(O(N^2)\)</span> と <span class="arithmatex">\(O(N)\)</span> の違いを生む。</li>
+<li><strong>CG</strong> は <span class="arithmatex">\(Ap\)</span> の計算だけで実装できる（matrix-free）。固定した許容誤差に対して <span class="arithmatex">\(O(\sqrt{\kappa})=O(N)\)</span> が反復回数の上界の目安になる。適用条件は対称正定値性であり、緩和係数の調整は要らない。</li>
+<li>例題1では右辺が <span class="arithmatex">\(A\)</span> の固有ベクトルなので、初期値 <span class="arithmatex">\(0\)</span> から出発した CG は1反復で終わる。手法の比較には例題2を使う。</li>
+<li>総計算量は、密行列の直接法 <span class="arithmatex">\(O(N^6)\)</span>、自然順序の帯直接法 <span class="arithmatex">\(O(N^4)\)</span>、ヤコビ・GS <span class="arithmatex">\(O(N^4)\)</span>、最適SOR・CG <span class="arithmatex">\(O(N^3)\)</span> が目安になる。メモリは反復法がすべて <span class="arithmatex">\(O(n)\)</span> である。</li>
 </ul>
 
 

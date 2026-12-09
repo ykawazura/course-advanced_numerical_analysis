@@ -25,7 +25,7 @@
     
     
       
-        <title>定常反復法 - 応用数値解析</title>
+        <title>行列を作らない定常反復法 - 応用数値解析</title>
       
     
     
@@ -102,7 +102,7 @@
         <div class="md-header__topic" data-md-component="header-topic">
           <span class="md-ellipsis">
             
-              定常反復法
+              行列を作らない定常反復法
             
           </span>
         </div>
@@ -2063,7 +2063,7 @@
   <span class="md-ellipsis">
     
   
-    定常反復法
+    行列を作らない定常反復法
   
 
     
@@ -2081,7 +2081,7 @@
   <span class="md-ellipsis">
     
   
-    定常反復法
+    行列を作らない定常反復法
   
 
     
@@ -2107,30 +2107,35 @@
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
       
         <li class="md-nav__item">
-  <a href="#averaging" class="md-nav__link">
+  <a href="#indexing" class="md-nav__link">
     <span class="md-ellipsis">
       
-        平均値の性質を繰り返す
-      
-    </span>
-  </a>
-  
-    <nav class="md-nav" aria-label="平均値の性質を繰り返す">
-      <ul class="md-nav__list">
-        
-          <li class="md-nav__item">
-  <a href="#residual" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        収束の判定
+        格子配列の添字
       
     </span>
   </a>
   
 </li>
-        
-      </ul>
-    </nav>
+      
+        <li class="md-nav__item">
+  <a href="#residual" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        相対残差による収束判定
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#errors" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        離散化誤差と反復誤差
+      
+    </span>
+  </a>
   
 </li>
       
@@ -2160,7 +2165,29 @@
   <a href="#sor" class="md-nav__link">
     <span class="md-ellipsis">
       
-        SOR：行き過ぎてみる
+        逐次過緩和法（SOR）
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#comparison" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        同じ離散解に到達する3つの手法
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#omega-star" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        最適な緩和係数
       
     </span>
   </a>
@@ -3478,30 +3505,35 @@
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
       
         <li class="md-nav__item">
-  <a href="#averaging" class="md-nav__link">
+  <a href="#indexing" class="md-nav__link">
     <span class="md-ellipsis">
       
-        平均値の性質を繰り返す
-      
-    </span>
-  </a>
-  
-    <nav class="md-nav" aria-label="平均値の性質を繰り返す">
-      <ul class="md-nav__list">
-        
-          <li class="md-nav__item">
-  <a href="#residual" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        収束の判定
+        格子配列の添字
       
     </span>
   </a>
   
 </li>
-        
-      </ul>
-    </nav>
+      
+        <li class="md-nav__item">
+  <a href="#residual" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        相対残差による収束判定
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#errors" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        離散化誤差と反復誤差
+      
+    </span>
+  </a>
   
 </li>
       
@@ -3531,7 +3563,29 @@
   <a href="#sor" class="md-nav__link">
     <span class="md-ellipsis">
       
-        SOR：行き過ぎてみる
+        逐次過緩和法（SOR）
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#comparison" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        同じ離散解に到達する3つの手法
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#omega-star" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        最適な緩和係数
       
     </span>
   </a>
@@ -3599,44 +3653,85 @@
 
 
 
-<h1 id="_1">定常反復法</h1>
-<p>前ページで、<span class="arithmatex">\(n=(N-1)^2\)</span> 元の連立1次方程式を直接法で解こうとすると、<span class="arithmatex">\(N=128\)</span> 程度で行列がメモリに載らなくなることを見た。しかしよく考えると、私たちは行列 <span class="arithmatex">\(A\)</span> を<strong>配列として持つ必要がない</strong>。5点差分の各行は「中心が <span class="arithmatex">\(4/h^2\)</span>、上下左右が <span class="arithmatex">\(-1/h^2\)</span>」と決まりきっており、格子の添字さえあれば係数は暗算で出る。</p>
-<p>この観察から出発するのが<a href="../../week03/iterative/">第3回の定常反復法</a>である。本ページでは、ヤコビ法・ガウス＝ザイデル法・SOR を<strong>行列を一切作らずに</strong>実装し、その速さの違いを実測する。</p>
-<h2 id="averaging">平均値の性質を繰り返す</h2>
-<p>5点差分の式を中心の <span class="arithmatex">\(u_{i,j}\)</span> について解いた形</p>
+<h1 id="_1">行列を作らない定常反復法</h1>
+<p>前ページでは、<span class="arithmatex">\(n=(N-1)^2\)</span> 元の連立1次方程式を密行列として解くと、<span class="arithmatex">\(N=128\)</span> で行列だけに約 <span class="arithmatex">\(1.94\)</span> GiBが必要になることを見た。反復法では、行列 <span class="arithmatex">\(A\)</span> を<strong>配列として持つ必要がない</strong>。5点差分の各行は「中心が <span class="arithmatex">\(4/h^2\)</span>、上下左右が <span class="arithmatex">\(-1/h^2\)</span>」と決まっているので、格子の添字から行列の作用を計算できる。</p>
+<p>この観察から出発するのが<a href="../../week03/iterative/">第3回の定常反復法</a>である。本ページでは、ヤコビ法・ガウス＝ザイデル法・逐次過緩和法を<strong>行列を作らずに</strong>実装し、離散解へ到達するまでの反復回数を比べる。</p>
+<h2 id="indexing">格子配列の添字</h2>
+<p>境界も含めた <span class="arithmatex">\((N+1)^2\)</span> 個の格子点の値を、1次元配列 <code>u</code> に行ごとに並べて保存する（<a href="../../week03/iterative/#malloc"><code>malloc</code></a> で確保する）。1行の点数を <span class="arithmatex">\(M\)</span> とすると、点 <span class="arithmatex">\((x_i,y_j)\)</span> の値は <code>u[k]</code> にある。</p>
 <div class="arithmatex">\[
-u_{i,j}=\frac{u_{i-1,j}+u_{i+1,j}+u_{i,j-1}+u_{i,j+1}+h^2f_{i,j}}{4}
+M=N+1,\qquad k=jM+i
 \]</div>
-<p>は、そのまま反復の更新式として使える。右辺の4点の値がまだ正しくなくても、この操作を全格子点で何度も繰り返せば、やがて全点が「上下左右の平均＋湧き出し」という条件を同時に満たすようになる——これが定常反復法の直感である。</p>
-<p>第3回の一般形 <span class="arithmatex">\(A=D-L-U\)</span>（対角・下三角・上三角）に照らすと、<span class="arithmatex">\(4/h^2\)</span> が <span class="arithmatex">\(D\)</span>、隣接4点の <span class="arithmatex">\(-1/h^2\)</span> が <span class="arithmatex">\(-L-U\)</span> にあたる。つまり上の式は <span class="arithmatex">\(u^{(k+1)}=D^{-1}\bigl((L+U)u^{(k)}+b\bigr)\)</span> そのもの、すなわち<strong>ヤコビ法</strong>である。行列で書けば重々しいが、格子の上ではわずか1行のコードになる。</p>
-<p>以下のコードでは、境界を含む格子点の値を長さ <span class="arithmatex">\((N+1)^2\)</span> の1次元配列 <code>u</code> に行ごとに並べて持つ（<a href="../../week03/iterative/#malloc"><code>malloc</code></a> で確保する）。1行の点数を <code>M = N + 1</code> とすると、点 <span class="arithmatex">\((x_i,y_j)\)</span> の値は <code>u[k]</code>（<code>k = j*M + i</code>）であり、左右の隣は <code>u[k-1]</code>・<code>u[k+1]</code>、下と上の隣は <code>u[k-M]</code>・<code>u[k+M]</code> にある。</p>
-<h3 id="residual">収束の判定</h3>
-<p>反復をいつ止めるかは<strong>残差（residual）</strong>で決める。</p>
+<table>
+<thead>
+<tr>
+<th>格子上の位置</th>
+<th>Cの配列</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>中心</td>
+<td><code>u[k]</code></td>
+</tr>
+<tr>
+<td>左・右</td>
+<td><code>u[k-1]</code>, <code>u[k+1]</code></td>
+</tr>
+<tr>
+<td>下・上</td>
+<td><code>u[k-M]</code>, <code>u[k+M]</code></td>
+</tr>
+</tbody>
+</table>
+<p>内点だけの行列の番号付け（<a href="../discretization/#ordering">前ページ</a>）では <span class="arithmatex">\(m=N-1\)</span>、境界を含む格子配列では <span class="arithmatex">\(M=N+1\)</span> を使う。</p>
+<h2 id="residual">相対残差による収束判定</h2>
+<p>反復をいつ止めるかは、離散方程式 <span class="arithmatex">\(Au=b\)</span> の<strong>残差</strong>（residual）で決める。</p>
 <div class="arithmatex">\[
-r^{(k)}=b-Au^{(k)},
-\qquad
-\text{相対残差}=\frac{\lVert r^{(k)}\rVert_2}{\lVert b\rVert_2}
+r^{(k)}=b-Au^{(k)},\qquad
+\frac{\lVert r^{(k)}\rVert_2}{\lVert b\rVert_2}&lt;10^{-8}
 \]</div>
-<p>本回はすべて相対残差 <span class="arithmatex">\(&lt;10^{-8}\)</span> を収束判定に使う。残差の計算も行列を作らずにでき、各点で</p>
+<p>以下の比較では、この相対残差を収束判定に使う。残差も行列を作らずに、各内点で</p>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="kt">double</span><span class="w"> </span><span class="n">au</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">(</span><span class="mf">4.0</span><span class="o">*</span><span class="n">u</span><span class="p">[</span><span class="n">k</span><span class="p">]</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="n">u</span><span class="p">[</span><span class="n">k</span><span class="mi">-1</span><span class="p">]</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="n">u</span><span class="p">[</span><span class="n">k</span><span class="o">+</span><span class="mi">1</span><span class="p">]</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="n">u</span><span class="p">[</span><span class="n">k</span><span class="o">-</span><span class="n">M</span><span class="p">]</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="n">u</span><span class="p">[</span><span class="n">k</span><span class="o">+</span><span class="n">M</span><span class="p">])</span><span class="w"> </span><span class="o">/</span><span class="w"> </span><span class="n">h2</span><span class="p">;</span>
-<a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a><span class="kt">double</span><span class="w"> </span><span class="n">r</span><span class="w">  </span><span class="o">=</span><span class="w"> </span><span class="n">f</span><span class="p">[</span><span class="n">k</span><span class="p">]</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="n">au</span><span class="p">;</span>
+<a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a><span class="kt">double</span><span class="w"> </span><span class="n">r</span><span class="w">  </span><span class="o">=</span><span class="w"> </span><span class="n">b</span><span class="p">[</span><span class="n">k</span><span class="p">]</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="n">au</span><span class="p">;</span>
 </code></pre></div>
-<p>とすればよい。</p>
-<div class="admonition warning">
-<p class="admonition-title">残差がゼロに近づいても、誤差はゼロにならない</p>
-<p>反復法が小さくするのは<strong>離散方程式 <span class="arithmatex">\(Au=b\)</span> の残差</strong>であって、真の解 <span class="arithmatex">\(u(x,y)\)</span> との誤差ではない。相対残差を <span class="arithmatex">\(10^{-8}\)</span> にしようが <span class="arithmatex">\(10^{-14}\)</span> にしようが、数値解と厳密解の差は <span class="arithmatex">\(O(h^2)\)</span> の<strong>離散化誤差</strong>で頭打ちになる。実際、後の実行結果では3手法すべてが同じ最大誤差 <span class="arithmatex">\(8.0358\times10^{-4}\)</span> に到達している。</p>
-<p>誤差には出所の違う2つの成分がある。</p>
-<ul>
-<li><strong>離散化誤差</strong>：<span class="arithmatex">\(O(h^2)\)</span>。格子を細かくするしか減らせない。</li>
-<li><strong>反復誤差</strong>：反復を続ければいくらでも減らせる。</li>
-</ul>
-<p>賢い選び方は「反復誤差を離散化誤差より十分小さくしたら止める」ことである。それ以上回しても答えは1桁も良くならない。</p>
-</div>
+<p>と計算できる。<span class="arithmatex">\(b\)</span> には境界値の寄与も含め（<a href="../discretization/#boundary">境界値は右辺へ移す</a>）、配列 <code>u</code> の境界成分は <span class="arithmatex">\(0\)</span> として計算できる。この抜粋は<a href="../convergence/#sample">次ページのサンプルコード</a>の関数 <code>res_norm</code> からとった。各点の残差を二乗して足し、平方根をとる。</p>
+<p>このページのサンプルは境界値が <span class="arithmatex">\(0\)</span> の<a href="../#example-sine">例題1</a>なので、<span class="arithmatex">\(b=f\)</span> である。関数 <code>rel_residual</code> では、<code>b[k]</code> の代わりに <code>f[k]</code> を使って同じ量を計算する。</p>
+<h2 id="errors">離散化誤差と反復誤差</h2>
+<p>反復法が小さくするのは<strong>離散方程式 <span class="arithmatex">\(Au=b\)</span> の残差</strong>であって、連続の厳密解 <span class="arithmatex">\(u(x,y)\)</span> との誤差ではない。誤差には出所の違う2つの成分がある。</p>
+<table>
+<thead>
+<tr>
+<th>誤差</th>
+<th>比較する対象</th>
+<th>小さくする方法</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>離散化誤差</td>
+<td>離散系の解と連続の厳密解</td>
+<td>格子を細かくする</td>
+</tr>
+<tr>
+<td>反復誤差</td>
+<td>反復途中の値と離散系の解</td>
+<td>反復を続ける</td>
+</tr>
+</tbody>
+</table>
+<p>残差を小さくしても、<strong>連続の厳密解との誤差はゼロにならない</strong>。相対残差を <span class="arithmatex">\(10^{-8}\)</span> にしても <span class="arithmatex">\(10^{-14}\)</span> にしても、数値解と厳密解の差は <span class="arithmatex">\(O(h^2)\)</span> の離散化誤差で頭打ちになる。例題1・<span class="arithmatex">\(N=32\)</span> では、十分収束させたどの解法でも最大誤差は約 <span class="arithmatex">\(8.04\times10^{-4}\)</span> となる（<a href="#result">実行結果</a>）。反復誤差は、丸め誤差の影響が現れるまでは反復によって減らせる。</p>
+<p>したがって、反復誤差が離散化誤差より十分小さくなったところで止める。それより先まで反復を続けても、厳密解との誤差はほとんど変わらない。</p>
 <h2 id="jacobi">ヤコビ法</h2>
-<p>新しい値をすべて古い値だけから計算する。</p>
+<p><a href="../discretization/#stencil">5点ステンシル</a>を中心の値について解いた式は、そのまま反復の更新式として使える。<strong>ヤコビ法</strong>では、上下左右をすべて<strong>古い反復の値</strong>で評価する。</p>
 <div class="arithmatex">\[
 u_{i,j}^{(k+1)}=\frac{u_{i-1,j}^{(k)}+u_{i+1,j}^{(k)}+u_{i,j-1}^{(k)}+u_{i,j+1}^{(k)}+h^2f_{i,j}}{4}
 \]</div>
+<ul>
+<li>全点の新しい値を別の配列に保存する</li>
+<li>境界値は与えた値のまま保つ</li>
+<li>各内点の更新は独立なので、並列化しやすい</li>
+</ul>
+<p>右辺の4点の値がまだ正しくなくても、この操作を全格子点で繰り返す。収束すれば、全点が「上下左右の平均＋ <span class="arithmatex">\(h^2f_{i,j}/4\)</span>」という条件を同時に満たす。</p>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a><span class="cm">/* ヤコビ法の1掃引: 古い u だけから un を作り、全点そろえてから u へ写す */</span>
 <a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a><span class="k">static</span><span class="w"> </span><span class="kt">void</span><span class="w"> </span><span class="nf">jacobi_sweep</span><span class="p">(</span><span class="kt">int</span><span class="w"> </span><span class="n">N</span><span class="p">,</span><span class="w"> </span><span class="kt">double</span><span class="w"> </span><span class="n">h2</span><span class="p">,</span><span class="w"> </span><span class="kt">double</span><span class="w"> </span><span class="n">f</span><span class="p">[],</span><span class="w"> </span><span class="kt">double</span><span class="w"> </span><span class="n">u</span><span class="p">[],</span><span class="w"> </span><span class="kt">double</span><span class="w"> </span><span class="n">un</span><span class="p">[])</span>
 <a id="__codelineno-1-3" name="__codelineno-1-3" href="#__codelineno-1-3"></a><span class="p">{</span>
@@ -3650,17 +3745,22 @@ u_{i,j}^{(k+1)}=\frac{u_{i-1,j}^{(k)}+u_{i+1,j}^{(k)}+u_{i,j-1}^{(k)}+u_{i,j+1}^
 <a id="__codelineno-1-11" name="__codelineno-1-11" href="#__codelineno-1-11"></a><span class="w">        </span><span class="k">for</span><span class="w"> </span><span class="p">(</span><span class="kt">int</span><span class="w"> </span><span class="n">i</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">1</span><span class="p">;</span><span class="w"> </span><span class="n">i</span><span class="w"> </span><span class="o">&lt;</span><span class="w"> </span><span class="n">N</span><span class="p">;</span><span class="w"> </span><span class="n">i</span><span class="o">++</span><span class="p">)</span><span class="w"> </span><span class="n">u</span><span class="p">[</span><span class="n">j</span><span class="o">*</span><span class="n">M</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">i</span><span class="p">]</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">un</span><span class="p">[</span><span class="n">j</span><span class="o">*</span><span class="n">M</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">i</span><span class="p">];</span>
 <a id="__codelineno-1-12" name="__codelineno-1-12" href="#__codelineno-1-12"></a><span class="p">}</span>
 </code></pre></div>
-<p><strong>配列を2本使う</strong>ことが必須である。1本で上書きすると、右辺の <span class="arithmatex">\(u_{i-1,j}\)</span> がすでに新しい値になってしまい別の手法になる（それが次のガウス＝ザイデル法である）。第9回の FTCS と同じ注意点である。</p>
+<p>全点を計算してから <code>u</code> へ戻す。第9回の FTCS と同じく、新旧2本の配列を使う。1本で上書きすると、右辺の <span class="arithmatex">\(u_{i-1,j}\)</span> がすでに新しい値になり、次のガウス＝ザイデル法になる。</p>
 <p>ヤコビ法の性質は第3回で述べたとおりで、2次元でもそのまま成り立つ。</p>
 <ul>
 <li><strong>各点の更新が完全に独立</strong>である。計算の順序を変えても結果が変わらない。したがって<a href="../../week14/">第14回の並列計算</a>では、そのまま全スレッドに分配できる。</li>
 <li>そのぶん<strong>収束は遅い</strong>。1回の反復で情報は隣の格子点までしか伝わらないので、領域の端から端まで情報が届くには少なくとも <span class="arithmatex">\(N\)</span> 回の反復が必要になる。</li>
 </ul>
+<div class="admonition note">
+<p class="admonition-title">第3回の行列形との対応</p>
+<p>第3回の一般形 <span class="arithmatex">\(A=D-L-U\)</span>（対角・下三角・上三角）に照らすと、<span class="arithmatex">\(4/h^2\)</span> が <span class="arithmatex">\(D\)</span>、隣接4点の <span class="arithmatex">\(-1/h^2\)</span> が <span class="arithmatex">\(-L-U\)</span> にあたる。上の更新式は <span class="arithmatex">\(u^{(k+1)}=D^{-1}\bigl((L+U)u^{(k)}+b\bigr)\)</span> そのものである。行列で書いた式が、格子の上では1行のコードになる。</p>
+</div>
 <h2 id="gauss-seidel">ガウス＝ザイデル法</h2>
-<p>配列を1本にして、計算した値をその場で上書きする。左下から右上へ走査する（<strong>辞書式順序</strong>の掃引）と、<span class="arithmatex">\(u_{i-1,j}\)</span> と <span class="arithmatex">\(u_{i,j-1}\)</span> はすでに新しい値になっている。</p>
+<p>配列を1本にして、左から右、下から上へ走査し、計算した値を<strong>その場で上書き</strong>する。すると <span class="arithmatex">\(u_{i-1,j}\)</span> と <span class="arithmatex">\(u_{i,j-1}\)</span> はすでに新しい値になっている。</p>
 <div class="arithmatex">\[
 u_{i,j}^{(k+1)}=\frac{u_{i-1,j}^{(k+1)}+u_{i+1,j}^{(k)}+u_{i,j-1}^{(k+1)}+u_{i,j+1}^{(k)}+h^2f_{i,j}}{4}
 \]</div>
+<p>左と下は新しい値、右と上は古い値を使う。<strong>ガウス＝ザイデル法</strong>（Gauss–Seidel method）を以後 <strong>GS</strong> と略す。</p>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a><span class="cm">/* ガウス＝ザイデル法の1掃引: 辞書式順序で u をその場で上書きする */</span>
 <a id="__codelineno-2-2" name="__codelineno-2-2" href="#__codelineno-2-2"></a><span class="k">static</span><span class="w"> </span><span class="kt">void</span><span class="w"> </span><span class="nf">gs_sweep</span><span class="p">(</span><span class="kt">int</span><span class="w"> </span><span class="n">N</span><span class="p">,</span><span class="w"> </span><span class="kt">double</span><span class="w"> </span><span class="n">h2</span><span class="p">,</span><span class="w"> </span><span class="kt">double</span><span class="w"> </span><span class="n">f</span><span class="p">[],</span><span class="w"> </span><span class="kt">double</span><span class="w"> </span><span class="n">u</span><span class="p">[])</span>
 <a id="__codelineno-2-3" name="__codelineno-2-3" href="#__codelineno-2-3"></a><span class="p">{</span>
@@ -3672,18 +3772,24 @@ u_{i,j}^{(k+1)}=\frac{u_{i-1,j}^{(k+1)}+u_{i+1,j}^{(k)}+u_{i,j-1}^{(k+1)}+u_{i,j
 <a id="__codelineno-2-9" name="__codelineno-2-9" href="#__codelineno-2-9"></a><span class="w">        </span><span class="p">}</span>
 <a id="__codelineno-2-10" name="__codelineno-2-10" href="#__codelineno-2-10"></a><span class="p">}</span>
 </code></pre></div>
-<p>コードはヤコビ法より<strong>短くなる</strong>（作業配列も入れ替えも不要）のに、反復回数はちょうど<strong>半分</strong>になる。最新の情報を即座に使うぶん、情報が1回の掃引で走査方向へ遠くまで伝わるからである。</p>
+<p>コードはヤコビ法より短くなり、作業配列とコピーが不要になる。左と下で更新した値をすぐ使うため、1掃引の途中でも更新の影響が走査方向へ伝わる。この格子と走査順序で反復回数がヤコビ法の漸近的に約半分になることは、<a href="../convergence/#jacobi-gs-iterations">次ページ</a>で反復行列から示す。</p>
 <p>ただし代償もある。</p>
 <ul>
-<li><strong>走査の順序で結果が変わる</strong>。右上から左下へ走査すれば別の反復列になる（収束先は同じ）。</li>
-<li><strong>各点の更新が独立でない</strong>。左と下の点の計算が終わるまで待たなければならず、素朴には並列化できない。<a href="../../week14/exercises/#exercise-3">第14回</a>では、この依存関係を断ち切る<strong>赤黒順序（red-black ordering）</strong>を扱う。</li>
+<li><strong>走査順序で反復の途中の値が変わる</strong>。新しい値に依存するためで、右上から左下へ走査すれば別の反復列になる。同じ問題なら、収束先の離散解は同じである。</li>
+<li><strong>各点の更新が独立でない</strong>。左と下の点の計算が終わるまで待たなければならず、素朴には並列化できない。<a href="../../week14/exercises/#exercise-3">第14回</a>では、この依存関係を断ち切る<strong>赤黒順序</strong>（red-black ordering）を扱う。</li>
 </ul>
-<h2 id="sor">SOR：行き過ぎてみる</h2>
-<p>ガウス＝ザイデル法の反復を観察すると、解は目標へ向かって<strong>同じ向きに少しずつ</strong>進んでいくことが多い。それなら、毎回の修正量を少し大きめに取れば早く着くのではないか——これが<strong>逐次過緩和法（successive over-relaxation, SOR）</strong>の発想である。</p>
-<p>ガウス＝ザイデル法が出す値を <span class="arithmatex">\(u^{\text{GS}}_{i,j}\)</span> と書き、実際の更新をその方向へ <span class="arithmatex">\(\omega\)</span> 倍だけ進める。</p>
+<h2 id="sor">逐次過緩和法（SOR）</h2>
+<p>GS法の値を <span class="arithmatex">\(u^{\text{GS}}_{i,j}\)</span> と書き、修正量を <span class="arithmatex">\(\omega\)</span> 倍する。</p>
 <div class="arithmatex">\[
 u_{i,j}^{(k+1)}=(1-\omega)\,u_{i,j}^{(k)}+\omega\,u^{\text{GS}}_{i,j}
 \]</div>
+<p>これを<strong>逐次過緩和法</strong>と呼ぶ。<strong>SOR</strong> は Successive Over-Relaxation の略である。</p>
+<ul>
+<li><span class="arithmatex">\(\omega=1\)</span> はGS法そのもの</li>
+<li><span class="arithmatex">\(0&lt;\omega&lt;1\)</span> は<strong>低緩和</strong>（under-relaxation）。振動しやすい問題を落ち着かせるのに使う</li>
+<li><span class="arithmatex">\(1&lt;\omega&lt;2\)</span> は<strong>過緩和</strong>（over-relaxation）。適切な <span class="arithmatex">\(\omega\)</span> を選ぶと、GS法より収束を速められる</li>
+<li>今回の対称正定値の系で収束する範囲は <span class="arithmatex">\(0&lt;\omega&lt;2\)</span> である。<span class="arithmatex">\(\omega\ge2\)</span> はこの範囲から外れ、<span class="arithmatex">\(\omega=2\)</span> では一般に誤差が減衰しない</li>
+</ul>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a><span class="cm">/* SOR の1掃引: ガウス＝ザイデル法の値 gs の方向へ w 倍だけ進めて u を上書きする */</span>
 <a id="__codelineno-3-2" name="__codelineno-3-2" href="#__codelineno-3-2"></a><span class="k">static</span><span class="w"> </span><span class="kt">void</span><span class="w"> </span><span class="nf">sor_sweep</span><span class="p">(</span><span class="kt">int</span><span class="w"> </span><span class="n">N</span><span class="p">,</span><span class="w"> </span><span class="kt">double</span><span class="w"> </span><span class="n">h2</span><span class="p">,</span><span class="w"> </span><span class="kt">double</span><span class="w"> </span><span class="n">f</span><span class="p">[],</span><span class="w"> </span><span class="kt">double</span><span class="w"> </span><span class="n">u</span><span class="p">[],</span><span class="w"> </span><span class="kt">double</span><span class="w"> </span><span class="n">w</span><span class="p">)</span>
 <a id="__codelineno-3-3" name="__codelineno-3-3" href="#__codelineno-3-3"></a><span class="p">{</span>
@@ -3696,30 +3802,55 @@ u_{i,j}^{(k+1)}=(1-\omega)\,u_{i,j}^{(k)}+\omega\,u^{\text{GS}}_{i,j}
 <a id="__codelineno-3-10" name="__codelineno-3-10" href="#__codelineno-3-10"></a><span class="w">        </span><span class="p">}</span>
 <a id="__codelineno-3-11" name="__codelineno-3-11" href="#__codelineno-3-11"></a><span class="p">}</span>
 </code></pre></div>
-<ul>
-<li><span class="arithmatex">\(\omega=1\)</span> ならガウス＝ザイデル法そのもの</li>
-<li><span class="arithmatex">\(\omega&lt;1\)</span> は<strong>低緩和（under-relaxation）</strong>。振動しやすい問題を落ち着かせるのに使う</li>
-<li><span class="arithmatex">\(1&lt;\omega&lt;2\)</span> が<strong>過緩和（over-relaxation）</strong>。ポアソン方程式ではこちらが効く</li>
-<li><span class="arithmatex">\(\omega\ge2\)</span> では<strong>必ず発散する</strong>（第3回で述べたカーンの定理）</li>
-</ul>
-<p>驚くべきことに、単位正方形上の5点差分については最適な <span class="arithmatex">\(\omega\)</span> が<strong>閉じた式で分かっている</strong>。</p>
+<p>GS法の値 <code>gs</code> を計算した後の1行を変える。各点には緩和係数を掛けて加える演算が少し増えるが、1掃引の計算量は同じ <span class="arithmatex">\(O(n)\)</span> である。</p>
+<h2 id="comparison">同じ離散解に到達する3つの手法</h2>
+<p>例題1・<span class="arithmatex">\(N=32\)</span>、相対残差 <span class="arithmatex">\(&lt;10^{-8}\)</span> で比較する（<a href="#sample">サンプルコード</a>・<a href="#result">実行結果</a>）。SOR の <span class="arithmatex">\(\omega\)</span> には、次節の最適値を使う。</p>
+<table>
+<thead>
+<tr>
+<th>手法</th>
+<th style="text-align: right;">反復回数</th>
+<th style="text-align: right;">最大誤差</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>ヤコビ</td>
+<td style="text-align: right;">3817</td>
+<td style="text-align: right;"><span class="arithmatex">\(8.0357\times10^{-4}\)</span></td>
+</tr>
+<tr>
+<td>GS</td>
+<td style="text-align: right;">1910</td>
+<td style="text-align: right;"><span class="arithmatex">\(8.0357\times10^{-4}\)</span></td>
+</tr>
+<tr>
+<td>SOR（<span class="arithmatex">\(\omega=1.82147\)</span>）</td>
+<td style="text-align: right;">120</td>
+<td style="text-align: right;"><span class="arithmatex">\(8.0358\times10^{-4}\)</span></td>
+</tr>
+</tbody>
+</table>
+<p>反復法が変えるのは<strong>離散解へ到達する手間</strong>である。精度を上げるには、反復を増やすだけでなく格子を細かくする必要がある。</p>
+<h2 id="omega-star">最適な緩和係数</h2>
+<p>単位正方形・一様格子・今回のDirichlet条件と走査順序では、最適な <span class="arithmatex">\(\omega\)</span> が閉じた式で分かっている。</p>
 <div class="arithmatex">\[
 \omega^* = \frac{2}{1+\sin\pi h}
 \]</div>
-<p>（導出は<a href="../convergence/#optimal-omega">次ページ</a>で行う。）<span class="arithmatex">\(N=32\)</span> なら <span class="arithmatex">\(\omega^*=1.8215\)</span> である。この1つの数を入れるだけで、反復回数はガウス＝ザイデル法の <span class="arithmatex">\(1910\)</span> 回から <span class="arithmatex">\(120\)</span> 回へ——<strong>16分の1</strong>に減る。コードの変更は1行、追加の計算量はゼロである。</p>
+<p>この式は<a href="../convergence/#optimal-omega">次ページ</a>で導く。<span class="arithmatex">\(N=32\)</span> では <span class="arithmatex">\(\omega^*=1.821465\)</span> となる。GS法の <span class="arithmatex">\(1910\)</span> 回に対し、最適SORは <span class="arithmatex">\(120\)</span> 回で、<strong>反復回数は約16分の1</strong>になる。</p>
+<p>この閉じた式を、一般の領域や不均一な格子へそのまま使うことはできない。領域や離散化が変われば最適値も変わるため、試しに計算して探すか、緩和係数の調整が要らない<a href="../convergence/#cg">共役勾配法</a>を使う。共役勾配法を使えるのは、得られる行列が対称正定値の場合である。</p>
 <figure>
   <img alt="SOR の緩和係数と反復回数" src="../img/sor_omega.png" width="760" />
 <br />
 <figcaption><a href="../#example-sine">例題1</a> を SOR で解いたときの、緩和係数 <span class="arithmatex">\(\omega\)</span> と収束までの反復回数（相対残差 <span class="arithmatex">\(&lt;10^{-8}\)</span>、縦軸は対数）。破線は理論値 <span class="arithmatex">\(\omega^*=2/(1+\sin\pi h)\)</span> で、実測の谷の位置とよく一致する。谷は<strong>非対称</strong>である。<span class="arithmatex">\(\omega^*\)</span> のすぐ近くでは左側のほうが立ち上がりが急だが（<span class="arithmatex">\(N=32\)</span> で <span class="arithmatex">\(\omega^*\mp0.02\)</span> の反復回数は <span class="arithmatex">\(165\)</span> 対 <span class="arithmatex">\(128\)</span>）、右側には <span class="arithmatex">\(\omega=2\)</span> という壁があり、そこへ近づくとどの <span class="arithmatex">\(N\)</span> でも急激に悪化する。格子が細かいほど谷は深く鋭くなり、<span class="arithmatex">\(N=64\)</span> では <span class="arithmatex">\(\omega\)</span> を大きく外すと10倍以上の損をする。</figcaption>
 </figure>
-<p>この図から実用上の教訓が2つ読み取れる。</p>
+<p>最適値の近くでは少しの違いで反復回数が変わり、<span class="arithmatex">\(\omega\)</span> を2へ近づけても遅くなる。図からは、さらに次の2点も読み取れる。</p>
 <ol>
-<li><strong><span class="arithmatex">\(\omega\)</span> の選択は当たり外れが大きい</strong>。<span class="arithmatex">\(N=64\)</span> では最適値で <span class="arithmatex">\(256\)</span> 回だが、<span class="arithmatex">\(\omega=1\)</span>（ガウス＝ザイデル法）だと <span class="arithmatex">\(7643\)</span> 回、<span class="arithmatex">\(\omega=1.98\)</span> 付近でも <span class="arithmatex">\(10^3\)</span> 回を超える。</li>
-<li><strong>外すなら <span class="arithmatex">\(\omega^*\)</span> のわずかに上</strong>。谷のすぐ近くでは左側（<span class="arithmatex">\(\omega&lt;\omega^*\)</span>）のほうが立ち上がりが急なので、同じ幅だけ外すなら右側のほうが被害が小さい。ただし右には <span class="arithmatex">\(\omega=2\)</span> の壁があり、<span class="arithmatex">\(N=64\)</span>（<span class="arithmatex">\(\omega^*=1.9065\)</span>）では余裕が <span class="arithmatex">\(0.09\)</span> しかない。「大きめ」が許されるのはごくわずかな範囲だけである。</li>
+<li><strong><span class="arithmatex">\(\omega\)</span> の選択は当たり外れが大きい</strong>。<span class="arithmatex">\(N=64\)</span> では、<span class="arithmatex">\(0.02\)</span> 刻みの走査での最小は <span class="arithmatex">\(256\)</span> 回（閉じた式の <span class="arithmatex">\(\omega^*=1.906455\)</span> では <span class="arithmatex">\(241\)</span> 回）だが、<span class="arithmatex">\(\omega=1\)</span>（GS法）だと <span class="arithmatex">\(7643\)</span> 回、<span class="arithmatex">\(\omega=1.98\)</span> 付近でも <span class="arithmatex">\(10^3\)</span> 回を超える。</li>
+<li><strong>外すなら <span class="arithmatex">\(\omega^*\)</span> のわずかに上</strong>。谷のすぐ近くでは左側（<span class="arithmatex">\(\omega&lt;\omega^*\)</span>）のほうが立ち上がりが急なので、同じ幅だけ外すなら右側のほうが反復回数の増え方は小さい。ただし右には <span class="arithmatex">\(\omega=2\)</span> の壁があり、<span class="arithmatex">\(N=64\)</span>（<span class="arithmatex">\(\omega^*=1.906455\)</span>）では余裕が <span class="arithmatex">\(0.09\)</span> しかない。「大きめ」が許されるのはごくわずかな範囲だけである。</li>
 </ol>
-<p>なお <span class="arithmatex">\(\omega^*\)</span> の閉じた式が使えるのは、<strong>単位正方形・一様格子・ディリクレ境界</strong>という理想的な場合に限られる。複雑な領域では数回の試し打ちで探すか、より頑健な<a href="../convergence/#cg">共役勾配法</a>に切り替えることになる。</p>
 <h2 id="sample">サンプルコード</h2>
-<p><a href="../#example-sine">例題1</a> を <span class="arithmatex">\(N=32\)</span>（未知数 <span class="arithmatex">\(961\)</span>）で3手法により解き、反復回数と最大誤差を比較する。さらに <span class="arithmatex">\(\omega\)</span> を振って SOR の感度を見る。行列 <span class="arithmatex">\(A\)</span> はどこにも現れないことに注意してほしい。3手法の1掃引は上に示した <code>jacobi_sweep</code>・<code>gs_sweep</code>・<code>sor_sweep</code> で、<code>solve</code> は <code>method</code> に応じてそのどれかを呼ぶ。<code>rel_residual</code> と <code>max_error</code> は<a href="../../week03/iterative/#sample">第3回</a>の同名の関数と同じ量を、行列の代わりに格子の上で計算する。</p>
+<p><a href="../#example-sine">例題1</a> を <span class="arithmatex">\(N=32\)</span>（未知数 <span class="arithmatex">\(961\)</span>）で3手法により解き、反復回数と最大誤差を比較する。さらに <span class="arithmatex">\(\omega\)</span> を振って SOR の感度を見る。行列 <span class="arithmatex">\(A\)</span> はどこにも現れないことに注意してほしい。3手法の1掃引は上に示した <code>jacobi_sweep</code>・<code>gs_sweep</code>・<code>sor_sweep</code> で、<code>solve</code> は <code>method</code> に応じてそのどれかを呼ぶ。<code>rel_residual</code> と <code>max_error</code> は<a href="../../week03/iterative/#sample">第3回</a>の同名の関数と同じ量を、行列の代わりに格子の上で計算する。<code>rel_residual</code> は、<a href="#residual">相対残差による収束判定</a>の <span class="arithmatex">\(b\)</span> を <span class="arithmatex">\(f\)</span> とした場合である。</p>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-4-1" name="__codelineno-4-1" href="#__codelineno-4-1"></a><span class="cp">#include</span><span class="w"> </span><span class="cpf">&lt;stdio.h&gt;</span>
 <a id="__codelineno-4-2" name="__codelineno-4-2" href="#__codelineno-4-2"></a><span class="cp">#include</span><span class="w"> </span><span class="cpf">&lt;stdlib.h&gt;</span>
 <a id="__codelineno-4-3" name="__codelineno-4-3" href="#__codelineno-4-3"></a><span class="cp">#include</span><span class="w"> </span><span class="cpf">&lt;math.h&gt;</span>
@@ -3848,9 +3979,9 @@ u_{i,j}^{(k+1)}=(1-\omega)\,u_{i,j}^{(k)}+\omega\,u^{\text{GS}}_{i,j}
 <a id="__codelineno-4-126" name="__codelineno-4-126" href="#__codelineno-4-126"></a><span class="w">    </span><span class="n">it</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">solve</span><span class="p">(</span><span class="n">N</span><span class="p">,</span><span class="w"> </span><span class="mi">2</span><span class="p">,</span><span class="w"> </span><span class="n">w_opt</span><span class="p">,</span><span class="w"> </span><span class="n">tol</span><span class="p">,</span><span class="w"> </span><span class="mi">200000</span><span class="p">,</span><span class="w"> </span><span class="o">&amp;</span><span class="n">err</span><span class="p">);</span>
 <a id="__codelineno-4-127" name="__codelineno-4-127" href="#__codelineno-4-127"></a><span class="w">    </span><span class="n">printf</span><span class="p">(</span><span class="s">&quot;  SOR (omega=%.5f)   %8d   %10.4e</span><span class="se">\n</span><span class="s">&quot;</span><span class="p">,</span><span class="w"> </span><span class="n">w_opt</span><span class="p">,</span><span class="w"> </span><span class="n">it</span><span class="p">,</span><span class="w"> </span><span class="n">err</span><span class="p">);</span>
 <a id="__codelineno-4-128" name="__codelineno-4-128" href="#__codelineno-4-128"></a>
-<a id="__codelineno-4-129" name="__codelineno-4-129" href="#__codelineno-4-129"></a><span class="w">    </span><span class="n">printf</span><span class="p">(</span><span class="s">&quot;</span><span class="se">\n</span><span class="s">最大誤差はどの手法でもほぼ同じ %.4e である。</span><span class="se">\n</span><span class="s">&quot;</span><span class="p">,</span><span class="w"> </span><span class="n">err</span><span class="p">);</span>
-<a id="__codelineno-4-130" name="__codelineno-4-130" href="#__codelineno-4-130"></a><span class="w">    </span><span class="n">printf</span><span class="p">(</span><span class="s">&quot;これは離散化誤差 O(h^2) であり、反復法の違いではなく格子の粗さで決まる。</span><span class="se">\n</span><span class="s">&quot;</span><span class="p">);</span>
-<a id="__codelineno-4-131" name="__codelineno-4-131" href="#__codelineno-4-131"></a><span class="w">    </span><span class="n">printf</span><span class="p">(</span><span class="s">&quot;反復法が変えるのは「そこへ到達するまでの手間」だけである。</span><span class="se">\n</span><span class="s">&quot;</span><span class="p">);</span>
+<a id="__codelineno-4-129" name="__codelineno-4-129" href="#__codelineno-4-129"></a><span class="w">    </span><span class="n">printf</span><span class="p">(</span><span class="s">&quot;</span><span class="se">\n</span><span class="s">最大誤差はどの手法でも約 %.2e で、離散化誤差 O(h^2) が支配する。</span><span class="se">\n</span><span class="s">&quot;</span><span class="p">,</span><span class="w"> </span><span class="n">err</span><span class="p">);</span>
+<a id="__codelineno-4-130" name="__codelineno-4-130" href="#__codelineno-4-130"></a><span class="w">    </span><span class="n">printf</span><span class="p">(</span><span class="s">&quot;反復法が変えるのは離散解へ到達する手間である。</span><span class="se">\n</span><span class="s">&quot;</span><span class="p">);</span>
+<a id="__codelineno-4-131" name="__codelineno-4-131" href="#__codelineno-4-131"></a><span class="w">    </span><span class="n">printf</span><span class="p">(</span><span class="s">&quot;精度を上げるには、反復を増やすだけでなく格子を細かくする必要がある。</span><span class="se">\n</span><span class="s">&quot;</span><span class="p">);</span>
 <a id="__codelineno-4-132" name="__codelineno-4-132" href="#__codelineno-4-132"></a>
 <a id="__codelineno-4-133" name="__codelineno-4-133" href="#__codelineno-4-133"></a><span class="w">    </span><span class="n">printf</span><span class="p">(</span><span class="s">&quot;</span><span class="se">\n</span><span class="s">=== SOR の緩和係数 omega を変えてみる（N=%d）===</span><span class="se">\n</span><span class="s">&quot;</span><span class="p">,</span><span class="w"> </span><span class="n">N</span><span class="p">);</span>
 <a id="__codelineno-4-134" name="__codelineno-4-134" href="#__codelineno-4-134"></a><span class="w">    </span><span class="n">printf</span><span class="p">(</span><span class="s">&quot;   omega    反復回数</span><span class="se">\n</span><span class="s">&quot;</span><span class="p">);</span>
@@ -3894,9 +4025,9 @@ u_{i,j}^{(k+1)}=(1-\omega)\,u_{i,j}^{(k)}+\omega\,u^{\text{GS}}_{i,j}
 <a id="__codelineno-6-7" name="__codelineno-6-7" href="#__codelineno-6-7"></a>  ガウス＝ザイデル法       1910   8.0357e-04
 <a id="__codelineno-6-8" name="__codelineno-6-8" href="#__codelineno-6-8"></a>  SOR (omega=1.82147)        120   8.0358e-04
 <a id="__codelineno-6-9" name="__codelineno-6-9" href="#__codelineno-6-9"></a>
-<a id="__codelineno-6-10" name="__codelineno-6-10" href="#__codelineno-6-10"></a>最大誤差はどの手法でもほぼ同じ 8.0358e-04 である。
-<a id="__codelineno-6-11" name="__codelineno-6-11" href="#__codelineno-6-11"></a>これは離散化誤差 O(h^2) であり、反復法の違いではなく格子の粗さで決まる。
-<a id="__codelineno-6-12" name="__codelineno-6-12" href="#__codelineno-6-12"></a>反復法が変えるのは「そこへ到達するまでの手間」だけである。
+<a id="__codelineno-6-10" name="__codelineno-6-10" href="#__codelineno-6-10"></a>最大誤差はどの手法でも約 8.04e-04 で、離散化誤差 O(h^2) が支配する。
+<a id="__codelineno-6-11" name="__codelineno-6-11" href="#__codelineno-6-11"></a>反復法が変えるのは離散解へ到達する手間である。
+<a id="__codelineno-6-12" name="__codelineno-6-12" href="#__codelineno-6-12"></a>精度を上げるには、反復を増やすだけでなく格子を細かくする必要がある。
 <a id="__codelineno-6-13" name="__codelineno-6-13" href="#__codelineno-6-13"></a>
 <a id="__codelineno-6-14" name="__codelineno-6-14" href="#__codelineno-6-14"></a>=== SOR の緩和係数 omega を変えてみる（N=32）===
 <a id="__codelineno-6-15" name="__codelineno-6-15" href="#__codelineno-6-15"></a>   omega    反復回数
@@ -3913,10 +4044,10 @@ u_{i,j}^{(k+1)}=(1-\omega)\,u_{i,j}^{(k)}+\omega\,u^{\text{GS}}_{i,j}
 </code></pre></div>
 <p>読み取るべき点を挙げる。</p>
 <ul>
-<li><strong>最大誤差 <span class="arithmatex">\(8.0358\times10^{-4}\)</span> は3手法で同一</strong>であり、しかも前ページの直接法の値と完全に一致する。3手法は「同じ連立方程式の同じ解」に到達している。<strong>反復法が変えるのは到達までの手間だけ</strong>である。</li>
-<li>ヤコビ <span class="arithmatex">\(3817\)</span> 回に対しガウス＝ザイデル <span class="arithmatex">\(1910\)</span> 回、比はちょうど <span class="arithmatex">\(2.00\)</span>。これは偶然ではなく、次ページで示す <span class="arithmatex">\(\rho_{\text{GS}}=\rho_J^2\)</span> の帰結である。</li>
-<li>SOR は <span class="arithmatex">\(120\)</span> 回。ガウス＝ザイデル法の <span class="arithmatex">\(1/16\)</span>、ヤコビ法の <span class="arithmatex">\(1/32\)</span> である。1反復あたりの計算量は3手法でほぼ同じ（<span class="arithmatex">\(O(n)\)</span>）なので、この比がそのまま計算時間の比になる。</li>
-<li><span class="arithmatex">\(\omega^*=1.8215\)</span> のすぐ近くでは左側のほうが立ち上がりが急である（約 <span class="arithmatex">\(0.02\)</span> 下の <span class="arithmatex">\(1.8\)</span> で <span class="arithmatex">\(168\)</span> 回、約 <span class="arithmatex">\(0.08\)</span> 上の <span class="arithmatex">\(1.9\)</span> でも <span class="arithmatex">\(193\)</span> 回）。一方、大きく外すと右側のほうが悪い。<span class="arithmatex">\(1.6\)</span> まで下げても <span class="arithmatex">\(464\)</span> 回で済むが、<span class="arithmatex">\(1.99\)</span> まで上げると <span class="arithmatex">\(120\to2001\)</span> 回に増える。右側には <span class="arithmatex">\(\omega=2\)</span> の壁があり、そこへ近づくと反復回数が急増する。</li>
+<li><strong>最大誤差は3手法とも約 <span class="arithmatex">\(8.04\times10^{-4}\)</span></strong> で、前ページの直接法の値 <span class="arithmatex">\(8.0358\times10^{-4}\)</span> とも、離散化誤差が支配する桁で一致する。十分収束させれば同じ離散方程式の解に近づくが、有限の許容残差では小さな反復誤差が残り、最後の桁が手法によって違う。</li>
+<li>ヤコビ法 <span class="arithmatex">\(3817\)</span> 回に対しGS法 <span class="arithmatex">\(1910\)</span> 回で、比は約 <span class="arithmatex">\(2.00\)</span> である。次ページの <span class="arithmatex">\(\rho_{\text{GS}}=\rho_J^2\)</span> は、この漸近的な減衰率の違いを説明する。有限の反復回数の比は、初期誤差や過渡的な減衰にも依存する。</li>
+<li>SOR は <span class="arithmatex">\(120\)</span> 回で、GS法の約 <span class="arithmatex">\(1/16\)</span>、ヤコビ法の約 <span class="arithmatex">\(1/32\)</span> である。1反復あたりの計算量は3手法とも <span class="arithmatex">\(O(n)\)</span> だが、演算数や配列コピーの有無は異なる。反復回数の比と実行時間の比は同一ではなく、実行時間の比較には測定が必要である。</li>
+<li><span class="arithmatex">\(\omega^*=1.821465\)</span> のすぐ近くでは左側のほうが立ち上がりが急である（約 <span class="arithmatex">\(0.02\)</span> 下の <span class="arithmatex">\(1.8\)</span> で <span class="arithmatex">\(168\)</span> 回、約 <span class="arithmatex">\(0.08\)</span> 上の <span class="arithmatex">\(1.9\)</span> でも <span class="arithmatex">\(193\)</span> 回）。一方、大きく外すと右側のほうが悪い。<span class="arithmatex">\(1.6\)</span> まで下げても <span class="arithmatex">\(464\)</span> 回で済むが、<span class="arithmatex">\(1.99\)</span> まで上げると <span class="arithmatex">\(120\to2001\)</span> 回に増える。右側には <span class="arithmatex">\(\omega=2\)</span> の壁があり、そこへ近づくと反復回数が急増する。</li>
 </ul>
 <h2 id="plot">可視化</h2>
 <p><code>poisson_iter.c</code> は標準出力の9点の表とは別に、<span class="arithmatex">\(\omega\)</span> を <span class="arithmatex">\(0.02\)</span> 刻みで振った結果を <code>sor_omega.dat</code>（1列目 <span class="arithmatex">\(N\)</span>、2列目 <span class="arithmatex">\(\omega\)</span>、3列目 反復回数）に書き出す。<span class="arithmatex">\(N=16,\ 32,\ 64\)</span> の3本ぶんがひとつのファイルに縦に並んでいるので、1列目で切り分けて描く。</p>
@@ -3948,15 +4079,15 @@ u_{i,j}^{(k+1)}=(1-\omega)\,u_{i,j}^{(k)}+\omega\,u^{\text{GS}}_{i,j}
 <p>実行:</p>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-8-1" name="__codelineno-8-1" href="#__codelineno-8-1"></a>python3<span class="w"> </span>plot_poisson_iter.py
 </code></pre></div>
-<p>破線が理論値 <span class="arithmatex">\(\omega^*=2/(1+\sin\pi h)\)</span>、星印が実測の最小値である。<span class="arithmatex">\(N\)</span> が大きいほど谷は鋭くなり、<span class="arithmatex">\(\omega\)</span> を外したときの損が大きくなる。この計算は <span class="arithmatex">\(\omega\)</span> 1点ごとに連立方程式を解き直すので、最後の掃引だけで数秒かかる。</p>
+<p>破線が理論値 <span class="arithmatex">\(\omega^*=2/(1+\sin\pi h)\)</span>、星印が走査した範囲での実測の最小値である。図は <span class="arithmatex">\(0.02\)</span> 刻みの走査なので、<span class="arithmatex">\(N=32\)</span> の最小値は <span class="arithmatex">\(\omega=1.82\)</span> で <span class="arithmatex">\(125\)</span> 回となる。上の表の <span class="arithmatex">\(120\)</span> 回は、閉じた式で計算した <span class="arithmatex">\(\omega^*=1.821465\ldots\)</span> を使った結果である。<span class="arithmatex">\(N\)</span> が大きいほど谷は鋭くなり、<span class="arithmatex">\(\omega\)</span> を外したときの損が大きくなる。この走査では、<span class="arithmatex">\(\omega\)</span> を変えるたびに連立方程式を解き直している。</p>
 <h2 id="_2">まとめ</h2>
 <ul>
-<li>ポアソン方程式の定常反復法は「各点を上下左右4点の平均＋ <span class="arithmatex">\(h^2f/4\)</span> で置き換える」操作の繰り返しであり、<strong>行列 <span class="arithmatex">\(A\)</span> を配列として持つ必要がない</strong>。メモリは <span class="arithmatex">\(O(n)\)</span>、1反復の演算量も <span class="arithmatex">\(O(n)\)</span>。</li>
-<li><strong>ヤコビ法</strong>は新旧2本の配列が必要。各点の更新が独立で並列化しやすいが遅い。</li>
-<li><strong>ガウス＝ザイデル法</strong>は配列1本でその場更新。コードが短いのに反復回数はヤコビ法のちょうど半分。ただし走査順序に依存し、素朴には並列化できない。</li>
-<li><strong>SOR</strong> は <span class="arithmatex">\(u\leftarrow(1-\omega)u+\omega u^{\text{GS}}\)</span>。単位正方形では最適値 <span class="arithmatex">\(\omega^*=2/(1+\sin\pi h)\)</span> が分かっており、<span class="arithmatex">\(N=32\)</span> で <span class="arithmatex">\(1910\to120\)</span> 回（16分の1）になる。</li>
-<li><span class="arithmatex">\(\omega\)</span> の谷は非対称で、谷のすぐ近くでは左側のほうが急。外すなら <span class="arithmatex">\(\omega^*\)</span> の<strong>わずかに上</strong>が安全だが、<span class="arithmatex">\(\omega\to2\)</span> では再び急激に悪化し、<span class="arithmatex">\(\omega\ge2\)</span> では発散する。</li>
-<li>反復法が減らすのは<strong>反復誤差</strong>であって離散化誤差ではない。反復誤差が離散化誤差より十分小さくなったら止めるのが合理的である。</li>
+<li>定常反復法は「各点を上下左右4点の平均＋ <span class="arithmatex">\(h^2f_{i,j}/4\)</span> で置き換える」操作の繰り返しである。ヤコビ法・GS法・SORは<strong>行列を作らずに格子上で計算でき</strong>、メモリは <span class="arithmatex">\(O(n)\)</span>、1反復の演算量も <span class="arithmatex">\(O(n)\)</span> である。</li>
+<li>収束は相対残差 <span class="arithmatex">\(\lVert r^{(k)}\rVert_2/\lVert b\rVert_2&lt;10^{-8}\)</span> で判定する。</li>
+<li><strong>ヤコビ法</strong>は新旧2本の配列を使う。各点の更新が独立で並列化しやすいが、収束は遅い。</li>
+<li><strong>GS法</strong>は配列1本でその場更新する。この格子と走査順序では、反復回数の漸近的な目安はヤコビ法の約半分になる。走査順序で反復の途中の値が変わり、素朴には並列化できない。</li>
+<li><strong>SOR</strong> は <span class="arithmatex">\(u\leftarrow(1-\omega)u+\omega u^{\text{GS}}\)</span> で、今回の対称正定値の系では <span class="arithmatex">\(0&lt;\omega&lt;2\)</span> で収束する。単位正方形・一様格子・今回のDirichlet条件と走査順序では最適値 <span class="arithmatex">\(\omega^*=2/(1+\sin\pi h)\)</span> が分かっており、<span class="arithmatex">\(N=32\)</span> で反復回数は <span class="arithmatex">\(1910\to120\)</span> 回（約16分の1）になる。</li>
+<li>同じ離散系を十分収束させれば、離散化誤差は解法によらず同じになる。反復法が減らすのは<strong>反復誤差</strong>であり、反復誤差が離散化誤差より十分小さくなったら止める。</li>
 </ul>
 
 
