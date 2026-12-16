@@ -11,7 +11,7 @@
       
       
       
-        <link rel="prev" href="../dissipation-dispersion/">
+        <link rel="prev" href="../stability/">
       
       
         <link rel="next" href="../exercises/">
@@ -25,7 +25,7 @@
     
     
       
-        <title>高次精度スキーム - 応用数値解析</title>
+        <title>高次精度スキームと単調性 - 応用数値解析</title>
       
     
     
@@ -102,7 +102,7 @@
         <div class="md-header__topic" data-md-component="header-topic">
           <span class="md-ellipsis">
             
-              高次精度スキーム
+              高次精度スキームと単調性
             
           </span>
         </div>
@@ -2224,7 +2224,7 @@
   <span class="md-ellipsis">
     
   
-    風上差分と CFL 条件
+    1次風上差分と数値拡散
   
 
     
@@ -2245,14 +2245,14 @@
   
   
     <li class="md-nav__item">
-      <a href="../dissipation-dispersion/" class="md-nav__link">
+      <a href="../stability/" class="md-nav__link">
         
   
   
   <span class="md-ellipsis">
     
   
-    数値拡散と数値分散
+    中心差分・前進差分と CFL 条件
   
 
     
@@ -2289,7 +2289,7 @@
   <span class="md-ellipsis">
     
   
-    高次精度スキーム
+    高次精度スキームと単調性
   
 
     
@@ -2307,7 +2307,7 @@
   <span class="md-ellipsis">
     
   
-    高次精度スキーム
+    高次精度スキームと単調性
   
 
     
@@ -2341,6 +2341,34 @@
     </span>
   </a>
   
+    <nav class="md-nav" aria-label="Lax–Friedrichs 法">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#_2" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        増幅率と数値粘性
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1次風上差分との比較
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
 </li>
       
         <li class="md-nav__item">
@@ -2352,13 +2380,52 @@
     </span>
   </a>
   
+    <nav class="md-nav" aria-label="Lax–Wendroff 法">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#ftcs" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        FTCS に足した数値粘性
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#ftcs_1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        FTCS の負の拡散を打ち消す
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#_3" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        増幅率
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
 </li>
       
         <li class="md-nav__item">
   <a href="#order" class="md-nav__link">
     <span class="md-ellipsis">
       
-        収束次数を測る
+        3手法の収束次数
       
     </span>
   </a>
@@ -2369,7 +2436,7 @@
   <a href="#oscillation" class="md-nav__link">
     <span class="md-ellipsis">
       
-        不連続解での振動
+        不連続解での3手法
       
     </span>
   </a>
@@ -2380,10 +2447,66 @@
   <a href="#godunov" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Godunov の定理：2次精度と単調性は両立しない
+        Godunov の定理
       
     </span>
   </a>
+  
+    <nav class="md-nav" aria-label="Godunov の定理">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#_4" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        振動が出る理由
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#_5" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        線形で単調なスキームの精度
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#limiter" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        フラックスリミッタ
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="フラックスリミッタ">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#_6" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        リミッタ関数の選び方
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
   
 </li>
       
@@ -2432,7 +2555,7 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#_2" class="md-nav__link">
+  <a href="#_7" class="md-nav__link">
     <span class="md-ellipsis">
       
         まとめ
@@ -3491,6 +3614,34 @@
     </span>
   </a>
   
+    <nav class="md-nav" aria-label="Lax–Friedrichs 法">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#_2" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        増幅率と数値粘性
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1次風上差分との比較
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
 </li>
       
         <li class="md-nav__item">
@@ -3502,13 +3653,52 @@
     </span>
   </a>
   
+    <nav class="md-nav" aria-label="Lax–Wendroff 法">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#ftcs" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        FTCS に足した数値粘性
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#ftcs_1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        FTCS の負の拡散を打ち消す
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#_3" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        増幅率
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
 </li>
       
         <li class="md-nav__item">
   <a href="#order" class="md-nav__link">
     <span class="md-ellipsis">
       
-        収束次数を測る
+        3手法の収束次数
       
     </span>
   </a>
@@ -3519,7 +3709,7 @@
   <a href="#oscillation" class="md-nav__link">
     <span class="md-ellipsis">
       
-        不連続解での振動
+        不連続解での3手法
       
     </span>
   </a>
@@ -3530,10 +3720,66 @@
   <a href="#godunov" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Godunov の定理：2次精度と単調性は両立しない
+        Godunov の定理
       
     </span>
   </a>
+  
+    <nav class="md-nav" aria-label="Godunov の定理">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#_4" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        振動が出る理由
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#_5" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        線形で単調なスキームの精度
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#limiter" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        フラックスリミッタ
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="フラックスリミッタ">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#_6" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        リミッタ関数の選び方
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
   
 </li>
       
@@ -3582,7 +3828,7 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#_2" class="md-nav__link">
+  <a href="#_7" class="md-nav__link">
     <span class="md-ellipsis">
       
         まとめ
@@ -3610,72 +3856,98 @@
 
 
 <h1 id="_1">高次精度スキームと単調性</h1>
-<p>風上差分は安全だが、1次精度である。<a href="../dissipation-dispersion/#diffusion">前ページ</a>の表のとおり、<span class="arithmatex">\(N\)</span> を 16 倍にしてもガウス波のピークは <span class="arithmatex">\(0.577\to0.894\)</span> にしか戻らない。実用的な計算で <span class="arithmatex">\(\Delta x\)</span> を 16 倍細かくするのは容易ではないから、<strong>手法そのものの精度を上げる</strong>必要がある。</p>
-<p>本ページでは代表的な2つの古典的スキームを導入する。<strong>Lax–Friedrichs 法</strong>（1次だが素直な構造で、保存則の理論的な出発点）と <strong>Lax–Wendroff 法</strong>（2次精度）である。そして「2次精度にすると振動が出る」という現象に出会い、それが偶然の不出来ではなく<strong>定理として避けられない</strong>ことを見る。</p>
+<p>1次風上差分は安全だが、1次精度である。<a href="../upwind/#diffusion">1次風上差分のページ</a>の表のとおり、<span class="arithmatex">\(N\)</span> を8倍（<span class="arithmatex">\(50\to400\)</span>）にしてもガウス波のピークは <span class="arithmatex">\(0.577\to0.894\)</span> にしか戻らない。1次精度のまま格子を細かくするだけでは計算量がかさむので、<strong>手法そのものの精度を上げる</strong>必要がある。</p>
+<p>本ページでは代表的な2つの古典的スキームを導入する。<strong>Lax–Friedrichs 法</strong>（1次だが素直な構造で、保存則の理論的な出発点）と <strong>Lax–Wendroff 法</strong>（2次精度）である。そして「2次精度にすると振動が出る」という現象に出会い、それが偶然の不出来ではなく、<strong>線形</strong>のスキームでは<strong>定理として避けられない</strong>ことを見る。</p>
 <h2 id="lax-friedrichs">Lax–Friedrichs 法</h2>
-<p>FTCS が無条件不安定だったのは、更新式に <span class="arithmatex">\(u_j^n\)</span> がそのまま残っていたためだった。そこで<strong>この項だけを隣接2点の平均で置き換える</strong>。</p>
+<p><a href="../stability/#ftcs">FTCS</a> の更新式 <span class="arithmatex">\(u_j^{n+1}=u_j^n-\frac{\nu}{2}\bigl(u_{j+1}^n-u_{j-1}^n\bigr)\)</span> の <span class="arithmatex">\(u_j^n\)</span> だけを、隣の2点の平均に置き換える。</p>
 <div class="arithmatex">\[
 u_j^{n+1} = \frac{1}{2}\bigl(u_{j-1}^n+u_{j+1}^n\bigr) - \frac{\nu}{2}\bigl(u_{j+1}^n-u_{j-1}^n\bigr)
 \]</div>
-<p>これが <strong>Lax–Friedrichs 法</strong>である。乱暴な処方に見えるが、整理すると</p>
+<p>これを <strong>Lax–Friedrichs 法</strong>と呼ぶ。整理すると</p>
 <div class="arithmatex">\[
 u_j^{n+1} = \frac{1+\nu}{2}\,u_{j-1}^n + \frac{1-\nu}{2}\,u_{j+1}^n
 \]</div>
-<p>——やはり<strong>2点の重み付き平均</strong>であり、<span class="arithmatex">\(\lvert\nu\rvert\le1\)</span> なら両方の重みが非負で和が <span class="arithmatex">\(1\)</span> になる。風上差分と同じ理由で単調性が保証される。増幅率は</p>
+<p>となる。<span class="arithmatex">\(\lvert\nu\rvert\le1\)</span> なら両方の重みが非負で和が <span class="arithmatex">\(1\)</span> の<strong>2点の重み付き平均</strong>なので、1次風上差分と同じ理由で単調である。</p>
+<h3 id="_2">増幅率と数値粘性</h3>
+<p>増幅率は</p>
 <div class="arithmatex">\[
 G(\theta) = \cos\theta - \mathrm{i}\,\nu\sin\theta,
 \qquad
 \lvert G\rvert^2 = \cos^2\theta+\nu^2\sin^2\theta = 1-(1-\nu^2)\sin^2\theta
 \]</div>
-<p>で、安定条件はやはり <span class="arithmatex">\(\lvert\nu\rvert\le1\)</span>（CFL 条件）である。</p>
-<p>問題は、この「平均をとる」操作が<strong>強い数値粘性</strong>を持ち込むことである。<span class="arithmatex">\(\frac12(u_{j-1}+u_{j+1})=u_j+\frac{\Delta x^2}{2}\,\partial_x^2 u+O(\Delta x^4)\)</span> なので、FTCS の修正方程式に <span class="arithmatex">\(\dfrac{\Delta x^2}{2\Delta t}\,\partial_x^2 u\)</span> が加わり</p>
+<p>で、安定条件は <span class="arithmatex">\(\lvert\nu\rvert\le1\)</span> である。</p>
+<p>ただし、この「平均をとる」操作は<strong>強い数値粘性</strong>を持ち込む。<span class="arithmatex">\(\frac12(u_{j-1}+u_{j+1})=u_j+\frac{\Delta x^2}{2}\,\partial_x^2 u+O(\Delta x^4)\)</span> なので、FTCS の修正方程式に拡散 <span class="arithmatex">\(\dfrac{\Delta x^2}{2\Delta t}\,\partial_x^2 u\)</span> が加わり</p>
 <div class="arithmatex">\[
 \alpha_{\rm num}^{\rm LF} = \frac{\Delta x^2}{2\Delta t}-\frac{c^2\Delta t}{2}
 = \frac{c\,\Delta x}{2}\cdot\frac{1-\nu^2}{\nu}
 \]</div>
-<p>となる。風上差分の <span class="arithmatex">\(\dfrac{c\Delta x}{2}(1-\nu)\)</span> と比べると、<span class="arithmatex">\(\nu=0.5\)</span> では</p>
+<p>となる。</p>
+<h3 id="1">1次風上差分との比較</h3>
+<p><span class="arithmatex">\(\nu=0.5\)</span> で1次風上差分の <span class="arithmatex">\(\alpha_{\rm num}=\dfrac{c\Delta x}{2}(1-\nu)\)</span> と比べると</p>
 <div class="arithmatex">\[
 \frac{(1-\nu^2)/\nu}{1-\nu} = \frac{0.75/0.5}{0.5} = 3
 \]</div>
-<p>で<strong>ちょうど3倍</strong>である。実測でもピークは <span class="arithmatex">\(0.6323\)</span>（風上の <span class="arithmatex">\(0.8164\)</span> に対して）まで落ちる。</p>
+<p>で、<strong>ちょうど3倍</strong>である。<span class="arithmatex">\(N=200\)</span> のガウス波のピークは、1次風上差分の <span class="arithmatex">\(0.8164\)</span> に対して <span class="arithmatex">\(0.6323\)</span> まで下がる（<a href="#result">実行結果</a>）。</p>
 <div class="admonition warning">
 <p class="admonition-title"><span class="arithmatex">\(\nu\to0\)</span> で数値粘性が発散する</p>
-<p><span class="arithmatex">\(\alpha_{\rm num}^{\rm LF}\propto1/\nu\)</span> である。<span class="arithmatex">\(\Delta x\)</span> を固定して <span class="arithmatex">\(\Delta t\)</span> だけ小さくすると、<strong>数値粘性はいくらでも大きくなる</strong>。「刻みを小さくすれば安全」という直感が通用しない典型例で、Lax–Friedrichs 法は <span class="arithmatex">\(\nu\)</span> を 1 の近くで運用しなければ使いものにならない。</p>
+<p><span class="arithmatex">\(\alpha_{\rm num}^{\rm LF}\propto1/\nu\)</span> である。<span class="arithmatex">\(\Delta x\)</span> を固定して <span class="arithmatex">\(\Delta t\)</span> だけ小さくすると、<strong>数値粘性はいくらでも大きくなる</strong>。「刻みを小さくすれば安全」という直感が通用しない例で、Lax–Friedrichs 法では <span class="arithmatex">\(\nu\)</span> を <span class="arithmatex">\(1\)</span> に近く保つ必要がある。</p>
 </div>
-<p>Lax–Friedrichs 法は精度の点では風上差分に劣るが、非線形の保存則 <span class="arithmatex">\(\partial_t u+\partial_x f(u)=0\)</span> にそのまま拡張でき（<span class="arithmatex">\(f\)</span> の形を選ばない）、単調性が保証されるという性質から、<strong>衝撃波を含む問題の理論的な基準</strong>として今も使われている。</p>
+<p>Lax–Friedrichs 法は精度の点では1次風上差分に劣る。しかし非線形の保存則 <span class="arithmatex">\(\partial_t u+\partial_x f(u)=0\)</span> にそのまま拡張でき（<span class="arithmatex">\(f\)</span> の形を選ばない）、単調性も保つので、<strong>衝撃波を含む問題の理論的な基準</strong>として使われる。</p>
 <h2 id="lax-wendroff">Lax–Wendroff 法</h2>
 <p>2次精度のスキームは、時間方向のテイラー展開を<strong>2次まで</strong>残すことで作れる。</p>
 <div class="arithmatex">\[
 u(x,t+\Delta t) = u + \Delta t\,\partial_t u + \frac{\Delta t^2}{2}\,\partial_t^2 u + O(\Delta t^3)
 \]</div>
-<p>ここで移流方程式から <span class="arithmatex">\(\partial_t u=-c\,\partial_x u\)</span>、したがって <span class="arithmatex">\(\partial_t^2 u=c^2\,\partial_x^2 u\)</span> である。<strong>時間微分を空間微分に読み替える</strong>というこの操作は、前ページの修正方程式の導出とまったく同じ発想である。</p>
+<p>移流方程式から <span class="arithmatex">\(\partial_t u=-c\,\partial_x u\)</span>、したがって <span class="arithmatex">\(\partial_t^2 u=c^2\,\partial_x^2 u\)</span> なので</p>
 <div class="arithmatex">\[
 u(x,t+\Delta t) = u - c\,\Delta t\,\partial_x u + \frac{c^2\Delta t^2}{2}\,\partial_x^2 u + O(\Delta t^3)
 \]</div>
-<p>右辺の <span class="arithmatex">\(\partial_x u\)</span> と <span class="arithmatex">\(\partial_x^2 u\)</span> を、ともに2次精度の中心差分で置き換える。</p>
+<p>となる。時間微分を空間微分に置き換えるこの操作は、<a href="../upwind/#modified-equation">修正方程式の導出</a>と同じである。</p>
+<p>右辺の <span class="arithmatex">\(\partial_x u\)</span> と <span class="arithmatex">\(\partial_x^2 u\)</span> を、ともに2次精度の中心差分で置き換えると、<span class="arithmatex">\(c\,\Delta t\,\partial_x u\approx\frac{\nu}{2}(u_{j+1}-u_{j-1})\)</span>、<span class="arithmatex">\(\frac{c^2\Delta t^2}{2}\,\partial_x^2 u\approx\frac{\nu^2}{2}(u_{j+1}-2u_j+u_{j-1})\)</span> より</p>
 <div class="arithmatex">\[
 \boxed{\;u_j^{n+1} = u_j^n - \frac{\nu}{2}\bigl(u_{j+1}^n-u_{j-1}^n\bigr)
                           + \frac{\nu^2}{2}\bigl(u_{j+1}^n-2u_j^n+u_{j-1}^n\bigr)\;}
 \]</div>
-<p>これが <strong>Lax–Wendroff 法</strong>（1960）である。時間・空間ともに2次精度で、3点ステンシル・1段という手軽さのわりに強力である。</p>
-<p>構造を読むと、この式は <strong>FTCS ＋ちょうど必要なだけの数値粘性</strong>であることがわかる。FTCS の修正方程式には <span class="arithmatex">\(a_2=-c^2\Delta t/2\)</span> という<strong>負の</strong>拡散があり、それが無条件不安定の原因だった。第3項が加える拡散は <span class="arithmatex">\(\dfrac{\nu^2}{2}\Delta x^2/\Delta t=\dfrac{c^2\Delta t}{2}\)</span> ——<strong>負の拡散をちょうど打ち消す量</strong>である。2階の誤差項が消えるから2次精度になり、その次に残るのが3階＝分散項</p>
+<p>となる。これを <strong>Lax–Wendroff 法</strong>（1960）と呼ぶ。時間・空間ともに2次精度で、3点の値から1段で計算できる。</p>
+<h3 id="ftcs">FTCS に足した数値粘性</h3>
+<p>この式は、FTCS に数値粘性を足した形をしている。両辺から <span class="arithmatex">\(u_j^n\)</span> を引いて <span class="arithmatex">\(\Delta t\)</span> で割り、第2項を左辺へ移す。第2項の係数には <span class="arithmatex">\(\nu/(2\Delta t)=c/(2\Delta x)\)</span> を使い、第3項は分子と分母に <span class="arithmatex">\(\Delta x^2\)</span> を掛ける。</p>
 <div class="arithmatex">\[
-\partial_t u+c\,\partial_x u = -\frac{c\,\Delta x^2}{6}\bigl(1-\nu^2\bigr)\partial_x^3 u
+\frac{u_j^{n+1}-u_j^n}{\Delta t}+c\,\frac{u_{j+1}^n-u_{j-1}^n}{2\Delta x}
+=\frac{\nu^2\Delta x^2}{2\Delta t}\cdot\frac{u_{j+1}^n-2u_j^n+u_{j-1}^n}{\Delta x^2}
 \]</div>
-<p>である。前ページで位相遅れを予言したのがこの式だった。</p>
+<p>左辺は FTCS そのもので、右辺の分数は <span class="arithmatex">\(\partial_x^2u\)</span> の2次精度の中心差分である。右辺の係数に <span class="arithmatex">\(\nu=c\Delta t/\Delta x\)</span> を代入すると</p>
+<div class="arithmatex">\[
+\frac{\nu^2\Delta x^2}{2\Delta t}=\frac{c^2\Delta t^2}{\Delta x^2}\cdot\frac{\Delta x^2}{2\Delta t}=\frac{c^2\Delta t}{2}
+\]</div>
+<p>となる。第3項は、拡散係数 <span class="arithmatex">\(c^2\Delta t/2\)</span> の拡散を FTCS に足している。</p>
+<h3 id="ftcs_1">FTCS の負の拡散を打ち消す</h3>
+<p><a href="../stability/#modified-equation">3つの差分の修正方程式</a>で見たとおり、時間の前進差分は</p>
+<div class="arithmatex">\[
+\frac{u_j^{n+1}-u_j^n}{\Delta t}=\partial_tu+\frac{c^2\Delta t}{2}\,\partial_x^2u+\cdots
+\]</div>
+<p>となり、FTCS に負の拡散 <span class="arithmatex">\(\alpha_{\rm num}=-c^2\Delta t/2\)</span> を持ち込む。上の式の両辺をテイラー展開すると</p>
+<div class="arithmatex">\[
+\partial_tu+c\,\partial_xu+\frac{c^2\Delta t}{2}\,\partial_x^2u+\cdots=\frac{c^2\Delta t}{2}\,\partial_x^2u+\cdots
+\]</div>
+<p>となり、<span class="arithmatex">\(\partial_x^2u\)</span> の項が両辺で打ち消し合う。第3項が加える拡散は、<strong>FTCS の負の拡散をちょうど打ち消す量</strong>である。2階の誤差項が消えるので、Lax–Wendroff 法は2次精度になる。</p>
+<h3 id="_3">増幅率</h3>
 <p>増幅率は</p>
 <div class="arithmatex">\[
 G(\theta) = 1-\nu^2(1-\cos\theta) - \mathrm{i}\,\nu\sin\theta,
 \qquad
 \lvert G\rvert^2 = 1-\nu^2(1-\nu^2)(1-\cos\theta)^2
 \]</div>
-<p>で、安定条件はまたしても <span class="arithmatex">\(\lvert\nu\rvert\le1\)</span> である。注目すべきは減衰の効き方で、風上差分の <span class="arithmatex">\(\lvert G\rvert^2=1-2\nu(1-\nu)(1-\cos\theta)\)</span> が <span class="arithmatex">\((1-\cos\theta)=O(\theta^2)\)</span> に比例するのに対し、Lax–Wendroff 法は <span class="arithmatex">\((1-\cos\theta)^2=O(\theta^4)\)</span> に比例する。<strong>長い波はほとんど減衰しない</strong>——精度が高いとはそういうことだが、同時に<strong>誤差を削り落とす仕組みも失っている</strong>。</p>
-<h2 id="order">収束次数を測る</h2>
-<p><a href="../#example-sine">例題3</a>の正弦波 <span class="arithmatex">\(\sin2\pi x\)</span> を <span class="arithmatex">\(\nu=0.5\)</span>、<span class="arithmatex">\(t=1\)</span>（1周）で解き、格子を倍にしながら最大誤差を測る。</p>
+<p>で、安定条件は <span class="arithmatex">\(\lvert\nu\rvert\le1\)</span> である。<span class="arithmatex">\(\lvert G\rvert^2\)</span> の <span class="arithmatex">\(1\)</span> からのずれは、1次風上差分の <span class="arithmatex">\(\lvert G\rvert^2=1-2\nu(1-\nu)(1-\cos\theta)\)</span>（<a href="../stability/#upwind-gain">前ページ</a>）では <span class="arithmatex">\(1-\cos\theta=O(\theta^2)\)</span> に、Lax–Wendroff 法では <span class="arithmatex">\((1-\cos\theta)^2=O(\theta^4)\)</span> に比例する。</p>
+<ul>
+<li>長い波はほとんど減衰しない</li>
+<li>短い波の誤差を減衰させる働きも小さい</li>
+</ul>
+<h2 id="order">3手法の収束次数</h2>
+<p><a href="../#example-sine">例題3</a>の正弦波 <span class="arithmatex">\(\sin2\pi x\)</span> を <span class="arithmatex">\(\nu=0.5\)</span> で1周させ、<span class="arithmatex">\(N\)</span> を2倍ずつ増やしながら <span class="arithmatex">\(t=1\)</span> での最大誤差を測る。</p>
 <figure>
   <img alt="3手法の収束次数" src="../img/advection_convergence.png" width="760" />
 <br />
-<figcaption>正弦波 <span class="arithmatex">\(\sin2\pi x\)</span> を <span class="arithmatex">\(\nu=0.5\)</span> で1周させたときの最大誤差（両対数）。Lax–Friedrichs 法と1次風上差分は傾き <span class="arithmatex">\(-1\)</span>（1次精度）、Lax–Wendroff 法は傾き <span class="arithmatex">\(-2\)</span>（2次精度）に乗る。同じ1次精度でも Lax–Friedrichs 法の誤差は風上差分の約 2.5 倍で、数値粘性が3倍あることに対応している。</figcaption>
+<figcaption>正弦波 <span class="arithmatex">\(\sin2\pi x\)</span> を <span class="arithmatex">\(\nu=0.5\)</span> で1周させたときの最大誤差（両対数）。Lax–Friedrichs 法と1次風上差分は傾き <span class="arithmatex">\(-1\)</span>（1次精度）、Lax–Wendroff 法は傾き <span class="arithmatex">\(-2\)</span>（2次精度）に乗る。同じ1次精度でも Lax–Friedrichs 法の誤差は1次風上差分の 2.5〜3.0 倍で、<span class="arithmatex">\(N\)</span> を大きくすると数値粘性の比 3 に近づく。</figcaption>
 </figure>
 <table>
 <thead>
@@ -3737,13 +4009,21 @@ G(\theta) = 1-\nu^2(1-\cos\theta) - \mathrm{i}\,\nu\sin\theta,
 </tr>
 </tbody>
 </table>
-<p>誤差比が <span class="arithmatex">\(2\)</span> に近づけば1次、<span class="arithmatex">\(4\)</span> に近づけば2次である。差は劇的で、<strong>Lax–Wendroff 法は <span class="arithmatex">\(N=50\)</span> の粗い格子で、風上差分の <span class="arithmatex">\(N=800\)</span> とほぼ同じ精度</strong>（ともに <span class="arithmatex">\(1.2\times10^{-2}\)</span>）を出している。1次元でこの差なら、2次元では格子点数にして <span class="arithmatex">\(16^2=256\)</span> 倍、3次元では 4096 倍の節約に相当する。高次精度スキームが求められる理由はここにある。</p>
-<h2 id="oscillation">不連続解での振動</h2>
+<p>誤差比が <span class="arithmatex">\(2\)</span> に近づけば1次、<span class="arithmatex">\(4\)</span> に近づけば2次である。<strong><span class="arithmatex">\(N=50\)</span> の Lax–Wendroff 法と <span class="arithmatex">\(N=800\)</span> の1次風上差分の誤差は、ともに <span class="arithmatex">\(1.2\times10^{-2}\)</span></strong> である。<span class="arithmatex">\(N\)</span> の16倍の差は、格子点数にすると2次元で <span class="arithmatex">\(16^2=256\)</span> 倍、3次元で <span class="arithmatex">\(16^3=4096\)</span> 倍になる。高次精度スキームが求められる理由はここにある。</p>
+<h2 id="oscillation">不連続解での3手法</h2>
 <p>ところが、<a href="../#example-square">例題2</a>の矩形波に同じ3手法を当てると、様相が一変する。</p>
 <figure>
-  <img alt="不連続解での3手法の振る舞い" src="../img/lw_dispersion.png" width="820" />
+  <img alt="不連続解での3手法の振る舞い" src="../img/square_wave.png" width="820" />
 <br />
-<figcaption>左：矩形波を <span class="arithmatex">\(N=200\)</span>, <span class="arithmatex">\(\nu=0.5\)</span> で1周させた結果。Lax–Friedrichs 法（緑）と風上差分（青）は角がなまるが <span class="arithmatex">\(0\le u\le1\)</span> を保つ。Lax–Wendroff 法（赤）は角が立っているものの、不連続の後方に振幅 <span class="arithmatex">\(0.23\)</span> の<strong>振動</strong>が現れ、<span class="arithmatex">\(u\)</span> は負の値をとる。中：1ステップあたりの減衰 <span class="arithmatex">\(\lvert G(\theta)\rvert\)</span>。Lax–Wendroff 法は短波長成分をほとんど削らない。右：相対位相速度 <span class="arithmatex">\(c_{\rm num}/c\)</span>。<span class="arithmatex">\(1\)</span> から下にずれるほど「その波数の成分が遅れる」ことを意味し、Lax–Wendroff 法のずれが大きい（<span class="arithmatex">\(\nu=0.5\)</span> の風上差分が厳密に <span class="arithmatex">\(1\)</span> なのは<a href="../dissipation-dispersion/#amplitude-phase">前ページで述べた偶然</a>）。</figcaption>
+<figcaption>矩形波を <span class="arithmatex">\(N=200\)</span>, <span class="arithmatex">\(\nu=0.5\)</span> で1周させた結果。Lax–Friedrichs 法（緑）と1次風上差分（青）は角がなまるが <span class="arithmatex">\(0\le u\le1\)</span> を保つ。Lax–Wendroff 法（赤）は角の鋭さを保つものの、不連続の後方に振幅 <span class="arithmatex">\(0.23\)</span> の<strong>振動</strong>が現れ、<span class="arithmatex">\(u\)</span> は負の値をとる。</figcaption>
+</figure>
+<p>同じ計算を1ステップ1コマで動かしたものが次の動画である。波が1周する様子を見せるため、横軸は <span class="arithmatex">\(0\le x\le1\)</span> 全体とした。</p>
+<figure>
+<br />
+<video controls="controls" loop="loop" muted="muted" playsinline="playsinline" poster="../img/square_wave_movie.png" preload="metadata" width="820"><source src="../img/square_wave_movie.mp4" type="video/mp4"></video>
+
+<br />
+<figcaption>上の図の計算を <span class="arithmatex">\(t=0\)</span> から <span class="arithmatex">\(t=1\)</span>（400 ステップ）まで動かした動画。題に、その時刻の Lax–Wendroff 法の <span class="arithmatex">\(\max u\)</span> と <span class="arithmatex">\(\min u\)</span> を示す。Lax–Wendroff 法の振動は最初の数ステップで現れ、4 ステップ後の <span class="arithmatex">\(t=0.010\)</span> で <span class="arithmatex">\(\max u=1.114\)</span>, <span class="arithmatex">\(\min u=-0.114\)</span> になる。<span class="arithmatex">\(t=0.1\)</span> までに行き過ぎは <span class="arithmatex">\(0.20\)</span> ほどに育ち、その後は1周するまでほぼ同じ大きさで残る（<span class="arithmatex">\(t=1\)</span> で <span class="arithmatex">\(1.232\)</span>, <span class="arithmatex">\(-0.231\)</span>）。Lax–Friedrichs 法と1次風上差分の角は、時間とともになまっていく。</figcaption>
 </figure>
 <table>
 <thead>
@@ -3789,68 +4069,75 @@ G(\theta) = 1-\nu^2(1-\cos\theta) - \mathrm{i}\,\nu\sin\theta,
 <p>読み取れることは3つある。</p>
 <ol>
 <li><strong>Lax–Wendroff 法は <span class="arithmatex">\(23\%\)</span> 行き過ぎ、<span class="arithmatex">\(-0.23\)</span> まで下回る。</strong> 濃度や密度を計算しているなら、負の値は物理的に意味をなさない。非線形の方程式ならその時点で計算が破綻する。</li>
-<li><strong>全変動が <span class="arithmatex">\(2\)</span> から <span class="arithmatex">\(3.847\)</span> に増えている。</strong> 厳密解では立ち上がりと立ち下がりの計 <span class="arithmatex">\(2\)</span> しかない変動が、新しい極大・極小の発生によって倍近くになった。風上差分と Lax–Friedrichs 法は <span class="arithmatex">\(\mathrm{TV}\le2\)</span> を保っている（<strong>TVD 性</strong>）。</li>
-<li><strong>最大誤差で見ると2次精度スキームのほうが悪い。</strong> <span class="arithmatex">\(0.6111\)</span> 対 <span class="arithmatex">\(0.4801\)</span>。前節で 25 倍の精度差を見せた手法が、不連続を含んだ途端に逆転する。</li>
+<li><strong>全変動が <span class="arithmatex">\(2\)</span> から <span class="arithmatex">\(3.847\)</span> に増えている。</strong> 厳密解では立ち上がりと立ち下がりの計 <span class="arithmatex">\(2\)</span> しかない変動が、新しい極大・極小の発生によって約2倍になった。Lax–Friedrichs 法と1次風上差分は <span class="arithmatex">\(\mathrm{TV}\le2\)</span> を保っている（<a href="../#example-square">TVD</a>）。</li>
+<li><strong>最大誤差で見ると2次精度スキームのほうが悪い。</strong> <span class="arithmatex">\(0.6111\)</span> 対 <span class="arithmatex">\(0.4801\)</span>。正弦波の <span class="arithmatex">\(N=100\)</span> では1次風上差分の約 <span class="arithmatex">\(1/30\)</span> の誤差だった手法が、不連続を含んだ途端に逆転する。</li>
 </ol>
-<p>この振動は<strong>数値分散の帰結</strong>である。不連続はあらゆる波数の成分を含み、Lax–Wendroff 法ではそれらが波数ごとに違う速さで進む（右パネル）。短い波ほど遅れるので、成分が不連続の<strong>後方</strong>に取り残されて振動として見える。<strong>しかもこの振動は格子を細かくしても消えない</strong>——演習3で <span class="arithmatex">\(N=800\)</span> まで確かめるが、行き過ぎ幅はむしろ <span class="arithmatex">\(0.2133\to0.2464\)</span> と増え、<span class="arithmatex">\(\mathrm{TV}\)</span> も <span class="arithmatex">\(3.37\to4.53\)</span> と増える。</p>
-<div class="admonition note">
-<p class="admonition-title">ギブス現象との違い</p>
-<p>不連続の近くで振動が出るという点はフーリエ級数の<strong>ギブス現象</strong>（第13回）と似ているが、正体は別である。ギブス現象は「有限個の滑らかな基底で不連続を表そうとする」ことから来る近似の問題で、振動の幅は縮まないが<strong>領域は狭まる</strong>。ここで見ている振動は時間発展のたびに位相がずれて溜まっていくもので、格子を細かくしても幅が縮まない。<strong>分散性の誤差は蓄積する</strong>という双曲型固有の事情である。</p>
-</div>
-<h2 id="godunov">Godunov の定理：2次精度と単調性は両立しない</h2>
-<p>「もっとうまい2次精度スキームを作れば、振動しないようにできるのではないか」——残念ながら、できない。</p>
+<p><strong>しかもこの振動は格子を細かくしても消えない。</strong> 同じ <span class="arithmatex">\(\nu=0.5\)</span> で <span class="arithmatex">\(N=100\)</span> から <span class="arithmatex">\(800\)</span> まで細かくすると、<span class="arithmatex">\(0\)</span> を下回る量はむしろ <span class="arithmatex">\(0.2133\to0.2464\)</span> と増え、<span class="arithmatex">\(\mathrm{TV}\)</span> も <span class="arithmatex">\(3.37\to4.53\)</span> と増える。</p>
+<p>Lax–Wendroff 法はなぜ振動するのか。答えは更新式の係数の符号にある。次の節で、Godunov の定理とあわせて見る。</p>
+<h2 id="godunov">Godunov の定理</h2>
+<h3 id="_4">振動が出る理由</h3>
+<p>1次風上差分 <span class="arithmatex">\(u_j^{n+1}=(1-\nu)u_j^n+\nu u_{j-1}^n\)</span> と Lax–Friedrichs 法 <span class="arithmatex">\(u_j^{n+1}=\frac{1+\nu}{2}u_{j-1}^n+\frac{1-\nu}{2}u_{j+1}^n\)</span> は、<span class="arithmatex">\(0\le\nu\le1\)</span> で係数がすべて非負の<a href="../upwind/#upwind">重み付き平均</a>である。新しい値は使った点の値の最小と最大の間に入るので、新しい極大・極小は生じない。Lax–Wendroff 法を同じ形に整理すると</p>
+<div class="arithmatex">\[
+u_j^{n+1}=\frac{\nu(1+\nu)}{2}\,u_{j-1}^n+\bigl(1-\nu^2\bigr)\,u_j^n+\frac{\nu^2-\nu}{2}\,u_{j+1}^n
+\]</div>
+<p>となる。係数の和は <span class="arithmatex">\(1\)</span> だが、<span class="arithmatex">\(0&lt;\nu&lt;1\)</span> では <span class="arithmatex">\(u_{j+1}^n\)</span> の係数 <span class="arithmatex">\((\nu^2-\nu)/2\)</span> が負になる。</p>
+<p>矩形波の1ステップ目で確かめる。立ち下がりのすぐ左の点では <span class="arithmatex">\(u_{j-1}^n=u_j^n=1\)</span>、<span class="arithmatex">\(u_{j+1}^n=0\)</span> なので、<span class="arithmatex">\(u_j^{n+1}=1+\nu(1-\nu)/2\)</span> と <span class="arithmatex">\(1\)</span> を超える。立ち上がりのすぐ左の点では <span class="arithmatex">\(u_{j-1}^n=u_j^n=0\)</span>、<span class="arithmatex">\(u_{j+1}^n=1\)</span> なので、<span class="arithmatex">\(u_j^{n+1}=-\nu(1-\nu)/2\)</span> と <span class="arithmatex">\(0\)</span> を下回る。<span class="arithmatex">\(\nu=0.5\)</span> ではそれぞれ <span class="arithmatex">\(1.125\)</span> と <span class="arithmatex">\(-0.125\)</span> である。この値は <span class="arithmatex">\(\Delta x\)</span> を含まないので、格子を細かくしても行き過ぎは消えない。</p>
+<h3 id="_5">線形で単調なスキームの精度</h3>
+<p>係数をうまく選んで2次精度のまま負の係数をなくせば、振動しないスキームが作れるだろうか。係数が解に依存しない線形のスキームでは、作れない。</p>
 <div class="admonition quote">
 <p class="admonition-title">Godunov の定理（1959）</p>
 <p>係数が解に依存しない<strong>線形</strong>の差分スキームで、<strong>単調性を保つ</strong>ものは、高々<strong>1次精度</strong>である。</p>
 </div>
-<p>証明の筋は難しくない。単調性を保つ線形スキームは <span class="arithmatex">\(u_j^{n+1}=\sum_k a_k u_{j+k}^n\)</span> の係数 <span class="arithmatex">\(a_k\)</span> がすべて非負でなければならず（負の係数があれば、それを突く初期値で新しい極値が作れる）、非負係数の重み付き平均は本質的に「なまし」の操作なので、2階の誤差項を消せない、というものである。本ページで見てきたことは、この定理の実例そのものだった。</p>
+<p>証明の筋は難しくない。線形のスキームが単調なら、<span class="arithmatex">\(u_j^{n+1}=\sum_k a_k u_{j+k}^n\)</span> の係数 <span class="arithmatex">\(a_k\)</span> はすべて非負である（負の係数があれば、それを突く初期値で新しい極値が作れる）。非負係数の重み付き平均は波形をなまらせる操作なので、2階の誤差項を消せない。本ページで見てきたことは、この定理の実例である。</p>
 <table>
 <thead>
 <tr>
 <th>手法</th>
-<th>係数がすべて非負か</th>
-<th>精度</th>
-<th>単調性</th>
+<th>係数</th>
+<th style="text-align: center;">精度</th>
+<th style="text-align: center;">単調性</th>
 </tr>
 </thead>
 <tbody>
 <tr>
 <td>1次風上差分</td>
 <td><span class="arithmatex">\(1-\nu,\ \nu\ \ge0\)</span></td>
-<td>1次</td>
-<td>あり</td>
+<td style="text-align: center;">1次</td>
+<td style="text-align: center;">あり</td>
 </tr>
 <tr>
 <td>Lax–Friedrichs</td>
 <td><span class="arithmatex">\(\frac{1\pm\nu}{2}\ \ge0\)</span></td>
-<td>1次</td>
-<td>あり</td>
+<td style="text-align: center;">1次</td>
+<td style="text-align: center;">あり</td>
 </tr>
 <tr>
 <td>Lax–Wendroff</td>
-<td><span class="arithmatex">\(\frac{\nu^2-\nu}{2}&lt;0\)</span>（<span class="arithmatex">\(0&lt;\nu&lt;1\)</span>）</td>
-<td>2次</td>
-<td><strong>なし</strong></td>
+<td><span class="arithmatex">\(u_{j+1}\)</span> の係数 <span class="arithmatex">\(\frac{\nu^2-\nu}{2}&lt;0\)</span>（<span class="arithmatex">\(0&lt;\nu&lt;1\)</span>）</td>
+<td style="text-align: center;">2次</td>
+<td style="text-align: center;"><strong>なし</strong></td>
 </tr>
 </tbody>
 </table>
-<p>したがって、精度と非振動を両立させたければ<strong>線形であることを捨てる</strong>しかない。解の様子に応じて手法を切り替える、つまり<strong>係数が解に依存する非線形スキーム</strong>である。</p>
-<p>現代の標準的な処方が<strong>フラックスリミッタ（flux limiter）</strong>である。移流方程式を保存形</p>
+<h2 id="limiter">フラックスリミッタ</h2>
+<p>精度と単調性を両立させるには線形性を捨て、<strong>係数が解に依存する非線形スキーム</strong>にする。移流方程式を保存形</p>
 <div class="arithmatex">\[
 u_j^{n+1} = u_j^n - \frac{\Delta t}{\Delta x}\bigl(F_{j+1/2}-F_{j-1/2}\bigr)
 \]</div>
-<p>で書き、セル境界の流束を「風上差分の流束＋補正項」として</p>
+<p>で書き、セル境界の流束を「1次風上差分の流束＋補正項」として</p>
 <div class="arithmatex">\[
 F_{j+1/2} = c\,u_j^n + \frac{c}{2}(1-\nu)\,\phi(r_j)\,\bigl(u_{j+1}^n-u_j^n\bigr),
 \qquad
 r_j = \frac{u_j^n-u_{j-1}^n}{u_{j+1}^n-u_j^n}
 \]</div>
-<p>と定める。<span class="arithmatex">\(r_j\)</span> は<strong>解の滑らかさの指標</strong>で、滑らかなところでは <span class="arithmatex">\(r_j\approx1\)</span>、不連続の近くでは <span class="arithmatex">\(r_j\)</span> が <span class="arithmatex">\(0\)</span> や負や巨大な値になる。リミッタ関数 <span class="arithmatex">\(\phi\)</span> が</p>
+<p>と定める。<span class="arithmatex">\(\phi\equiv0\)</span> なら1次風上差分、<span class="arithmatex">\(\phi\equiv1\)</span> なら Lax–Wendroff 法になる。</p>
+<h3 id="_6">リミッタ関数の選び方</h3>
+<p><span class="arithmatex">\(r_j\)</span> は<strong>解の滑らかさの指標</strong>で、滑らかなところでは <span class="arithmatex">\(r_j\approx1\)</span>、不連続の近くでは <span class="arithmatex">\(0\)</span> や負や大きな値になる。<span class="arithmatex">\(\phi(r)\)</span> は次のように選ぶ。</p>
 <ul>
-<li><span class="arithmatex">\(\phi\equiv0\)</span> なら 1次風上差分</li>
-<li><span class="arithmatex">\(\phi\equiv1\)</span> なら Lax–Wendroff 法</li>
+<li>滑らかなところでは <span class="arithmatex">\(\phi\approx1\)</span>（2次精度）</li>
+<li>不連続の近くでは <span class="arithmatex">\(\phi\approx0\)</span>（単調）</li>
 </ul>
-<p>を再現するので、<strong>滑らかなところでは <span class="arithmatex">\(\phi\approx1\)</span>（2次精度）、不連続の近くでは <span class="arithmatex">\(\phi\approx0\)</span>（単調）</strong> となるように <span class="arithmatex">\(\phi(r)\)</span> を設計すればよい。minmod、van Leer、superbee といった関数が知られており、こうして作られたスキームを <strong>TVD スキーム</strong>、より高次のものを MUSCL・ENO・WENO と呼ぶ。詳細は本講義の範囲を超えるが、<strong>すべての出発点が本ページで見た「精度か単調性か」のトレードオフ</strong>であることは押さえておいてほしい。</p>
+<p>この方法を<strong>フラックスリミッタ</strong>（flux limiter）と呼ぶ。minmod、van Leer、superbee といった関数が知られており、こうして作るスキームを <strong>TVD スキーム</strong>と呼ぶ。この考えを発展させた手法に MUSCL・ENO・WENO がある。詳細は本講義の範囲を超えるが、どれも出発点は本ページで見た「精度か単調性か」の兼ね合いである。</p>
 <h2 id="choice">手法の選び方</h2>
 <table>
 <thead>
@@ -3858,7 +4145,6 @@ r_j = \frac{u_j^n-u_{j-1}^n}{u_{j+1}^n-u_j^n}
 <th>手法</th>
 <th style="text-align: center;">精度</th>
 <th>散逸</th>
-<th>分散</th>
 <th style="text-align: center;">単調性</th>
 <th>使いどころ</th>
 </tr>
@@ -3868,7 +4154,6 @@ r_j = \frac{u_j^n-u_{j-1}^n}{u_{j+1}^n-u_j^n}
 <td>FTCS</td>
 <td style="text-align: center;">—</td>
 <td><strong>負</strong>（発散）</td>
-<td>—</td>
 <td style="text-align: center;">—</td>
 <td>使わない</td>
 </tr>
@@ -3876,7 +4161,6 @@ r_j = \frac{u_j^n-u_{j-1}^n}{u_{j+1}^n-u_j^n}
 <td>Lax–Friedrichs</td>
 <td style="text-align: center;">1次</td>
 <td>非常に強い（<span class="arithmatex">\(\propto1/\nu\)</span>）</td>
-<td>小</td>
 <td style="text-align: center;">あり</td>
 <td>理論的基準・堅牢性が最優先のとき</td>
 </tr>
@@ -3884,7 +4168,6 @@ r_j = \frac{u_j^n-u_{j-1}^n}{u_{j+1}^n-u_j^n}
 <td>1次風上差分</td>
 <td style="text-align: center;">1次</td>
 <td>強い（<span class="arithmatex">\(\propto\Delta x\)</span>）</td>
-<td>小</td>
 <td style="text-align: center;">あり</td>
 <td>不連続がある問題・まず動かしたいとき</td>
 </tr>
@@ -3892,24 +4175,22 @@ r_j = \frac{u_j^n-u_{j-1}^n}{u_{j+1}^n-u_j^n}
 <td>Lax–Wendroff</td>
 <td style="text-align: center;">2次</td>
 <td>弱い</td>
-<td><strong>大</strong></td>
 <td style="text-align: center;">なし</td>
 <td>滑らかな解・精度が要るとき</td>
 </tr>
 <tr>
 <td>TVD（リミッタ付き）</td>
 <td style="text-align: center;">2次※</td>
-<td>適応的</td>
-<td>小</td>
+<td>解に応じて変わる</td>
 <td style="text-align: center;">あり</td>
 <td>実用計算の標準</td>
 </tr>
 </tbody>
 </table>
-<p>※滑らかな領域で2次、極値の近傍では1次に落ちる。</p>
-<p>実務上の判断は単純である。<strong>解が滑らかだとわかっているなら Lax–Wendroff（かそれ以上の高次精度）、不連続や急勾配を含むなら TVD スキーム、とにかく壊れずに動かしたいならまず風上差分</strong>。そして、どれを選んでも <span class="arithmatex">\(\nu\)</span> を 1 に近く保つことが精度に効く。</p>
+<p>※滑らかな領域で2次、極値の近くでは1次に落ちる。どれを選んでも、<span class="arithmatex">\(\nu\)</span> を <span class="arithmatex">\(1\)</span> に近く保つと精度が上がる。</p>
+<p>実務上の判断は単純である。解が滑らかだとわかっているなら Lax–Wendroff 法（かそれ以上の高次精度）、不連続や急勾配を含むなら TVD スキーム、とにかく壊れずに動かしたいならまず1次風上差分を選ぶ。</p>
 <h2 id="sample">サンプルコード</h2>
-<p>3手法を同じ枠組みで実装し、正弦波で収束次数を、ガウス波で数値粘性を、矩形波で単調性と全変動を測る。新しく書くのは Lax–Friedrichs 法の1ステップ <code>lf_step</code> だけで、<code>upwind_step</code> は<a href="../upwind/#sample">最初のページのサンプル</a>から、<code>lw_step</code> と <code>solve</code> は<a href="../dissipation-dispersion/#sample">前ページのサンプル</a>から1文字も変えずに写す。<code>main</code> では3つの1ステップ関数を配列 <code>scheme</code> に並べ、手法番号 <code>s</code> で選ぶ。</p>
+<p>3手法を同じ枠組みで実装し、正弦波で収束次数を、ガウス波で数値粘性を、矩形波で単調性と全変動を測る。新しく書くのは Lax–Friedrichs 法の <code>lf_step</code> と Lax–Wendroff 法の <code>lw_step</code> で、<code>upwind_step</code> と <code>solve</code> は<a href="../upwind/#sample">1次風上差分のページのサンプル</a>から1文字も変えずに写す。<code>main</code> では3つの1ステップ関数を配列 <code>scheme</code> に並べ、手法番号 <code>s</code> で選ぶ。</p>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="cp">#include</span><span class="w"> </span><span class="cpf">&lt;stdio.h&gt;</span>
 <a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a><span class="cp">#include</span><span class="w"> </span><span class="cpf">&lt;stdlib.h&gt;</span>
 <a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a><span class="cp">#include</span><span class="w"> </span><span class="cpf">&lt;math.h&gt;</span>
@@ -4043,9 +4324,10 @@ r_j = \frac{u_j^n-u_{j-1}^n}{u_{j+1}^n-u_j^n}
 <a id="__codelineno-0-131" name="__codelineno-0-131" href="#__codelineno-0-131"></a><span class="w">    </span><span class="p">}</span>
 <a id="__codelineno-0-132" name="__codelineno-0-132" href="#__codelineno-0-132"></a><span class="w">    </span><span class="n">fclose</span><span class="p">(</span><span class="n">fq</span><span class="p">);</span>
 <a id="__codelineno-0-133" name="__codelineno-0-133" href="#__codelineno-0-133"></a><span class="w">    </span><span class="n">printf</span><span class="p">(</span><span class="s">&quot;  → 風上・Lax-Friedrichs は TV &lt;= 2（単調・新しい極値を作らない）</span><span class="se">\n</span><span class="s">&quot;</span><span class="p">);</span>
-<a id="__codelineno-0-134" name="__codelineno-0-134" href="#__codelineno-0-134"></a><span class="w">    </span><span class="n">printf</span><span class="p">(</span><span class="s">&quot;     Lax-Wendroff は TV &gt; 2 で、不連続の前後に振動（オーバーシュート）が出る</span><span class="se">\n</span><span class="s">&quot;</span><span class="p">);</span>
-<a id="__codelineno-0-135" name="__codelineno-0-135" href="#__codelineno-0-135"></a><span class="w">    </span><span class="k">return</span><span class="w"> </span><span class="mi">0</span><span class="p">;</span>
-<a id="__codelineno-0-136" name="__codelineno-0-136" href="#__codelineno-0-136"></a><span class="p">}</span>
+<a id="__codelineno-0-134" name="__codelineno-0-134" href="#__codelineno-0-134"></a><span class="w">    </span><span class="n">printf</span><span class="p">(</span><span class="s">&quot;     Lax-Wendroff は TV &gt; 2 で、不連続の後方に振動（オーバーシュート）が出る</span><span class="se">\n</span><span class="s">&quot;</span><span class="p">);</span>
+<a id="__codelineno-0-135" name="__codelineno-0-135" href="#__codelineno-0-135"></a>
+<a id="__codelineno-0-136" name="__codelineno-0-136" href="#__codelineno-0-136"></a><span class="w">    </span><span class="k">return</span><span class="w"> </span><span class="mi">0</span><span class="p">;</span>
+<a id="__codelineno-0-137" name="__codelineno-0-137" href="#__codelineno-0-137"></a><span class="p">}</span>
 </code></pre></div>
 <p>コンパイル・実行:</p>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a>cc<span class="w"> </span>-O2<span class="w"> </span>-Wall<span class="w"> </span>-o<span class="w"> </span>schemes<span class="w"> </span>schemes.c<span class="w"> </span>-lm
@@ -4090,9 +4372,9 @@ r_j = \frac{u_j^n-u_{j-1}^n}{u_{j+1}^n-u_j^n}
 <a id="__codelineno-2-36" name="__codelineno-2-36" href="#__codelineno-2-36"></a>  1次風上差分        0.9544   0.0000   1.9087     0.4801
 <a id="__codelineno-2-37" name="__codelineno-2-37" href="#__codelineno-2-37"></a>  Lax-Wendroff      1.2321  -0.2313   3.8470     0.6111
 <a id="__codelineno-2-38" name="__codelineno-2-38" href="#__codelineno-2-38"></a>  → 風上・Lax-Friedrichs は TV &lt;= 2（単調・新しい極値を作らない）
-<a id="__codelineno-2-39" name="__codelineno-2-39" href="#__codelineno-2-39"></a>     Lax-Wendroff は TV &gt; 2 で、不連続の前後に振動（オーバーシュート）が出る
+<a id="__codelineno-2-39" name="__codelineno-2-39" href="#__codelineno-2-39"></a>     Lax-Wendroff は TV &gt; 2 で、不連続の後方に振動（オーバーシュート）が出る
 </code></pre></div>
-<p>3つの初期波形で「どの手法が最良か」の答えが変わっていることに注意してほしい。正弦波なら Lax–Wendroff が圧勝（25 倍の精度差）、矩形波では最大誤差でも風上差分に負ける。<strong>手法の優劣は問題の性質を抜きにしては決まらない</strong>——第2回の求根、第3回の連立1次方程式から一貫して繰り返してきたことが、ここでも成り立っている。</p>
+<p>3つの初期波形で「どの手法が最良か」の答えが変わっていることに注意してほしい。正弦波なら Lax–Wendroff 法が圧勝し（<span class="arithmatex">\(N=100\)</span> で誤差は1次風上差分の約 <span class="arithmatex">\(1/30\)</span>）、矩形波では最大誤差でも1次風上差分に負ける。<strong>手法の優劣は問題の性質を抜きにしては決まらない</strong>——第2回の求根、第3回の連立1次方程式から一貫して繰り返してきたことが、ここでも当てはまる。</p>
 <h2 id="plot">可視化</h2>
 <p><code>schemes.c</code> は <code>advection_convergence.dat</code>（1列目 手法番号 0=Lax–Friedrichs, 1=風上, 2=Lax–Wendroff、2列目 <span class="arithmatex">\(N\)</span>、3列目 最大誤差）と <code>advection_square.dat</code>（1列目 手法番号、以下 <span class="arithmatex">\(x\)</span>、数値解、厳密解）を書き出す。</p>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a><span class="kn">import</span><span class="w"> </span><span class="nn">numpy</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">np</span>
@@ -4131,21 +4413,22 @@ r_j = \frac{u_j^n-u_{j-1}^n}{u_{j+1}^n-u_j^n}
 <a id="__codelineno-3-34" name="__codelineno-3-34" href="#__codelineno-3-34"></a><span class="n">ax</span><span class="o">.</span><span class="n">grid</span><span class="p">(</span><span class="n">alpha</span><span class="o">=</span><span class="mf">0.3</span><span class="p">)</span>
 <a id="__codelineno-3-35" name="__codelineno-3-35" href="#__codelineno-3-35"></a><span class="n">ax</span><span class="o">.</span><span class="n">legend</span><span class="p">(</span><span class="n">fontsize</span><span class="o">=</span><span class="mi">9</span><span class="p">)</span>
 <a id="__codelineno-3-36" name="__codelineno-3-36" href="#__codelineno-3-36"></a><span class="n">fig</span><span class="o">.</span><span class="n">tight_layout</span><span class="p">()</span>
-<a id="__codelineno-3-37" name="__codelineno-3-37" href="#__codelineno-3-37"></a><span class="n">fig</span><span class="o">.</span><span class="n">savefig</span><span class="p">(</span><span class="s2">&quot;lw_dispersion.png&quot;</span><span class="p">,</span> <span class="n">dpi</span><span class="o">=</span><span class="mi">150</span><span class="p">)</span>
-<a id="__codelineno-3-38" name="__codelineno-3-38" href="#__codelineno-3-38"></a><span class="n">plt</span><span class="o">.</span><span class="n">show</span><span class="p">()</span>
+<a id="__codelineno-3-37" name="__codelineno-3-37" href="#__codelineno-3-37"></a><span class="n">fig</span><span class="o">.</span><span class="n">savefig</span><span class="p">(</span><span class="s2">&quot;square_wave.png&quot;</span><span class="p">,</span> <span class="n">dpi</span><span class="o">=</span><span class="mi">150</span><span class="p">)</span>
+<a id="__codelineno-3-38" name="__codelineno-3-38" href="#__codelineno-3-38"></a>
+<a id="__codelineno-3-39" name="__codelineno-3-39" href="#__codelineno-3-39"></a><span class="n">plt</span><span class="o">.</span><span class="n">show</span><span class="p">()</span>
 </code></pre></div>
 <p>実行:</p>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-4-1" name="__codelineno-4-1" href="#__codelineno-4-1"></a>python3<span class="w"> </span>plot_schemes.py
 </code></pre></div>
-<p>1枚目では最小二乗で測った傾きがほぼ <span class="arithmatex">\(-1,\ -1,\ -2\)</span> になり（粗い格子を含めるので1次の2本は <span class="arithmatex">\(-0.9\)</span> 台になる）、表の誤差比 <span class="arithmatex">\(2,\ 2,\ 4\)</span> と同じことを言っている。2枚目では Lax–Wendroff だけが不連続の後方に振動をつくり、<span class="arithmatex">\(u=0\)</span> の点線を割り込む。<a href="#oscillation">本文の図</a>はこれに <span class="arithmatex">\(\lvert G(\theta)\rvert\)</span> と <span class="arithmatex">\(c_{\rm num}/c\)</span> の2枚を加えた3枚組だが、その2枚は<a href="../dissipation-dispersion/#amplitude-phase">前ページの増幅率</a>から描いたもので、<code>schemes.c</code> は計算していない。</p>
-<h2 id="_2">まとめ</h2>
+<p>1枚目では最小二乗で測った傾きがほぼ <span class="arithmatex">\(-1,\ -1,\ -2\)</span> になり（粗い格子を含めるので1次の2本は <span class="arithmatex">\(-0.9\)</span> 台になる）、表の誤差比 <span class="arithmatex">\(2,\ 2,\ 4\)</span> と同じことを言っている。2枚目では Lax–Wendroff 法だけが不連続の後方に振動をつくり、<span class="arithmatex">\(u=0\)</span> の点線を割り込む。</p>
+<h2 id="_7">まとめ</h2>
 <ul>
 <li><strong>Lax–Friedrichs 法</strong> <span class="arithmatex">\(u_j^{n+1}=\frac{1+\nu}{2}u_{j-1}^n+\frac{1-\nu}{2}u_{j+1}^n\)</span>。1次精度・単調だが、数値粘性 <span class="arithmatex">\(\dfrac{c\Delta x}{2}\dfrac{1-\nu^2}{\nu}\)</span> が非常に大きく、<span class="arithmatex">\(\nu\to0\)</span> で発散する。</li>
-<li><strong>Lax–Wendroff 法</strong> <span class="arithmatex">\(u_j^{n+1}=u_j^n-\frac{\nu}{2}(u_{j+1}^n-u_{j-1}^n)+\frac{\nu^2}{2}(u_{j+1}^n-2u_j^n+u_{j-1}^n)\)</span>。時間展開を2次まで残し、<span class="arithmatex">\(\partial_t^2 u=c^2\,\partial_x^2 u\)</span> で読み替えて作る。<strong>2次精度</strong>で、正弦波では風上差分の <span class="arithmatex">\(1/16\)</span> の格子で同等の精度を出す。</li>
-<li>どの手法も安定条件は <strong>CFL 条件 <span class="arithmatex">\(\lvert\nu\rvert\le1\)</span></strong>。</li>
-<li>不連続解では Lax–Wendroff 法に <span class="arithmatex">\(23\%\)</span> の<strong>行き過ぎと振動</strong>が出て <span class="arithmatex">\(\mathrm{TV}&gt;2\)</span> になり、<strong>格子を細かくしても消えない</strong>。原因は数値分散である。</li>
+<li><strong>Lax–Wendroff 法</strong> <span class="arithmatex">\(u_j^{n+1}=u_j^n-\frac{\nu}{2}(u_{j+1}^n-u_{j-1}^n)+\frac{\nu^2}{2}(u_{j+1}^n-2u_j^n+u_{j-1}^n)\)</span>。時間展開を2次まで残し、<span class="arithmatex">\(\partial_t^2 u=c^2\,\partial_x^2 u\)</span> で読み替えて作る。FTCS に拡散係数 <span class="arithmatex">\(c^2\Delta t/2\)</span> の拡散を足した形で、FTCS の負の拡散をちょうど打ち消す。<strong>2次精度</strong>で、正弦波では1次風上差分の <span class="arithmatex">\(1/16\)</span> の格子で同等の精度を出す。</li>
+<li>3手法とも、安定条件は <strong>CFL 条件と一致する</strong>（Lax–Friedrichs 法・Lax–Wendroff 法は <span class="arithmatex">\(\lvert\nu\rvert\le1\)</span>、1次風上差分は <span class="arithmatex">\(0\le\nu\le1\)</span>）。</li>
+<li>不連続解では Lax–Wendroff 法に <span class="arithmatex">\(23\%\)</span> の<strong>行き過ぎと振動</strong>が出て <span class="arithmatex">\(\mathrm{TV}&gt;2\)</span> になり、<strong>格子を細かくしても消えない</strong>。原因は更新式の負の係数 <span class="arithmatex">\((\nu^2-\nu)/2\)</span> である。</li>
 <li><strong>Godunov の定理</strong>：線形かつ単調なスキームは高々1次精度。精度と非振動の両立には<strong>非線形スキーム</strong>（フラックスリミッタ・TVD・WENO）が必要になる。</li>
-<li>手法選択は問題次第。滑らかなら高次精度、不連続を含むならリミッタ付き、まず動かすなら風上差分。</li>
+<li>手法選択は問題次第。滑らかなら高次精度、不連続を含むならリミッタ付き、まず動かすなら1次風上差分。</li>
 </ul>
 
 

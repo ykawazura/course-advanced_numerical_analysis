@@ -2222,7 +2222,7 @@
   <span class="md-ellipsis">
     
   
-    風上差分と CFL 条件
+    1次風上差分と数値拡散
   
 
     
@@ -2243,14 +2243,14 @@
   
   
     <li class="md-nav__item">
-      <a href="../week11/dissipation-dispersion/" class="md-nav__link">
+      <a href="../week11/stability/" class="md-nav__link">
         
   
   
   <span class="md-ellipsis">
     
   
-    数値拡散と数値分散
+    中心差分・前進差分と CFL 条件
   
 
     
@@ -2278,7 +2278,7 @@
   <span class="md-ellipsis">
     
   
-    高次精度スキーム
+    高次精度スキームと単調性
   
 
     
@@ -3683,7 +3683,7 @@ u'(x) \;=\; \sum_{k} (\mathrm{i}k)\,\hat u_k\,e^{\mathrm{i}kx}
 <p>「全点を使う」と聞くと <span class="arithmatex">\(O(N^2)\)</span> の計算に思えるが、そこを <span class="arithmatex">\(O(N\log N)\)</span> にするのが FFT である。<strong>FFT がなければスペクトル法は実用にならなかった</strong>——本回で FFT とスペクトル法を1つの回にまとめているのは、この依存関係のためである。</p>
 <h2 id="already-used">第9回の安定性解析は、実は離散フーリエ変換だった</h2>
 <p>新しい話に見えるが、フーリエ的な考え方はすでに何度も使っている。</p>
-<p><a href="../week09/stability/#von-neumann">第9回ノートの補足にあるフォン・ノイマン安定性解析</a>では、数値解に <span class="arithmatex">\(u^n_j=G^n e^{\mathrm{i}\theta j}\)</span> を代入して増幅率 <span class="arithmatex">\(G(\theta)\)</span> を調べた。これは「解を格子上の三角関数に分解し、モードごとに時間発展を見る」という操作そのものである。<a href="../week11/dissipation-dispersion/#amplitude-phase">第11回の数値拡散・数値分散</a>で <span class="arithmatex">\(\lvert G\rvert\)</span> と <span class="arithmatex">\(\arg G\)</span> を波数ごとに描いたのも、<a href="../week09/stability/#eigenvalues">第9回ノートの補足にある半離散化の固有値</a>が <span class="arithmatex">\(\sin\)</span> の形をしていたのも、すべて背景に離散フーリエ変換がある。</p>
+<p><a href="../week09/stability/#von-neumann">第9回ノートの補足にあるフォン・ノイマン安定性解析</a>では、数値解に <span class="arithmatex">\(u^n_j=G^n e^{\mathrm{i}\theta j}\)</span> を代入して増幅率 <span class="arithmatex">\(G(\theta)\)</span> を調べた。これは「解を格子上の三角関数に分解し、モードごとに時間発展を見る」という操作そのものである。<a href="../week11/stability/#von-neumann">第11回の格子上の波の増幅率</a>で <span class="arithmatex">\(\lvert G\rvert\)</span> を波数ごとに調べたのも、<a href="../week09/stability/#eigenvalues">第9回ノートの補足にある半離散化の固有値</a>が <span class="arithmatex">\(\sin\)</span> の形をしていたのも、すべて背景に離散フーリエ変換がある。</p>
 <p>違いは、<strong>それを紙の上の道具として使うか、計算の中で実際に実行するか</strong>である。本回では後者に踏み込む。毎ステップ実際に <span class="arithmatex">\(\hat u_k\)</span> を計算し、フーリエ空間で微分し、実空間に戻す。第9回で「モードごとに <span class="arithmatex">\(e^{-\alpha k^2t}\)</span> で減衰する」と紙の上で書いたことを、プログラムがそのまま実行する。</p>
 <h2 id="reuse">再利用する回</h2>
 <table>
@@ -3726,9 +3726,9 @@ u'(x) \;=\; \sum_{k} (\mathrm{i}k)\,\hat u_k\,e^{\mathrm{i}kx}
 <td><a href="../week11/higher-order/#lax-wendroff">第11回（高次精度スキーム）</a></td>
 </tr>
 <tr>
-<td>数値拡散と数値分散</td>
-<td>スペクトル微分にはどちらも（ほぼ）ない</td>
-<td><a href="../week11/dissipation-dispersion/#modified-equation">第11回（数値拡散と数値分散）</a></td>
+<td>数値拡散と振動</td>
+<td>滑らかな解なら、スペクトル微分にはどちらも（ほぼ）ない</td>
+<td><a href="../week11/upwind/#modified-equation">第11回（修正方程式と数値拡散）</a></td>
 </tr>
 <tr>
 <td>ルンゲ＝クッタ法（RK4）</td>
@@ -3747,7 +3747,7 @@ u'(x) \;=\; \sum_{k} (\mathrm{i}k)\,\hat u_k\,e^{\mathrm{i}kx}
 </tr>
 <tr>
 <td>ギブス現象</td>
-<td>第11回で「別物」として予告した現象の本体</td>
+<td>第11回のラックス＝ウェンドロフ法の振動とは別の現象</td>
 <td><a href="../week11/higher-order/#oscillation">第11回（高次精度スキーム）</a></td>
 </tr>
 </tbody>

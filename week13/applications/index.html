@@ -2222,7 +2222,7 @@
   <span class="md-ellipsis">
     
   
-    風上差分と CFL 条件
+    1次風上差分と数値拡散
   
 
     
@@ -2243,14 +2243,14 @@
   
   
     <li class="md-nav__item">
-      <a href="../../week11/dissipation-dispersion/" class="md-nav__link">
+      <a href="../../week11/stability/" class="md-nav__link">
         
   
   
   <span class="md-ellipsis">
     
   
-    数値拡散と数値分散
+    中心差分・前進差分と CFL 条件
   
 
     
@@ -2278,7 +2278,7 @@
   <span class="md-ellipsis">
     
   
-    高次精度スキーム
+    高次精度スキームと単調性
   
 
     
@@ -3731,9 +3731,9 @@
 <figure>
 <img alt="スペクトル法による拡散と移流" src="../img/spectral_pde.png" width="820" />
 
-<figcaption>左: 拡散方程式の各モードの振幅。灰色の太線が厳密な <span class="arithmatex">\(e^{-\nu k^2t}\)</span> で、スペクトル法の値（○と□）が完全に重なっている。<span class="arithmatex">\(k=4\)</span> は <span class="arithmatex">\(k=1\)</span> の <span class="arithmatex">\(16\)</span> 倍の速さで減る。右: 移流を1周させた後の波形（<span class="arithmatex">\(N=64\)</span>、<span class="arithmatex">\(128\)</span> ステップ）。スペクトル法は厳密解にほぼ重なり、風上差分は数値拡散で山が <span class="arithmatex">\(37\%\)</span> まで潰れ、ラックス＝ウェンドロフ法は数値分散で後方に振動と負の値を作る。</figcaption>
+<figcaption>左: 拡散方程式の各モードの振幅。灰色の太線が厳密な <span class="arithmatex">\(e^{-\nu k^2t}\)</span> で、スペクトル法の値（○と□）が完全に重なっている。<span class="arithmatex">\(k=4\)</span> は <span class="arithmatex">\(k=1\)</span> の <span class="arithmatex">\(16\)</span> 倍の速さで減る。右: 移流を1周させた後の波形（<span class="arithmatex">\(N=64\)</span>、<span class="arithmatex">\(128\)</span> ステップ）。スペクトル法は厳密解にほぼ重なり、風上差分は数値拡散で山が <span class="arithmatex">\(37\%\)</span> まで潰れ、ラックス＝ウェンドロフ法は後方に振動と負の値を作る。</figcaption>
 </figure>
-<p><span class="arithmatex">\(N=64\)</span> での最大誤差は、スペクトル法 <span class="arithmatex">\(3.1\times10^{-3}\)</span> に対し風上1次 <span class="arithmatex">\(6.3\times10^{-1}\)</span>、ラックス＝ウェンドロフ法 <span class="arithmatex">\(4.0\times10^{-1}\)</span> ——それぞれ <strong>約 200 分の1、約 130 分の1</strong>である。<a href="../../week11/dissipation-dispersion/#modified-equation">第11回で見た数値拡散・数値分散</a>が、スペクトル微分ではほとんど発生しない。修正方程式の言葉で言えば、スペクトル微分は打ち切り誤差項そのものを持たないからである。</p>
+<p><span class="arithmatex">\(N=64\)</span> での最大誤差は、スペクトル法 <span class="arithmatex">\(3.1\times10^{-3}\)</span> に対し風上1次 <span class="arithmatex">\(6.3\times10^{-1}\)</span>、ラックス＝ウェンドロフ法 <span class="arithmatex">\(4.0\times10^{-1}\)</span> ——それぞれ <strong>約 200 分の1、約 130 分の1</strong>である。<a href="../../week11/upwind/#modified-equation">第11回で見た数値拡散</a>や振動が、スペクトル微分ではほとんど発生しない。修正方程式の言葉で言えば、スペクトル微分は打ち切り誤差項そのものを持たないからである。</p>
 <h3 id="time-error">残った誤差はどこから来るか</h3>
 <p><span class="arithmatex">\(N=64\)</span> を固定してクーラン数だけを半分ずつ下げると、誤差は <span class="arithmatex">\(3.1\times10^{-3}\to1.9\times10^{-4}\to1.2\times10^{-5}\to\cdots\)</span> と<strong>きれいに <span class="arithmatex">\(1/16\)</span> ずつ</strong>減っていく。<span class="arithmatex">\(16=2^4\)</span> ——<strong>RK4 の4次精度</strong>である。</p>
 <p>つまり <span class="arithmatex">\(N=64\)</span> で残っていた <span class="arithmatex">\(3.1\times10^{-3}\)</span> は、空間の誤差ではなく<strong>時間積分の誤差</strong>だった。空間をスペクトル法にすると、空間の誤差はすぐ丸め誤差まで落ちてしまい、<strong>精度の律速が時間積分に移る</strong>。差分法では「空間2次・時間2次だから両方を同じ割合で細かくする」と考えたが、スペクトル法では<strong>時間積分の次数を上げるほうが効く</strong>（実際、高次の RK 法や指数積分法が使われる）。</p>
@@ -4199,7 +4199,7 @@
 <a id="__codelineno-0-342" name="__codelineno-0-342" href="#__codelineno-0-342"></a><span class="w">        </span><span class="n">printf</span><span class="p">(</span><span class="s">&quot;       スペクトル+RK4    %8.5f    %8.5f</span><span class="se">\n</span><span class="s">&quot;</span><span class="p">,</span><span class="w"> </span><span class="n">a</span><span class="p">[</span><span class="mi">0</span><span class="p">][</span><span class="mi">0</span><span class="p">],</span><span class="w"> </span><span class="n">a</span><span class="p">[</span><span class="mi">0</span><span class="p">][</span><span class="mi">1</span><span class="p">]);</span>
 <a id="__codelineno-0-343" name="__codelineno-0-343" href="#__codelineno-0-343"></a><span class="w">        </span><span class="n">printf</span><span class="p">(</span><span class="s">&quot;       風上1次           %8.5f    %8.5f</span><span class="se">\n</span><span class="s">&quot;</span><span class="p">,</span><span class="w"> </span><span class="n">a</span><span class="p">[</span><span class="mi">1</span><span class="p">][</span><span class="mi">0</span><span class="p">],</span><span class="w"> </span><span class="n">a</span><span class="p">[</span><span class="mi">1</span><span class="p">][</span><span class="mi">1</span><span class="p">]);</span>
 <a id="__codelineno-0-344" name="__codelineno-0-344" href="#__codelineno-0-344"></a><span class="w">        </span><span class="n">printf</span><span class="p">(</span><span class="s">&quot;       ラックス＝W       %8.5f    %8.5f</span><span class="se">\n</span><span class="s">&quot;</span><span class="p">,</span><span class="w"> </span><span class="n">a</span><span class="p">[</span><span class="mi">2</span><span class="p">][</span><span class="mi">0</span><span class="p">],</span><span class="w"> </span><span class="n">a</span><span class="p">[</span><span class="mi">2</span><span class="p">][</span><span class="mi">1</span><span class="p">]);</span>
-<a id="__codelineno-0-345" name="__codelineno-0-345" href="#__codelineno-0-345"></a><span class="w">        </span><span class="n">printf</span><span class="p">(</span><span class="s">&quot;  風上差分は数値拡散で山が %.1f%% まで潰れ、LW は数値分散で負の値（%.5f）を作る。</span><span class="se">\n</span><span class="s">&quot;</span><span class="p">,</span>
+<a id="__codelineno-0-345" name="__codelineno-0-345" href="#__codelineno-0-345"></a><span class="w">        </span><span class="n">printf</span><span class="p">(</span><span class="s">&quot;  風上差分は数値拡散で山が %.1f%% まで潰れ、LW は負の値（%.5f）を作る。</span><span class="se">\n</span><span class="s">&quot;</span><span class="p">,</span>
 <a id="__codelineno-0-346" name="__codelineno-0-346" href="#__codelineno-0-346"></a><span class="w">               </span><span class="mf">100.0</span><span class="o">*</span><span class="n">a</span><span class="p">[</span><span class="mi">1</span><span class="p">][</span><span class="mi">0</span><span class="p">],</span><span class="w"> </span><span class="n">a</span><span class="p">[</span><span class="mi">2</span><span class="p">][</span><span class="mi">1</span><span class="p">]);</span>
 <a id="__codelineno-0-347" name="__codelineno-0-347" href="#__codelineno-0-347"></a><span class="w">        </span><span class="n">printf</span><span class="p">(</span><span class="s">&quot;  スペクトル法は山の高さも保ち、負の値も作らない。</span><span class="se">\n</span><span class="s">&quot;</span><span class="p">);</span>
 <a id="__codelineno-0-348" name="__codelineno-0-348" href="#__codelineno-0-348"></a>
@@ -4318,7 +4318,7 @@
 <a id="__codelineno-2-68" name="__codelineno-2-68" href="#__codelineno-2-68"></a>       スペクトル+RK4     0.99853    -0.00000
 <a id="__codelineno-2-69" name="__codelineno-2-69" href="#__codelineno-2-69"></a>       風上1次            0.37296     0.00000
 <a id="__codelineno-2-70" name="__codelineno-2-70" href="#__codelineno-2-70"></a>       ラックス＝W        0.77867    -0.19853
-<a id="__codelineno-2-71" name="__codelineno-2-71" href="#__codelineno-2-71"></a>  風上差分は数値拡散で山が 37.3% まで潰れ、LW は数値分散で負の値（-0.19853）を作る。
+<a id="__codelineno-2-71" name="__codelineno-2-71" href="#__codelineno-2-71"></a>  風上差分は数値拡散で山が 37.3% まで潰れ、LW は負の値（-0.19853）を作る。
 <a id="__codelineno-2-72" name="__codelineno-2-72" href="#__codelineno-2-72"></a>  スペクトル法は山の高さも保ち、負の値も作らない。
 </code></pre></div>
 <p>読み取るべき点が4つある。</p>
@@ -4326,7 +4326,7 @@
 <li><strong>拡散のスペクトル解は <span class="arithmatex">\(N\)</span> を変えても誤差が <span class="arithmatex">\(4\times10^{-16}\)</span> 前後で動かない。</strong> 収束していくのではなく、<strong>最初から厳密</strong>である。横に並ぶ FTCS の <span class="arithmatex">\(9.8\times10^{-3}\to2.6\times10^{-4}\)</span> が「<span class="arithmatex">\(r\)</span> を固定したので <span class="arithmatex">\(\Delta t\sim\Delta x^2\)</span>、誤差比が <span class="arithmatex">\(4\)</span> に近づく」という<a href="../../week09/explicit/#accuracy">第9回どおりの振る舞い</a>をしているのと対照的である。<span class="arithmatex">\(N=128\)</span> の FTCS が 167 ステップかけて到達した精度を、スペクトル法は <span class="arithmatex">\(N=16\)</span>・変換1回で6桁上回っている。</li>
 <li><strong>移流の誤差比 <span class="arithmatex">\(16\)</span> は、空間の誤差がもう見えていないことの証拠である。</strong> クーラン数を <span class="arithmatex">\(1/2\)</span> にするごとに誤差が <span class="arithmatex">\(1/16\)</span> になるのは RK4 の4次精度そのもので、もし空間の誤差が残っていれば <span class="arithmatex">\(\Delta t\)</span> をいくら小さくしてもそこで頭打ちになるはずである。<span class="arithmatex">\(8192\)</span> ステップまで比が <span class="arithmatex">\(16.05\)</span> を保っている（＝まだ頭打ちが見えない）ことから、<span class="arithmatex">\(N=64\)</span> のスペクトル微分の誤差は <span class="arithmatex">\(1.7\times10^{-10}\)</span> よりさらに小さいと分かる。</li>
 <li><strong><span class="arithmatex">\(0.93\)</span> と <span class="arithmatex">\(0.94\)</span> はどちらも理論上は不安定で、違いは「見えるかどうか」でしかない。</strong> 理論限界は <span class="arithmatex">\(0.9294\)</span> なので <span class="arithmatex">\(0.93\)</span> も外側であり、増幅率は <span class="arithmatex">\(\lvert R\rvert=1.00492&gt;1\)</span> である。それでも <span class="arithmatex">\(\max\lvert u\rvert\)</span> が動かないのは、増幅されるモード <span class="arithmatex">\(k=31\)</span> の初期振幅が <span class="arithmatex">\(6.84\times10^{-12}\)</span> しかなく、<span class="arithmatex">\(344\)</span> ステップで <span class="arithmatex">\(5.4\)</span> 倍になっても <span class="arithmatex">\(3.7\times10^{-11}\)</span> にしかならないためである。<span class="arithmatex">\(0.94\)</span> では <span class="arithmatex">\(\lvert R\rvert=1.08414\)</span>、総増幅 <span class="arithmatex">\(8.5\times10^{11}\)</span> 倍で、<span class="arithmatex">\(6.84\times10^{-12}\times8.5\times10^{11}=5.80\)</span> ——表の <span class="arithmatex">\(\max\lvert u\rvert=5.805\)</span> と一致する。<strong>「安定限界のすぐ外側」は、初期振幅と時間が足りなければ表に出てこない</strong>——<a href="../../week06/absolute-stability/#region">第6回で絶対安定領域の境界を扱ったとき</a>の注意が、そのまま当てはまる。</li>
-<li><strong>波形の最大値・最小値が3手法の性格を要約している。</strong> 風上差分は最大値 <span class="arithmatex">\(0.37296\)</span>（山が <span class="arithmatex">\(37\%\)</span> まで潰れる＝数値拡散）だが最小値は <span class="arithmatex">\(0\)</span> 以上を保つ。ラックス＝ウェンドロフ法は山を <span class="arithmatex">\(0.77867\)</span> まで保つ代わりに <span class="arithmatex">\(-0.19853\)</span> という<strong>物理的にありえない負の値</strong>を作る（数値分散）。スペクトル法は <span class="arithmatex">\(0.99853\)</span> と <span class="arithmatex">\(-0.00000\)</span> ——<a href="../../week11/dissipation-dispersion/#amplitude-phase">第11回で見た2つの弊害</a>のどちらも起こさない。</li>
+<li><strong>波形の最大値・最小値が3手法の性格を要約している。</strong> 風上差分は最大値 <span class="arithmatex">\(0.37296\)</span>（山が <span class="arithmatex">\(37\%\)</span> まで潰れる＝数値拡散）だが最小値は <span class="arithmatex">\(0\)</span> 以上を保つ。ラックス＝ウェンドロフ法は山を <span class="arithmatex">\(0.77867\)</span> まで保つ代わりに <span class="arithmatex">\(-0.19853\)</span> という<strong>物理的にありえない負の値</strong>を作る（更新式の負の係数による）。スペクトル法は <span class="arithmatex">\(0.99853\)</span> と <span class="arithmatex">\(-0.00000\)</span> で、<a href="../../week11/higher-order/#oscillation">第11回で見た2つの弊害</a>のどちらも起こさない。</li>
 </ol>
 <h2 id="plot">可視化</h2>
 <p><code>spectral_pde.c</code> は2つのファイルを書き出す。<code>advection_profiles.dat</code>（<code>x u_spectral u_upwind u_lw u_exact</code>）は最後の表の元になった <span class="arithmatex">\(N=64\)</span> の波形、<code>diffusion_modes.dat</code>（<code>t amp1 amp4 exact1 exact4</code>）は図のためだけに <span class="arithmatex">\(t=0\)</span> から <span class="arithmatex">\(0.3\)</span> まで 61 点で拡散を解き直したモード振幅である。<strong>表に出す値と図に使う値が違っていてよい</strong>——標準出力は読んで分かる粒度、ファイルは曲線が滑らかに見える粒度にするのが素直である。</p>
@@ -4378,14 +4378,14 @@
 <a id="__codelineno-5-2" name="__codelineno-5-2" href="#__codelineno-5-2"></a>upwind        max = 0.37296  min =  5.777e-07
 <a id="__codelineno-5-3" name="__codelineno-5-3" href="#__codelineno-5-3"></a>Lax-Wendroff  max = 0.77867  min = -1.985e-01
 </code></pre></div>
-<p>風上差分は山が潰れ（数値拡散）、ラックス＝ウェンドロフは谷を掘る（数値分散）。スペクトル法だけが高さも保ち、負の値も作らない。<a href="../../week11/dissipation-dispersion/">第11回の図</a>と同じ現象を、同じ初期条件・同じクーラン数で並べて見ていることになる。</p>
+<p>風上差分は山が潰れ（数値拡散）、ラックス＝ウェンドロフは谷を掘る（負の値）。スペクトル法だけが高さも保ち、負の値も作らない。<a href="../../week11/higher-order/#oscillation">第11回の矩形波の図</a>と同じ現象を、ガウス波と同じクーラン数 <span class="arithmatex">\(0.5\)</span> で並べて見ていることになる。</p>
 <p><code>advection_profiles.dat</code> が <span class="arithmatex">\(N+1=65\)</span> 行あるのは、最後に <span class="arithmatex">\(x=2\pi\)</span>（＝<span class="arithmatex">\(x=0\)</span> と同じ点）をもう1行足しているからである。周期解をそのまま描くと<strong>図の右端に切れ目ができる</strong>ので、書き出す側で1行増やしておくのが簡単で確実である。</p>
 <h2 id="_2">まとめ</h2>
 <ul>
 <li>周期境界の<strong>線形・定数係数</strong>の方程式は、フーリエ空間で波数ごとに分離した ODE になる。拡散なら <span class="arithmatex">\(\hat u_k(t)=\hat u_k(0)e^{-\nu k^2t}\)</span> ——<strong>時間刻みなしで任意の <span class="arithmatex">\(t\)</span> に到達</strong>でき、誤差は丸め誤差だけになる。</li>
 <li>非線形項があるときは、<strong>微分はフーリエ空間・積は実空間</strong>で行う（<strong>擬スペクトル法</strong>）。畳み込みの <span class="arithmatex">\(O(N^2)\)</span> を避けられる代わりにエイリアシングが入るので、2/3 ルールで除去する。</li>
 <li>枠組みは<a href="../../week09/#method-of-lines">第9回の線の方法</a>と同じで、<strong>空間微分の中身が差分からスペクトル微分に変わっただけ</strong>である。時間積分は第4回・第6回の道具をそのまま使う。</li>
-<li>移流を1周させると、<span class="arithmatex">\(N=64\)</span> でスペクトル法の誤差は風上差分の約 <span class="arithmatex">\(1/200\)</span>、ラックス＝ウェンドロフ法の約 <span class="arithmatex">\(1/130\)</span>。数値拡散も数値分散も現れない。</li>
+<li>移流を1周させると、<span class="arithmatex">\(N=64\)</span> でスペクトル法の誤差は風上差分の約 <span class="arithmatex">\(1/200\)</span>、ラックス＝ウェンドロフ法の約 <span class="arithmatex">\(1/130\)</span>。数値拡散も負の値も現れない。</li>
 <li><strong>空間の誤差が消えると、精度の律速は時間積分に移る</strong>。<span class="arithmatex">\(N=64\)</span> の誤差 <span class="arithmatex">\(3.1\times10^{-3}\)</span> は全部 RK4 の誤差で、クーラン数を半分にするごとに <span class="arithmatex">\(1/16\)</span> に減った。</li>
 <li>移流の固有値は純虚数なので RK4 の虚軸上の限界 <span class="arithmatex">\(2\sqrt2\)</span> が効き、クーラン数の上限は <span class="arithmatex">\(2\sqrt2/\pi\approx0.90\)</span> ——<strong>差分法の CFL 条件とほとんど変わらない</strong>。</li>
 <li>拡散の固有値は <span class="arithmatex">\(-\nu k^2\)</span> で、最大は <span class="arithmatex">\(\nu N^2/4\)</span> ——<strong>スペクトル法のほうが差分法より <span class="arithmatex">\(\pi^2/4=2.47\)</span> 倍硬い</strong>。線形の拡散項はフーリエ空間で対角なので、陰的に（あるいは厳密に）扱うのが定石である。</li>
